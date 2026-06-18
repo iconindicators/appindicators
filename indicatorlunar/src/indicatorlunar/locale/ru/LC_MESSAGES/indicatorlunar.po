@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorlunar 1.0.104\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-03-01 13:42+1100\n"
+"POT-Creation-Date: 2026-06-01 11:19+1000\n"
 "PO-Revision-Date: 2025-07-25 15:40+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -1066,23 +1066,23 @@ msgstr "ВРЕМЯ ВОСХОДА"
 msgid "SET TIME"
 msgstr "ВРЕМЯ ЗАХОДА"
 
-#: eclipse.py:511
+#: eclipse.py:507
 msgid "Annular"
 msgstr "Кольцеобразное"
 
-#: eclipse.py:514
+#: eclipse.py:510
 msgid "Hybrid (Annular/Total)"
 msgstr "Кольцеобразно-полное"
 
-#: eclipse.py:517
+#: eclipse.py:513
 msgid "Partial"
 msgstr "Частное"
 
-#: eclipse.py:520
+#: eclipse.py:516
 msgid "Penumbral"
 msgstr "Полутеневое"
 
-#: eclipse.py:523
+#: eclipse.py:519
 msgid "Total"
 msgstr "Полное"
 
@@ -1126,140 +1126,140 @@ msgstr ""
 "Показывает сведения о Луне, Солнце, планетах, малых планетах,\n"
 "кометах, звёздах и спутниках Земли."
 
-#: indicatorlunar.py:710 indicatorlunar.py:2330
+#: indicatorlunar.py:725 indicatorlunar.py:2345
 msgid "Planets"
 msgstr "Планеты"
 
-#: indicatorlunar.py:717 indicatorlunar.py:2366
+#: indicatorlunar.py:732 indicatorlunar.py:2381
 msgid "Minor Planets"
 msgstr "Малые планеты"
 
-#: indicatorlunar.py:724 indicatorlunar.py:2383
+#: indicatorlunar.py:739 indicatorlunar.py:2398
 msgid "Comets"
 msgstr "Кометы"
 
-#: indicatorlunar.py:731 indicatorlunar.py:2412
+#: indicatorlunar.py:746 indicatorlunar.py:2427
 msgid "Stars"
 msgstr "Звёзды"
 
-#: indicatorlunar.py:982
+#: indicatorlunar.py:997
 msgid "Moon"
 msgstr "Луна"
 
-#: indicatorlunar.py:991
+#: indicatorlunar.py:1006
 msgid "Phase: "
 msgstr "Фаза: "
 
-#: indicatorlunar.py:1002
+#: indicatorlunar.py:1017
 msgid "Next Phases"
 msgstr "Следующие фазы"
 
-#: indicatorlunar.py:1013
+#: indicatorlunar.py:1028
 msgid "First Quarter: "
 msgstr "Первая четверть: "
 
-#: indicatorlunar.py:1016
+#: indicatorlunar.py:1031
 msgid "Full: "
 msgstr "Полнолуние: "
 
-#: indicatorlunar.py:1019
+#: indicatorlunar.py:1034
 msgid "New: "
 msgstr "Новолуние: "
 
-#: indicatorlunar.py:1022
+#: indicatorlunar.py:1037
 msgid "Third Quarter: "
 msgstr "Последняя четверть: "
 
-#: indicatorlunar.py:1066
+#: indicatorlunar.py:1081
 msgid "Sun"
 msgstr "Солнце"
 
-#: indicatorlunar.py:1074
+#: indicatorlunar.py:1089
 msgid "Equinox: "
 msgstr "Равноденствие: "
 
-#: indicatorlunar.py:1082
+#: indicatorlunar.py:1097
 msgid "Solstice: "
 msgstr "Солнцестояние: "
 
-#: indicatorlunar.py:1147
+#: indicatorlunar.py:1162
 msgid "Eclipse"
 msgstr "Затмение"
 
-#: indicatorlunar.py:1155 indicatorlunar.py:1826 indicatorlunar.py:1860
+#: indicatorlunar.py:1170 indicatorlunar.py:1841 indicatorlunar.py:1875
 msgid "Date/Time: "
 msgstr "Дата/Время: "
 
-#: indicatorlunar.py:1168
+#: indicatorlunar.py:1183
 msgid "Type: "
 msgstr "Тип: "
 
-#: indicatorlunar.py:1201
+#: indicatorlunar.py:1216
 msgid "Latitude/Longitude: "
 msgstr "Широта/Долгота: "
 
-#: indicatorlunar.py:1274
+#: indicatorlunar.py:1289
 msgid "Unable to lookup comet..."
 msgstr "Невозможно найти комету..."
 
-#: indicatorlunar.py:1275
+#: indicatorlunar.py:1290
 msgid "An error occurred; check the log for more details."
 msgstr "Произошла ошибка; подробности ищите в журнале."
 
-#: indicatorlunar.py:1568
+#: indicatorlunar.py:1583
 msgid "Rise: "
 msgstr "Восход: "
 
-#: indicatorlunar.py:1579 indicatorlunar.py:1791 indicatorlunar.py:1839
-#: indicatorlunar.py:1873
+#: indicatorlunar.py:1594 indicatorlunar.py:1806 indicatorlunar.py:1854
+#: indicatorlunar.py:1888
 msgid "Azimuth: "
 msgstr "Азимут: "
 
-#: indicatorlunar.py:1589 indicatorlunar.py:1804
+#: indicatorlunar.py:1604 indicatorlunar.py:1819
 msgid "Altitude: "
 msgstr "Высота: "
 
-#: indicatorlunar.py:1600
+#: indicatorlunar.py:1615
 msgid "Set: "
 msgstr "Заход: "
 
-#: indicatorlunar.py:1724 indicatorlunar.py:2510
+#: indicatorlunar.py:1739 indicatorlunar.py:2525
 msgid "Satellites"
 msgstr "Спутники"
 
-#: indicatorlunar.py:1736
+#: indicatorlunar.py:1751
 msgid "Satellites (Polar)"
 msgstr "Спутники (полярные)"
 
-#: indicatorlunar.py:1777
+#: indicatorlunar.py:1792
 msgid "Rise Date/Time: "
 msgstr "Дата/Время восхода: "
 
-#: indicatorlunar.py:1813
+#: indicatorlunar.py:1828
 msgid "Rise"
 msgstr "Восход"
 
-#: indicatorlunar.py:1847
+#: indicatorlunar.py:1862
 msgid "Set"
 msgstr "Заход"
 
-#: indicatorlunar.py:1932
+#: indicatorlunar.py:1947
 msgid "S"
 msgstr "Ю"
 
-#: indicatorlunar.py:1935
+#: indicatorlunar.py:1950
 msgid "N"
 msgstr "С"
 
-#: indicatorlunar.py:1940
+#: indicatorlunar.py:1955
 msgid "E"
 msgstr "В"
 
-#: indicatorlunar.py:1943
+#: indicatorlunar.py:1958
 msgid "W"
 msgstr "З"
 
-#: indicatorlunar.py:2102
+#: indicatorlunar.py:2117
 msgid ""
 "The text shown next to the indicator icon,\n"
 "or tooltip where applicable.\n"
@@ -1303,41 +1303,41 @@ msgstr ""
 "\n"
 "Поддерживается не во всех средах рабочего стола."
 
-#: indicatorlunar.py:2119
+#: indicatorlunar.py:2134
 msgid "Icon Text"
 msgstr "Текст возле значка"
 
-#: indicatorlunar.py:2127
+#: indicatorlunar.py:2142
 msgid "The separator will be added between pairs of { }."
 msgstr "Разделитель, добавляемый между парами скобок { }."
 
-#: indicatorlunar.py:2132
+#: indicatorlunar.py:2147
 msgid "Separator"
 msgstr "Разделитель"
 
-#: indicatorlunar.py:2161
+#: indicatorlunar.py:2176
 msgid "Tag"
 msgstr "Метка"
 
-#: indicatorlunar.py:2162
+#: indicatorlunar.py:2177
 msgid "Value"
 msgstr "Значение"
 
-#: indicatorlunar.py:2176
+#: indicatorlunar.py:2191
 msgid "Double click to add a tag to the icon text."
 msgstr ""
 "Щёлкните дважды, чтобы добавить метку\n"
 "к тексту на панели."
 
-#: indicatorlunar.py:2184
+#: indicatorlunar.py:2199
 msgid "Icon"
 msgstr "Значок"
 
-#: indicatorlunar.py:2191
+#: indicatorlunar.py:2206
 msgid "Show rise when set is before sunset"
 msgstr "Показывать момент восхода, если объект заходит раньше Солнца."
 
-#: indicatorlunar.py:2193
+#: indicatorlunar.py:2208
 msgid ""
 "If a body sets before sunset,\n"
 "show the body's next rise instead\n"
@@ -1347,11 +1347,11 @@ msgstr ""
 "показывать вместо захода момент следующего восхода\n"
 "(кроме спутников)."
 
-#: indicatorlunar.py:2202
+#: indicatorlunar.py:2217
 msgid "Hide bodies below the horizon"
 msgstr "Скрыть объекты, находящиеся ниже горизонта"
 
-#: indicatorlunar.py:2204
+#: indicatorlunar.py:2219
 msgid ""
 "Hide a body if it is yet to rise\n"
 "(excludes satellites)."
@@ -1359,7 +1359,7 @@ msgstr ""
 "Скрыть объект, если он ещё не взошёл\n"
 "(кроме спутников)."
 
-#: indicatorlunar.py:2217
+#: indicatorlunar.py:2232
 msgid ""
 "A body with a fainter magnitude will be hidden\n"
 "(excludes satellites)."
@@ -1367,39 +1367,39 @@ msgstr ""
 "Объекты, более тусклые, чем заданная звёздная величина,\n"
 "будут скрыты (кроме спутников)."
 
-#: indicatorlunar.py:2224
+#: indicatorlunar.py:2239
 msgid "Hide bodies fainter than magnitude"
 msgstr "Скрыть объекты со звёздной величиной более"
 
-#: indicatorlunar.py:2234
+#: indicatorlunar.py:2249
 msgid "Add new minor planets"
 msgstr "Добавить новые малые планеты"
 
-#: indicatorlunar.py:2235
+#: indicatorlunar.py:2250
 msgid "All minor planets are automatically added."
 msgstr "Автоматически добавить все малые планеты."
 
-#: indicatorlunar.py:2243
+#: indicatorlunar.py:2258
 msgid "Add new comets"
 msgstr "Добавить новые кометы"
 
-#: indicatorlunar.py:2244
+#: indicatorlunar.py:2259
 msgid "All comets are automatically added."
 msgstr "Автоматически добавить все кометы."
 
-#: indicatorlunar.py:2252
+#: indicatorlunar.py:2267
 msgid "Add new satellites"
 msgstr "Добавить новые спутники"
 
-#: indicatorlunar.py:2253
+#: indicatorlunar.py:2268
 msgid "All satellites are automatically added."
 msgstr "Автоматически добавить все спутники."
 
-#: indicatorlunar.py:2261
+#: indicatorlunar.py:2276
 msgid "Sort satellites by rise date/time"
 msgstr "Сортировать спутники по моменту восхода"
 
-#: indicatorlunar.py:2263
+#: indicatorlunar.py:2278
 msgid ""
 "If checked, satellites are sorted\n"
 "by rise date/time.\n"
@@ -1413,27 +1413,27 @@ msgstr ""
 "Иначе спутники будут отсортированы\n"
 "по названию, а затем по номеру."
 
-#: indicatorlunar.py:2279
+#: indicatorlunar.py:2294
 msgid "Show satellite passes after this hour (inclusive)"
 msgstr "Отображать пролёты спутников, начиная с этого часа (включительно)"
 
-#: indicatorlunar.py:2288
+#: indicatorlunar.py:2303
 msgid "Show satellite passes before this hour (inclusive)"
 msgstr "Отображать пролёты спутников, заканчивая этим часом (включительно)"
 
-#: indicatorlunar.py:2294
+#: indicatorlunar.py:2309
 msgid "Show satellites passes from"
 msgstr "Отображать пролёты спутников с"
 
-#: indicatorlunar.py:2300
+#: indicatorlunar.py:2315
 msgid "to"
 msgstr "до"
 
-#: indicatorlunar.py:2309
+#: indicatorlunar.py:2324
 msgid "Menu"
 msgstr "Меню"
 
-#: indicatorlunar.py:2332
+#: indicatorlunar.py:2347
 msgid ""
 "Check a planet to display in the menu.\n"
 "\n"
@@ -1445,7 +1445,7 @@ msgstr ""
 "Щелчок по заголовку первого столбца\n"
 "включит все отметки."
 
-#: indicatorlunar.py:2354
+#: indicatorlunar.py:2369
 msgid ""
 "Check a minor planet to display in the menu.\n"
 "\n"
@@ -1457,7 +1457,7 @@ msgstr ""
 "Щелчок по заголовку первого столбца\n"
 "включит все отметки."
 
-#: indicatorlunar.py:2358
+#: indicatorlunar.py:2373
 msgid ""
 "Minor planet data is unavailable;\n"
 "the source could not be reached,\n"
@@ -1469,7 +1469,7 @@ msgstr ""
 "из источника, либо звёздная величина всех объектов\n"
 "превышает заданную."
 
-#: indicatorlunar.py:2385
+#: indicatorlunar.py:2400
 msgid ""
 "Check a comet to display in the menu.\n"
 "\n"
@@ -1481,7 +1481,7 @@ msgstr ""
 "Щелчок по заголовку первого столбца\n"
 "включит все отметки."
 
-#: indicatorlunar.py:2389
+#: indicatorlunar.py:2404
 msgid ""
 "Comet data is unavailable; the source\n"
 "could not be reached, or no data was\n"
@@ -1493,7 +1493,7 @@ msgstr ""
 "получить из источника, либо звёздная величина\n"
 "всех объектов превышает заданную."
 
-#: indicatorlunar.py:2414
+#: indicatorlunar.py:2429
 msgid ""
 "Check a star to display in the menu.\n"
 "\n"
@@ -1505,23 +1505,23 @@ msgstr ""
 "Щелчок по заголовку первого столбца\n"
 "включит все отметки."
 
-#: indicatorlunar.py:2429
+#: indicatorlunar.py:2444
 msgid "Natural Bodies"
 msgstr "Природные объекты"
 
-#: indicatorlunar.py:2458
+#: indicatorlunar.py:2473
 msgid "Name"
 msgstr "Название"
 
-#: indicatorlunar.py:2459
+#: indicatorlunar.py:2474
 msgid "Number"
 msgstr "Номер"
 
-#: indicatorlunar.py:2460
+#: indicatorlunar.py:2475
 msgid "International Designator"
 msgstr "Международное обозначение"
 
-#: indicatorlunar.py:2493
+#: indicatorlunar.py:2508
 msgid ""
 "Check a satellite to display in the menu.\n"
 "\n"
@@ -1533,7 +1533,7 @@ msgstr ""
 "Щелчок по заголовку первого столбца\n"
 "включит все отметки."
 
-#: indicatorlunar.py:2497
+#: indicatorlunar.py:2512
 msgid ""
 "Satellite data is unavailable;\n"
 "the source could not be reached,\n"
@@ -1543,11 +1543,11 @@ msgstr ""
 "источник данных, либо данные невозможно\n"
 "получить из источника."
 
-#: indicatorlunar.py:2514
+#: indicatorlunar.py:2529
 msgid "For formatting, refer to https://wiki.ubuntu.com/NotifyOSD"
 msgstr "Справка по форматированию: https://wiki.ubuntu.com/NotifyOSD"
 
-#: indicatorlunar.py:2558
+#: indicatorlunar.py:2573
 msgid ""
 "The summary for the satellite rise notification.\n"
 "\n"
@@ -1559,7 +1559,7 @@ msgstr ""
 "Доступные метки:\n"
 "\t"
 
-#: indicatorlunar.py:2563
+#: indicatorlunar.py:2578
 msgid ""
 "The message for the satellite rise notification.\n"
 "\n"
@@ -1571,43 +1571,43 @@ msgstr ""
 "Доступные метки:\n"
 "\t"
 
-#: indicatorlunar.py:2571
+#: indicatorlunar.py:2586
 msgid "Satellite rise"
 msgstr "Восход спутника"
 
-#: indicatorlunar.py:2572
+#: indicatorlunar.py:2587
 msgid "Screen notification when a satellite rises above the horizon."
 msgstr "Всплывающее сообщение при восходе спутника над горизонтом."
 
-#: indicatorlunar.py:2574 indicatorlunar.py:2591
+#: indicatorlunar.py:2589 indicatorlunar.py:2606
 msgid "Summary"
 msgstr "Заголовок"
 
-#: indicatorlunar.py:2577 indicatorlunar.py:2594
+#: indicatorlunar.py:2592 indicatorlunar.py:2609
 msgid "Message"
 msgstr "Сообщение"
 
-#: indicatorlunar.py:2580 indicatorlunar.py:2598
+#: indicatorlunar.py:2595 indicatorlunar.py:2613
 msgid "Test"
 msgstr "Тест"
 
-#: indicatorlunar.py:2581 indicatorlunar.py:2599
+#: indicatorlunar.py:2596 indicatorlunar.py:2614
 msgid "Show the notification using the current summary/message."
 msgstr ""
 "Показать всплывающее сообщение\n"
 "с заданным заголовком/текстом."
 
-#: indicatorlunar.py:2588
+#: indicatorlunar.py:2603
 msgid "Werewolf warning"
 msgstr "Предостережение про оборотней"
 
-#: indicatorlunar.py:2589 indicatorlunar.py:2593
+#: indicatorlunar.py:2604 indicatorlunar.py:2608
 msgid "Hourly screen notification leading up to full moon."
 msgstr ""
 "Ежечасное всплывающее сообщение\n"
 "при приближении к полнолунию."
 
-#: indicatorlunar.py:2596
+#: indicatorlunar.py:2611
 msgid ""
 "The message for the werewolf notification.\n"
 "\n"
@@ -1615,11 +1615,11 @@ msgstr ""
 "Текст всплывающего сообщения про оборотней.\n"
 "\n"
 
-#: indicatorlunar.py:2605
+#: indicatorlunar.py:2620
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: indicatorlunar.py:2619
+#: indicatorlunar.py:2634
 msgid ""
 "Choose a city from the list.\n"
 "Or, add in your own city name."
@@ -1627,58 +1627,58 @@ msgstr ""
 "Выберите город из списка. Или\n"
 "добавьте желаемое название города."
 
-#: indicatorlunar.py:2626
+#: indicatorlunar.py:2641
 msgid "City"
 msgstr "Город"
 
-#: indicatorlunar.py:2635
+#: indicatorlunar.py:2650
 msgid "Latitude of your location in decimal degrees."
 msgstr "Широта вашей местности в десятичных градусах."
 
-#: indicatorlunar.py:2640
+#: indicatorlunar.py:2655
 msgid "Latitude"
 msgstr "Широта"
 
-#: indicatorlunar.py:2649
+#: indicatorlunar.py:2664
 msgid "Longitude of your location in decimal degrees."
 msgstr "Долгота вашей местности в десятичных градусах."
 
-#: indicatorlunar.py:2654
+#: indicatorlunar.py:2669
 msgid "Longitude"
 msgstr "Долгота"
 
-#: indicatorlunar.py:2662
+#: indicatorlunar.py:2677
 msgid "Height in metres above sea level."
 msgstr "Высота над уровнем моря в метрах."
 
-#: indicatorlunar.py:2667
+#: indicatorlunar.py:2682
 msgid "Elevation"
 msgstr "Высота"
 
-#: indicatorlunar.py:2683
+#: indicatorlunar.py:2698
 msgid "Location"
 msgstr "Расположение"
 
-#: indicatorlunar.py:2693
+#: indicatorlunar.py:2708
 msgid "General"
 msgstr "Общие"
 
-#: indicatorlunar.py:2706
+#: indicatorlunar.py:2721
 msgid "City cannot be empty."
 msgstr "Название города не может быть пустым."
 
-#: indicatorlunar.py:2722
+#: indicatorlunar.py:2737
 msgid "Latitude must be a number between 90 and -90 inclusive."
 msgstr "Широта должна быть числом от -90 до 90 включительно."
 
-#: indicatorlunar.py:2739
+#: indicatorlunar.py:2754
 msgid "Longitude must be a number between 180 and -180 inclusive."
 msgstr "Долгота должна быть числом от -180 до 180 включительно."
 
-#: indicatorlunar.py:2756
+#: indicatorlunar.py:2771
 msgid "Elevation must be a number between 0 and 10000 inclusive."
 msgstr "Высота должна быть числом от 0 до 10000 включительно."
 
-#: indicatorlunar.py:2770
+#: indicatorlunar.py:2785
 msgid "The start hour for satellite passes must be lower than the end hour."
 msgstr "Начальный час для пролётов спутников должен быть меньше конечного."

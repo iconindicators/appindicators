@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: indicatoronthisday 1.0.19\n"
+"Project-Id-Version: indicatoronthisday 1.0.20\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-01-24 18:19+1100\n"
+"POT-Creation-Date: 2026-06-18 16:05+1000\n"
 "PO-Revision-Date: 2025-07-25 16:10+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
