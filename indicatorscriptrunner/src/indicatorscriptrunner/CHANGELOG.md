@@ -1,8 +1,10 @@
 # Indicator Script Runner changelog
 
-## v1.0.28 (2026-03-01)
+## v1.0.28 (2026-06-18)
 
-- When returning from screen lock/blank, on some distributions, the label is absent until the indicator refreshes.  Now listens for when the screen lock/blank is over and initiates a refresh.
+- Added the package `wget` to the install requirements as it is used by the sample scripts.
+- When returning from a screen lock/blank or suspend, the label is absent (on some distributions) and so an update is initiated (after 20 seconds).
+- Bug fix: each time the .desktop file was saved, additional carriage returns were mistakenly included.
 
 
 ## v1.0.27 (2025-11-25)

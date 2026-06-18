@@ -1,5 +1,10 @@
 # Indicator PPA Download Statistics changelog
 
+## v1.0.84 (2026-06-18)
+
+- Bug fix: each time the .desktop file was saved, additional carriage returns were mistakenly included.
+
+
 ## v1.0.83 (2025-11-25)
 
 - Ignore a failure to connect to `GitHub` when checking for a new release.

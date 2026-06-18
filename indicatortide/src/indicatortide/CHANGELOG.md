@@ -1,5 +1,15 @@
 # Indicator Tide changelog
 
+## v1.0.33 (2026-06-18)
+
+- Complete overhaul: now calculates tide readings for over 3300 tide gauges around the world!  Gratefully acknowledge and appreciate the generous work of the following:
+  - [Global Extreme Sea Level Analysis](https://gesla787883612.wordpress.com)
+  - [pyTMD](https://github.com/pyTMD/pyTMD)
+  - [TICON-4: TIdal CONstants based on GESLA-4 sea-level records](https://www.seanoe.org/data/00980/109129)
+- The `TideDataGetterBase` mechanism is now obsolete.
+- Bug fix: each time the .desktop file was saved, additional carriage returns were mistakenly included.
+
+
 ## v1.0.32 (2025-11-25)
 
 - Ignore a failure to connect to `GitHub` when checking for a new release.

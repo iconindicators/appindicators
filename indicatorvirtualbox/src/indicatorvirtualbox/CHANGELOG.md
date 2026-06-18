@@ -1,6 +1,6 @@
 # Indicator VirtualBox™ changelog
 
-## v1.0.78 (2026-01-23)
+## v1.0.78 (2026-06-18)
 
 - To denote a running virtual machine, a radiomenuitem is used.
 
@@ -15,6 +15,8 @@
   rather than
 
     `Debian 1`, `Debian 10`, `Debian 9`.
+
+- Bug fix: each time the .desktop file was saved, additional carriage returns were mistakenly included.
 
 
 ## v1.0.77 (2025-11-25)

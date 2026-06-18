@@ -1,9 +1,12 @@
 # Indicator Lunar changelog
 
-## v1.0.104 (2026-03-01)
+## v1.0.104 (2026-06-18)
 
 - Added the star `Albireo` as it is now [included](https://github.com/brandon-rhodes/pyephem/issues/289) in `PyEphem`.
-- When returning from screen lock/blank, on some distributions, the label is absent until the indicator refreshes.  Now listens for when the screen lock/blank is over and initiates a refresh.
+- When returning from a screen lock/blank or suspend, the label is absent (on some distributions) and so am update is initiated (after 20 seconds).
+- Bug fix: if a body (comet, minor planet or satellite) was checked for display, when new data was downloaded and if that body was no longer present in the data, an exception occurred.
+- Bug fix: each time the .desktop file was saved, additional carriage returns were mistakenly included.
+- Removed old eclipses.
 
 
 ## v1.0.103 (2025-11-25)
