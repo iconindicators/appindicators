@@ -16,27 +16,23 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-''' Encapsulates tidal readings. '''
+''' Encapsulate a tide reading. '''
 
 
 class Reading():
     ''' Information for a single tidal event. '''
 
-    def __init__( self, date, time, location, is_high, level, url ):
+    def __init__( self, date, time, is_high, level ):
         '''
-        date: Date of reading, as a string.
-        time: Time of reading, as a string.
-        location: Name of port or place.
-        level: The tide level, as a string.
-        is_high: True if the tide is high; false otherwise.
-        url: The URL used to source the tide information.
+        date: Date of reading, as a string, YYYY-MM-DD.
+        time: Time of reading, as a string, HH:MM.
+        is_high: True if the tide is high; False otherwise.
+        level: The tide level, as a string, in metres.
         '''
         self.date = date
         self.time = time
-        self.location = location
         self._is_high = is_high
         self.level = level
-        self.url = url
 
 
     def get_date( self ):
@@ -53,13 +49,6 @@ class Reading():
         return self.time
 
 
-    def get_location( self ):
-        '''
-        Return the location of the tidal reading.
-        '''
-        return self.location
-
-
     def is_high( self ):
         '''
         Return True if tide is high; False otherwise.
@@ -74,21 +63,12 @@ class Reading():
         return self.level
 
 
-    def get_url( self ):
-        '''
-        Return the URL for the tidal reading.
-        '''
-        return self.url
-
-
     def __str__( self ):
         return (
             self.date + " | " +
             self.time + " | " +
-            self.location + " | " +
             str( self._is_high ) + " | " +
-            str( self.level ) + " | " +
-            self.url )
+            str( self.level ) )
 
 
     def __repr__( self ):
@@ -100,7 +80,5 @@ class Reading():
             self.__class__ == other.__class__ and
             self.get_date() == other.get_date() and
             self.get_time() == other.get_time() and
-            self.get_location() == other.get_location() and
             self.is_high() == other.is_high() and
-            self.get_level() == other.get_level() and
-            self.get_url() == other.get_url() )
+            self.get_level() == other.get_level() )
