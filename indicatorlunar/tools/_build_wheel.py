@@ -17,17 +17,18 @@
 
 
 '''
-Called by the build wheel process to create the planets.bsp and stars.dat
+Called by the build wheel process to create
+    planets.bsp
+    stars.dat
 used in astroskyfield.
 
-It is assumed this script is called from within a Python3 virtual environment.
-
-Running this script on 32 bit will not work correctly; however, the build wheel
-will continue without failing.
+NOTE: This script will fail quietly on 32 bit; however, the build wheel will
+continue without failing.
 '''
 
 
 import gettext
+import shutil
 import sys
 
 from datetime import date, timedelta
@@ -44,20 +45,27 @@ gettext.install( "indicatorlunar.tools._build_wheel" )
 from indicatorlunar.src.indicatorlunar.astrobase import AstroBase
 
 
-# The source ephemeris for
-#     planets (.bsp)
-#     stars (.dat)
-# must be present at
-#     indicatorlunar/src/indicatorlunar/data
-#
-# Sources:
-#     bsp:
-#         https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets
-#
-#     hip_main.dat:
-#         https://cdsarc.cds.unistra.fr/ftp/cats/I/239/hip_main.dat
-IN_BSP = "de442s.bsp"
-HIP_MAIN_DAT = "hip_main.dat"
+# Location of input (and output) ephemerides.
+BASE_DIRECTORY = Path( __file__ ).parent
+
+
+# The input ephemeris for planets, obtained from
+#    https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets
+# and must be present in
+#    indicatorlunar/tools
+IN_BSP = BASE_DIRECTORY / "de442s.bsp"
+
+
+# The input ephemeris for stars, obtained from
+#    https://cdsarc.cds.unistra.fr/ftp/cats/I/239/hip_main.dat
+# and must be present in
+#    indicatorlunar/tools
+HIP_MAIN_DAT = BASE_DIRECTORY / "hip_main.dat"
+
+
+# Output ephemerides.
+EPHEMERIS_PLANETS = BASE_DIRECTORY / "planets.bsp"
+EPHEMERIS_STARS = BASE_DIRECTORY / "stars.dat"
 
 
 def _initialise():
@@ -79,8 +87,7 @@ def _initialise():
     return message
 
 
-def _create_ephemeris_planets(
-    data_path ):
+def _create_ephemeris_planets():
     '''
     Create a planet ephemeris for astroskyfield, from today's date,
     ending at 10 (ten) years from today.
@@ -93,8 +100,7 @@ def _create_ephemeris_planets(
         https://github.com/skyfielders/python-skyfield/issues/531
     '''
     message = ""
-    in_bsp = data_path / IN_BSP
-    if in_bsp.exists():
+    if IN_BSP.is_file():
         years_from_today = 10
         today = date.today()
         start_date = today - timedelta( days = 31 )
@@ -106,7 +112,7 @@ def _create_ephemeris_planets(
                 f"python3 -m jplephem excerpt "
                 f"{ start_date.strftime( date_format ) } "
                 f"{ end_date.strftime( date_format ) } "
-                f"{ in_bsp } { data_path / 'planets.bsp' }",
+                f"{ IN_BSP } { EPHEMERIS_PLANETS }",
                 utils.VENV_BUILD ) )
 
         if stderr_:
@@ -118,22 +124,20 @@ def _create_ephemeris_planets(
             message = f"Return code: { return_code }"
 
     else:
-        message = f"Cannot locate { in_bsp }"
+        message = f"Cannot locate { IN_BSP }"
 
     return message
 
 
-def _create_ephemeris_stars(
-    data_path ):
+def _create_ephemeris_stars():
     '''
     Create a star ephemeris for astroskyfield.
     '''
     message = ""
-    hip_main_dat = data_path / HIP_MAIN_DAT
-    if hip_main_dat.exists():
+    if HIP_MAIN_DAT.is_file():
         content = ""
         hips = [ star[ 1 ] for star in AstroBase.STARS ]
-        with open( hip_main_dat, 'r', encoding = "utf-8" ) as f:
+        with open( HIP_MAIN_DAT, 'r', encoding = "utf-8" ) as f:
             for line in f:
                 # HIP is located at bytes 9 - 14
                 #    http://cdsarc.u-strasbg.fr/ftp/cats/I/239/ReadMe
@@ -142,18 +146,18 @@ def _create_ephemeris_stars(
                     content += line
 
         indicatorbase.IndicatorBase.write_text_file(
-            data_path / "stars.dat",
+            f"{ EPHEMERIS_STARS }",
             content )
 
     else:
-        message = f"Cannot locate { hip_main_dat }"
+        message = f"Cannot locate { HIP_MAIN_DAT }"
 
     return message
 
 
 def build( out_path ):
     '''
-    Called by the build wheel process to build planets.bsp and stars.dat for use
+    Called by the build wheel process to build planets.bsp and stars.dat used
     by astroskyfield.
 
     Only do the build if astroskyfield is part of the release; otherwise skip.
@@ -168,7 +172,6 @@ def build( out_path ):
     an empty message so that the build wheel process continues.
     However, emit a warning to the console!
     '''
-
     manifest_specific_dot_in = (
         Path.cwd() / "indicatorlunar" / "MANIFESTspecific.in" )
 
@@ -178,14 +181,20 @@ def build( out_path ):
     content = ''.join( content )
 
     message = ""
-    if "exclude src/indicatorlunar/astroskyfield.py" not in content:
+    if "exclude src/indicatorlunar/astroskyfield.py" in content:
         if indicatorbase.IndicatorBase.is_64_bit_or_more():
-            data_path = Path( out_path ) / "data"
             message = _initialise()
             if not message:
-                message = _create_ephemeris_planets( data_path )
+                message = _create_ephemeris_planets()
                 if not message:
-                    message = _create_ephemeris_stars( data_path )
+                    message = _create_ephemeris_stars()
+                    if not message:
+                        shutil.copy( EPHEMERIS_PLANETS, out_path )
+                        shutil.copy( EPHEMERIS_STARS, out_path )
+
+                        base = BASE_DIRECTORY.parent / "src" / "indicatorlunar"
+                        EPHEMERIS_PLANETS.rename( base / EPHEMERIS_PLANETS.name )
+                        EPHEMERIS_STARS.rename( base / EPHEMERIS_STARS.name )
 
         else:
             print(

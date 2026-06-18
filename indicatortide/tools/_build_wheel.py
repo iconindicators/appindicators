@@ -31,27 +31,15 @@ from . import create_countries_gauges
 from . import filter_ticon4
 
 
-def copy_file_to_release_and_move_to_source( file_, out_path ):
-    '''
-    Place the generated files must in the release directory for inclusion in
-    the wheel.
-
-    Also place the generated files in the same directory as the indicator so
-    that the indicator will run in development.
-    '''
-    shutil.copy( file_, out_path )
-
-    file_name = Path( file_ ).name
-    directory = Path( file_ ).parent.parent
-
-    Path( file_ ).rename(
-        Path( directory ) / "src" / "indicatortide" / file_name )
-
-
 def build( out_path ):
-    output_file_tar = filter_ticon4.run()
-    output_file = create_countries_gauges.run()
-    copy_file_to_release_and_move_to_source( output_file_tar, out_path )
-    copy_file_to_release_and_move_to_source( output_file, out_path )
+    output_file_tar = Path( filter_ticon4.run() )
+    output_file = Path ( create_countries_gauges.run() )
+
+    shutil.copy( output_file_tar, out_path )
+    shutil.copy( output_file, out_path )
+
+    base = Path( __file__ ).parent.parent / "src" / "indicatortide"
+    output_file_tar.rename( base / output_file_tar.name )
+    output_file.rename( base / output_file.name )
 
     return ""

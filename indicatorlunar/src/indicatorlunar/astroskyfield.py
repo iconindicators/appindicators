@@ -109,8 +109,8 @@
 #     Remove the line
 #         exclude src/indicatorlunar/astroskyfield.py
 #     Add the lines
-#         include src/indicatorlunar/data/planets.bsp
-#         include src/indicatorlunar/data/stars.dat
+#         include src/indicatorlunar/planets.bsp
+#         include src/indicatorlunar/stars.dat
 #
 # In pyprojectspecific.toml
 #     Remove ephem from the dependencies, leaving only sgp4
@@ -179,9 +179,9 @@ class AstroSkyfield( AstroBase ):
     # Alternatively, download a .bsp and use spkmerge
     #     https://github.com/skyfielders/python-skyfield/issues/123
     _EPHEMERIS_PLANETS = (
-        load( str( Path( __file__ ).parent / "data" / "planets.bsp" ) ) )
+        load( str( Path( __file__ ).parent / "planets.bsp" ) ) )
 
-    ephemeris_stars_path = Path( __file__ ).parent / "data" / "stars.dat"
+    ephemeris_stars_path = Path( __file__ ).parent / "stars.dat"
     with load.open( str( ephemeris_stars_path ) ) as f:
         _EPHEMERIS_STARS = hipparcos.load_dataframe( f )
 
