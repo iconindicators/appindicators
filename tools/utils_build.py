@@ -18,8 +18,6 @@
 
 '''
 Create a Python3 wheel.
-
-Requires polib to be installed by the calling script.
 '''
 
 
@@ -317,7 +315,7 @@ def _update_locale_source(
     version_indicatorbase ):
     '''
     Create the .pot file for indicatorbase, if required, otherwise update.
-    Create the .pot file for indicator, if required, otherwise update.
+    Create the .pot file for the indicator, if required, otherwise update.
     '''
     current_year_author = (
         f"{ _get_current_year() } { authors_emails[ 0 ][ 0 ] }" )
@@ -804,44 +802,61 @@ def _package_source(
     indicator,
     tag ):
 
-    directory_indicator = directory_dist / indicator
-
-    # Copy the ENTIRE project across and create a pyproject.toml and MANIFEST.in
-    # by combining those from indicatorbase and the indicator to include/exclude
-    # files/folders in the build.
-    shutil.copytree( indicator, directory_indicator )
-
-    shutil.copy(
-        Path( '.' ) / "indicatorbase" / "src" / "indicatorbase" / "indicatorbase.py",
-        Path( '.' ) / directory_indicator / "src" / indicator )
-
-    # The build process requires that a README.md be present in the src directory.
-    shutil.copy(
-        Path( '.' ) / directory_indicator / "README.md",
-        Path( '.' ) / directory_indicator / "src" / indicator )
-
-    pyproject_toml, version_indicator_base = (
-        _create_pyproject_dot_toml( indicator, directory_dist ) )
-
-    _create_manifest_dot_in( indicator, directory_dist )
-
-    config = configparser.ConfigParser()
-    config.read( pyproject_toml )
-
-    version_from_pyproject_toml = (
-        config.get( "project", "version" ).replace( "\"", '' ).strip() )
-
-    changelog_markdown = (
-        Path( indicator ) / "src" / indicator / "CHANGELOG.md" )
-
-    version_from_changelog_markdown = (
-        _get_version_in_changelog_markdown( changelog_markdown ) )
-
     message = ""
-    if version_from_pyproject_toml != version_from_changelog_markdown:
-        message = (
-            f"{ indicator }: The most recent version in " +
-            "CHANGELOG.md does not match that in pyprojectspecific.toml\n" )
+
+    directory_indicator = directory_dist / indicator
+    Path( directory_indicator ).mkdir( parents = True, exist_ok = True )
+
+    # Mechanism to allow an indicator to run some functionality before the
+    # build starts.
+    #
+    # More formally, an indicator with a build script
+    #
+    #   { indicator } / tools / _build_wheel.py
+    #
+    # with a function called
+    #
+    #   build( out_path )
+    #
+    # will be called now.
+    #
+    # For example:
+    #    indicatorlunar's astroskyfield requires planets.bsp and stars.dat which
+    #    are built by the script.
+    #
+    #    indicatortide requires 122848-filtered.tar.xz which is built by the
+    #    script.
+    indicator_build_script = Path( indicator ) / "tools" / "_build_wheel.py"
+    if Path( indicator_build_script ).exists():
+        module = f"{ indicator }.tools._build_wheel"
+        indicator_build_wheel = importlib.import_module( module )
+        out_path = directory_dist / indicator / "src" / indicator
+        out_path.mkdir( parents = True, exist_ok = True )        
+        message = indicator_build_wheel.build( out_path )
+
+    # Start putting together the source and metafiles for the wheel build...
+    if not message:
+        # Combine indicatorbase pyprojectbase.toml and the indicator's
+        # pyprojectspecific.toml into the final pyproject.toml.
+        pyproject_toml, version_indicator_base = (
+            _create_pyproject_dot_toml( indicator, directory_dist ) )
+
+        config = configparser.ConfigParser()
+        config.read( pyproject_toml )
+
+        version_from_pyproject_toml = (
+            config.get( "project", "version" ).replace( "\"", '' ).strip() )
+
+        changelog_markdown = (
+            Path( indicator ) / "src" / indicator / "CHANGELOG.md" )
+
+        version_from_changelog_markdown = (
+            _get_version_in_changelog_markdown( changelog_markdown ) )
+
+        if version_from_pyproject_toml != version_from_changelog_markdown:
+            message = (
+                f"{ indicator }: The most recent version in "
+                "CHANGELOG.md does not match that in pyprojectspecific.toml\n" )
 
     if not message:
         authors_emails = utils.get_pyproject_toml_authors( config )
@@ -856,6 +871,23 @@ def _package_source(
                 start_year,
                 version_from_pyproject_toml,
                 version_indicator_base ) )
+
+    if not message:
+        # Copy the entire indicator project.
+        shutil.copytree( indicator, directory_indicator, dirs_exist_ok = True )
+
+        shutil.copy(
+            Path( '.' ) / "indicatorbase" / "src" / "indicatorbase" / "indicatorbase.py",
+            Path( '.' ) / directory_indicator / "src" / indicator )
+
+        # The build process requires README.md be present in the src directory.
+        shutil.copy(
+            Path( '.' ) / directory_indicator / "README.md",
+            Path( '.' ) / directory_indicator / "src" / indicator )
+
+        # Combine indicatorbase MANIFESTin.toml and the indicator's
+        # MANIFESTspecific.in into the final MANIFEST.in.
+        _create_manifest_dot_in( indicator, directory_dist )
 
     if not message:
         message = _build_locale_for_release( directory_dist, indicator )
@@ -912,26 +944,6 @@ def _package_source(
         _create_symbolic_icons(
             directory_dist,
             indicator )
-
-        # If an indicator has a build script located at
-        #   { indicator } / tools / _build_wheel.py
-        # with a function called
-        #   build( out_path )
-        # that function will be called now.
-        #
-        # For example, indicatorlunar's astroskyfield requires planets.bsp
-        # and stars.dat to be built and included as part of the wheel which
-        # can be done in the indicator's build script.
-        #
-        # Note that any messages written to stdout by the indicator's build
-        # script will appear AFTER the messages written by the Python3 build
-        # process despite happening BEFORE!
-        indicator_build_script = Path( indicator ) / "tools" / "_build_wheel.py"
-        if Path( indicator_build_script ).exists():
-            module = f"{ indicator }.tools._build_wheel"
-            indicator_build_wheel = importlib.import_module( module )
-            out_path = directory_dist / indicator / "src" / indicator
-            message = indicator_build_wheel.build( out_path )
 
     return message
 
