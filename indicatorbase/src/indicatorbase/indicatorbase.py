@@ -445,7 +445,7 @@ class IndicatorBase( ABC ):
 
                 json_ = json.loads( f.read().decode( "utf-8" ) )
 
-        except ( HTTPError, URLError ) as e:
+        except ( HTTPError, URLError, TimeoutError ) as e:
             if not ignore_failure:
                 if isinstance( e.reason, socket.timeout ):
                     error_timeout = True
@@ -2256,7 +2256,7 @@ class IndicatorBase( ABC ):
         editable = True,
         wrap_mode = Gtk.WrapMode.WORD ):
         '''
-        Return a treeview.
+        Return a textview.
         '''
         textview = Gtk.TextView()
         textview.get_buffer().set_text( text )
@@ -3154,7 +3154,7 @@ class IndicatorBase( ABC ):
 
             downloaded = True
 
-        except URLError as e:
+        except ( HTTPError, URLError, TimeoutError ) as e:
             if IndicatorBase._LOGGING_INITIALISED:
                 logging.error( "Error downloading from " + str( url ) )
                 logging.exception( e )
@@ -3821,3 +3821,4 @@ class TruncatedFileHandler( logging.handlers.RotatingFileHandler ):
         Path( self.baseFilename ).unlink( missing_ok = True )
         self.mode = 'a'
         self.stream = self._open()
+
