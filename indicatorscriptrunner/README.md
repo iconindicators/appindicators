@@ -13,7 +13,7 @@ Installation / Updating
 1. Install operating system packages:
 
     ```
-    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv
+    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv wget
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorscriptrunner`, including icons, .desktop and run script:
@@ -38,7 +38,7 @@ Installation / Updating
 1. Install operating system packages:
 
     ```
-    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv
+    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wget
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorscriptrunner`, including icons, .desktop and run script:
@@ -58,12 +58,12 @@ Installation / Updating
 
 </details>
 
-<details><summary><b>Fedora 42 | Fedora 43</b></summary>
+<details><summary><b>Fedora 43 | Fedora 44</b></summary>
 
 1. Install operating system packages:
 
     ```
-    sudo dnf -y install cairo-gobject-devel gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip
+    sudo dnf -y install cairo-gobject-devel gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip wget
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorscriptrunner`, including icons, .desktop and run script:
@@ -85,7 +85,7 @@ Installation / Updating
 1. Install operating system packages:
 
     ```
-    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv
+    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv wget
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorscriptrunner`, including icons, .desktop and run script:
@@ -100,12 +100,32 @@ Installation / Updating
     ```
 </details>
 
-<details><summary><b>Manjaro 25 | Manjaro 26</b></summary>
+<details><summary><b>Kubuntu 26.04 | Lubuntu 26.04 | Ubuntu 26.04 | Ubuntu Budgie 26.04 | Ubuntu Cinnamon 26.04</b></summary>
 
 1. Install operating system packages:
 
     ```
-    sudo pacman -S --noconfirm cairo gcc libayatana-appindicator pkgconf
+    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wget
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorscriptrunner`, including icons, .desktop and run script:
+    ```
+    indicator=indicatorscriptrunner && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorscriptrunner-1.0.28-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
+<details><summary><b>Manjaro 26 Gnome</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo pacman -S --noconfirm cairo gcc libayatana-appindicator pkgconf wget
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorscriptrunner`, including icons, .desktop and run script:
@@ -125,7 +145,7 @@ Installation / Updating
 1. Install operating system packages:
 
     ```
-    sudo zypper install -y cairo-devel gcc gobject-introspection-devel python3-devel typelib-1_0-AyatanaAppIndicator3-0_1
+    sudo zypper install -y cairo-devel gcc gobject-introspection-devel python3-devel typelib-1_0-AyatanaAppIndicator3-0_1 wget
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorscriptrunner`, including icons, .desktop and run script:
@@ -140,6 +160,26 @@ Installation / Updating
     ```
 3. Install the `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` [extension](https://extensions.gnome.org/extension/615/appindicator-support).
 
+</details>
+
+<details><summary><b>Xubuntu 26.04</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wget
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorscriptrunner`, including icons, .desktop and run script:
+    ```
+    indicator=indicatorscriptrunner && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorscriptrunner-1.0.28-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
 </details>
 
 
@@ -164,7 +204,7 @@ Config / Log
 
 During the course of normal operation, the indicator may write to the config at `$HOME/.config/indicatorscriptrunner`.
 
-In the event an error occurs, a log file will be written to `$HOME/indicatorscriptrunner.log`.
+In the event an error occurs, a log file should be written to `$HOME/indicatorscriptrunner.log`.  Running the indicator from the terminal (refer to the previous section `Usage`) should show any warnings/errors which do not appear in the log.
 
 
 
@@ -194,7 +234,7 @@ Uninstall
 1. Uninstall operating system packages:
 
     ```
-    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv
+    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv wget
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -222,7 +262,7 @@ Uninstall
 1. Uninstall operating system packages:
 
     ```
-    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv
+    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wget
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -245,12 +285,12 @@ Uninstall
 
 </details>
 
-<details><summary><b>Fedora 42 | Fedora 43</b></summary>
+<details><summary><b>Fedora 43 | Fedora 44</b></summary>
 
 1. Uninstall operating system packages:
 
     ```
-    sudo dnf -y remove cairo-gobject-devel gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip
+    sudo dnf -y remove cairo-gobject-devel gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip wget
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -280,7 +320,7 @@ Uninstall
 1. Uninstall operating system packages:
 
     ```
-    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv
+    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv wget
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -303,12 +343,40 @@ Uninstall
 
 </details>
 
-<details><summary><b>Manjaro 25 | Manjaro 26</b></summary>
+<details><summary><b>Kubuntu 26.04 | Lubuntu 26.04 | Ubuntu 26.04 | Ubuntu Budgie 26.04 | Ubuntu Cinnamon 26.04</b></summary>
 
 1. Uninstall operating system packages:
 
     ```
-    sudo pacman -R --noconfirm cairo gcc libayatana-appindicator pkgconf
+    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wget
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatorscriptrunner && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatorscriptrunner` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatorscriptrunner` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
+
+</details>
+
+<details><summary><b>Manjaro 26 Gnome</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo pacman -R --noconfirm cairo gcc libayatana-appindicator pkgconf wget
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -336,7 +404,7 @@ Uninstall
 1. Uninstall operating system packages:
 
     ```
-    sudo zypper remove -y cairo-devel gcc gobject-introspection-devel python3-devel typelib-1_0-AyatanaAppIndicator3-0_1
+    sudo zypper remove -y cairo-devel gcc gobject-introspection-devel python3-devel typelib-1_0-AyatanaAppIndicator3-0_1 wget
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -358,6 +426,34 @@ Uninstall
     If no other indicators remain installed, the virtual environment will be deleted.
 
 3. The `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` extension may be turned [off](https://extensions.gnome.org/extension/615/appindicator-support) if no longer in use by other indicators.
+
+</details>
+
+<details><summary><b>Xubuntu 26.04</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wget
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatorscriptrunner && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatorscriptrunner` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatorscriptrunner` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
 
 </details>
 

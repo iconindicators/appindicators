@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatortest 1.0.20\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-03-01 13:40+1100\n"
+"POT-Creation-Date: 2026-06-20 09:19+1000\n"
 "PO-Revision-Date: 2025-03-14 18:25+1100\n"
 "Last-Translator: <author name> <<author email>>\n"
 "Language-Team: <English language name for ru>\n"
@@ -17,170 +17,178 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: indicatortest.py:44
+#: indicatortest.py:47
 msgid "Indicator Test"
 msgstr ""
 
-#: indicatortest.py:54
+#: indicatortest.py:57
 msgid "Test Indicator"
 msgstr ""
 
-#: indicatortest.py:60
+#: indicatortest.py:63
 msgid "Exercises a range of indicator functionality."
 msgstr ""
 
-#: indicatortest.py:97
+#: indicatortest.py:100
 msgid "Information"
 msgstr ""
 
-#: indicatortest.py:105
+#: indicatortest.py:108
 msgid "Functionality"
 msgstr ""
 
-#: indicatortest.py:123
+#: indicatortest.py:127
 msgid "Machine:  "
 msgstr ""
 
-#: indicatortest.py:124
+#: indicatortest.py:128
 msgid "Node:  "
 msgstr ""
 
-#: indicatortest.py:125
+#: indicatortest.py:129
 msgid "Processor:  "
 msgstr ""
 
-#: indicatortest.py:126
+#: indicatortest.py:130
 msgid "Release:  "
 msgstr ""
 
-#: indicatortest.py:127
+#: indicatortest.py:131
 msgid "System:  "
 msgstr ""
 
-#: indicatortest.py:128
+#: indicatortest.py:132
 msgid "Version:  "
 msgstr ""
 
-#: indicatortest.py:136
+#: indicatortest.py:140
 msgid "Platform | Uname"
 msgstr ""
 
-#: indicatortest.py:175
+#: indicatortest.py:179
 msgid "Desktop"
 msgstr ""
 
-#: indicatortest.py:211
+#: indicatortest.py:215
 msgid "Icon Theme"
 msgstr ""
 
-#: indicatortest.py:225
+#: indicatortest.py:229
 msgid "Terminal:  "
 msgstr ""
 
-#: indicatortest.py:227 indicatortest.py:237
+#: indicatortest.py:231 indicatortest.py:241
 msgid "Unknown terminal!"
 msgstr ""
 
-#: indicatortest.py:235
+#: indicatortest.py:239
 msgid "Execution flag:  "
 msgstr ""
 
-#: indicatortest.py:246
+#: indicatortest.py:250
 msgid "Terminal"
 msgstr ""
 
-#: indicatortest.py:257
+#: indicatortest.py:261
 msgid "Menu item"
 msgstr ""
 
-#: indicatortest.py:262
+#: indicatortest.py:266
 msgid "Radio menu item"
 msgstr ""
 
-#: indicatortest.py:269
+#: indicatortest.py:273
 msgid "Menu item with a bullet"
 msgstr ""
 
-#: indicatortest.py:275
+#: indicatortest.py:279
 msgid "Menu item with a space"
 msgstr ""
 
-#: indicatortest.py:281
+#: indicatortest.py:285
 msgid "Menu Items"
 msgstr ""
 
-#: indicatortest.py:293
+#: indicatortest.py:297
 msgid "Reset icon"
 msgstr ""
 
-#: indicatortest.py:314
+#: indicatortest.py:318
 msgid "Icon"
 msgstr ""
 
-#: indicatortest.py:326
+#: indicatortest.py:330
 msgid "Reset label"
 msgstr ""
 
-#: indicatortest.py:334
+#: indicatortest.py:338
 msgid "Show current time in label"
 msgstr ""
 
-#: indicatortest.py:344
+#: indicatortest.py:348
 msgid "Show current time in OSD"
 msgstr ""
 
-#: indicatortest.py:348
+#: indicatortest.py:352
 msgid "Current time..."
 msgstr ""
 
-#: indicatortest.py:353
+#: indicatortest.py:357
 msgid "Label | Tooltip | OSD"
 msgstr ""
 
-#: indicatortest.py:373
+#: indicatortest.py:377
 msgid "Copy from clipboard"
 msgstr ""
 
-#: indicatortest.py:382
+#: indicatortest.py:386
 msgid "Copy from primary"
 msgstr ""
 
-#: indicatortest.py:391
+#: indicatortest.py:395
 msgid "Copy current time to clipboard"
 msgstr ""
 
-#: indicatortest.py:400
+#: indicatortest.py:404
 msgid "Copy current time to primary"
 msgstr ""
 
-#: indicatortest.py:409
+#: indicatortest.py:413
 msgid "Clipboard"
 msgstr ""
 
-#: indicatortest.py:455
+#: indicatortest.py:459
 msgid "Execute Terminal Command"
 msgstr ""
 
-#: indicatortest.py:501
+#: indicatortest.py:505
 msgid ""
 "Cannot run script as no terminal and/or terminal execution flag found; "
 "please install gnome-terminal."
 msgstr ""
 
-#: indicatortest.py:515
+#: indicatortest.py:519
 msgid ""
 "Cannot run script as qterminal incorrectly parses arguments; please install "
 "gnome-terminal instead."
 msgstr ""
 
-#: indicatortest.py:545 indicatortest.py:546
+#: indicatortest.py:547
+msgid "Show Project Homepage"
+msgstr ""
+
+#: indicatortest.py:554
+msgid "Webview"
+msgstr ""
+
+#: indicatortest.py:577 indicatortest.py:578
 msgid "Enable/disable X"
 msgstr ""
 
-#: indicatortest.py:564
+#: indicatortest.py:596
 msgid "Day of Week"
 msgstr ""
 
-#: indicatortest.py:571
+#: indicatortest.py:603
 msgid "Days of week containing an 'n' are bold."
 msgstr ""

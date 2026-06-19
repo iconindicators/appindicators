@@ -70,14 +70,6 @@ Until installing pandas/numpy on 32 bit is resolved and given astroskyfield stil
 One option is to clean up astroskyfield for release but release both astroskyfield and astropyphem.  The Python pip install instructions will have to include a bash command to determine if 32 bit (so install ephem) or 64 bit (so install skyfield and pandas/numpy).  In indicatorlunar, internally switch between astropyephem and astroskyfield if on 32 bit or 64 bit respectively.
 
 
-### Access Data at Runtime
-Reading
-    https://setuptools.pypa.io/en/latest/userguide/datafiles.html#accessing-data-files-at-runtime
-it appears that data files which are part of the installation should be accessed via importlib.resources which is available since Python 3.10.
-Applies to locale (which works fine as is) and stars.dat / planets.bsp for astroskyfield.
-Consider this once Ubuntu 20.04 / Debian 11 (et al) are no longer supported.
-
-
 ### Migrate to GTK4
 May need to continue to run as GTK3 simulataneously.
 - https://discourse.gnome.org/t/migrating-gtk3-treestore-to-gtk4-liststore-and-handling-child-rows/12159

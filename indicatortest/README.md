@@ -38,7 +38,7 @@ Installation / Updating
 1. Install operating system packages:
 
     ```
-    sudo apt-get -y install calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv wl-clipboard wmctrl
+    sudo apt-get -y install calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard wmctrl
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
@@ -58,12 +58,12 @@ Installation / Updating
 
 </details>
 
-<details><summary><b>Fedora 42 | Fedora 43</b></summary>
+<details><summary><b>Fedora 43 | Fedora 44</b></summary>
 
 1. Install operating system packages:
 
     ```
-    sudo dnf -y install cairo-gobject-devel calendar fortune-mod gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip wl-clipboard wmctrl
+    sudo dnf -y install cairo-gobject-devel calendar fortune-mod gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip wl-clipboard
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
@@ -80,7 +80,47 @@ Installation / Updating
 
 </details>
 
-<details><summary><b>Kubuntu 24.04 | Linux Mint Cinnamon 21 | Linux Mint Cinnamon 22 | Lubuntu 24.04 | Ubuntu 22.04 | Ubuntu 24.04 | Ubuntu Budgie 24.04 | Ubuntu MATE 24.04 | Ubuntu Unity 24.04 | Xubuntu 24.04</b></summary>
+<details><summary><b>Kubuntu 24.04 | Lubuntu 24.04 | Ubuntu 22.04</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo apt-get -y install calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gir1.2-webkit2-4.1 libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv wl-clipboard wmctrl
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.3/indicatortest-1.0.20-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
+<details><summary><b>Kubuntu 26.04</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo apt-get -y install calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gir1.2-webkit2-4.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatortest-1.0.20-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
+<details><summary><b>Linux Mint Cinnamon 21 | Linux Mint Cinnamon 22 | Ubuntu 24.04 | Ubuntu Budgie 24.04 | Ubuntu MATE 24.04 | Ubuntu Unity 24.04 | Xubuntu 24.04</b></summary>
 
 1. Install operating system packages:
 
@@ -100,12 +140,32 @@ Installation / Updating
     ```
 </details>
 
-<details><summary><b>Manjaro 25 | Manjaro 26</b></summary>
+<details><summary><b>Lubuntu 26.04</b></summary>
 
 1. Install operating system packages:
 
     ```
-    sudo pacman -S --noconfirm cairo fortune-mod gcc libayatana-appindicator pkgconf wl-clipboard wmctrl
+    sudo apt-get -y install calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gir1.2-webkit2-4.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard wmctrl
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatortest-1.0.20-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
+<details><summary><b>Manjaro 26 Gnome</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo pacman -S --noconfirm cairo fortune-mod gcc libayatana-appindicator pkgconf wl-clipboard
     ```
 
 2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
@@ -142,6 +202,66 @@ Installation / Updating
 
 </details>
 
+<details><summary><b>Ubuntu 26.04 | Ubuntu Budgie 26.04</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo apt-get -y install calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatortest-1.0.20-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
+<details><summary><b>Ubuntu Cinnamon 26.04</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo apt-get -y install calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard wmctrl
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatortest-1.0.20-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
+<details><summary><b>Xubuntu 26.04</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo apt-get -y install calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7 gir1.2-webkit2-4.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard wmctrl
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortest`, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatortest-1.0.20-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
 
 
 ---
@@ -162,7 +282,7 @@ Cache / Config / Log
 
 During the course of normal operation, the indicator may write to the cache at `$HOME/.cache/indicatortest` and/or the config at `$HOME/.config/indicatortest`.
 
-In the event an error occurs, a log file will be written to `$HOME/indicatortest.log`.
+In the event an error occurs, a log file should be written to `$HOME/indicatortest.log`.  Running the indicator from the terminal (refer to the previous section `Usage`) should show any warnings/errors which do not appear in the log.
 
 
 
@@ -227,7 +347,7 @@ Uninstall
 1. Uninstall operating system packages:
 
     ```
-    sudo apt-get -y remove calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv wl-clipboard wmctrl
+    sudo apt-get -y remove calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard wmctrl
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -250,12 +370,12 @@ Uninstall
 
 </details>
 
-<details><summary><b>Fedora 42 | Fedora 43</b></summary>
+<details><summary><b>Fedora 43 | Fedora 44</b></summary>
 
 1. Uninstall operating system packages:
 
     ```
-    sudo dnf -y remove cairo-gobject-devel calendar fortune-mod gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip wl-clipboard wmctrl
+    sudo dnf -y remove cairo-gobject-devel calendar fortune-mod gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip wl-clipboard
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -280,7 +400,63 @@ Uninstall
 
 </details>
 
-<details><summary><b>Kubuntu 24.04 | Linux Mint Cinnamon 21 | Linux Mint Cinnamon 22 | Lubuntu 24.04 | Ubuntu 22.04 | Ubuntu 24.04 | Ubuntu Budgie 24.04 | Ubuntu MATE 24.04 | Ubuntu Unity 24.04 | Xubuntu 24.04</b></summary>
+<details><summary><b>Kubuntu 24.04 | Lubuntu 24.04 | Ubuntu 22.04</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo apt-get -y remove calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gir1.2-webkit2-4.1 libcairo2-dev libgirepository1.0-dev libnotify-bin pulseaudio-utils python3-pip python3-venv wl-clipboard wmctrl
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatortest` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatortest` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
+
+</details>
+
+<details><summary><b>Kubuntu 26.04</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo apt-get -y remove calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gir1.2-webkit2-4.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatortest` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatortest` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
+
+</details>
+
+<details><summary><b>Linux Mint Cinnamon 21 | Linux Mint Cinnamon 22 | Ubuntu 24.04 | Ubuntu Budgie 24.04 | Ubuntu MATE 24.04 | Ubuntu Unity 24.04 | Xubuntu 24.04</b></summary>
 
 1. Uninstall operating system packages:
 
@@ -308,12 +484,40 @@ Uninstall
 
 </details>
 
-<details><summary><b>Manjaro 25 | Manjaro 26</b></summary>
+<details><summary><b>Lubuntu 26.04</b></summary>
 
 1. Uninstall operating system packages:
 
     ```
-    sudo pacman -R --noconfirm cairo fortune-mod gcc libayatana-appindicator pkgconf wl-clipboard wmctrl
+    sudo apt-get -y remove calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gir1.2-webkit2-4.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard wmctrl
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatortest` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatortest` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
+
+</details>
+
+<details><summary><b>Manjaro 26 Gnome</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo pacman -R --noconfirm cairo fortune-mod gcc libayatana-appindicator pkgconf wl-clipboard
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
@@ -363,6 +567,90 @@ Uninstall
     If no other indicators remain installed, the virtual environment will be deleted.
 
 3. The `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` extension may be turned [off](https://extensions.gnome.org/extension/615/appindicator-support) if no longer in use by other indicators.
+
+</details>
+
+<details><summary><b>Ubuntu 26.04 | Ubuntu Budgie 26.04</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo apt-get -y remove calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatortest` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatortest` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
+
+</details>
+
+<details><summary><b>Ubuntu Cinnamon 26.04</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo apt-get -y remove calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard wmctrl
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatortest` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatortest` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
+
+</details>
+
+<details><summary><b>Xubuntu 26.04</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo apt-get -y remove calendar fortune-mod fortunes gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7 gir1.2-webkit2-4.1 libcairo2-dev libgirepository-2.0-dev libnotify-bin python3-pip python3-venv wl-clipboard wmctrl
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatortest && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatortest` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatortest` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
 
 </details>
 

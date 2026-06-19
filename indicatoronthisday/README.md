@@ -22,7 +22,7 @@ Installation / Updating
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.19-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.20-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
@@ -47,7 +47,7 @@ Installation / Updating
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.19-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.20-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
@@ -58,7 +58,7 @@ Installation / Updating
 
 </details>
 
-<details><summary><b>Fedora 42 | Fedora 43</b></summary>
+<details><summary><b>Fedora 43 | Fedora 44</b></summary>
 
 1. Install operating system packages:
 
@@ -72,7 +72,7 @@ Installation / Updating
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.19-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.20-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
@@ -94,7 +94,47 @@ Installation / Updating
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.19-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.20-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
+<details><summary><b>Kubuntu 26.04 | Lubuntu 26.04 | Ubuntu 26.04 | Ubuntu Budgie 26.04 | Ubuntu Cinnamon 26.04</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo apt-get -y install calendar gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev python3-pip python3-venv wl-clipboard
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatoronthisday`, including icons, .desktop and run script:
+    ```
+    indicator=indicatoronthisday && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.20-py3-none-any.whl && \
+    deactivate && \
+    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
+    ```
+</details>
+
+<details><summary><b>Xubuntu 26.04</b></summary>
+
+1. Install operating system packages:
+
+    ```
+    sudo apt-get -y install calendar gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7 libcairo2-dev libgirepository-2.0-dev python3-pip python3-venv wl-clipboard
+    ```
+
+2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatoronthisday`, including icons, .desktop and run script:
+    ```
+    indicator=indicatoronthisday && \
+    venv=$HOME/.local/venv_indicators && \
+    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
+    . ${venv}/bin/activate && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatoronthisday-1.0.20-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
@@ -120,7 +160,7 @@ Cache / Config / Log
 
 During the course of normal operation, the indicator may write to the cache at `$HOME/.cache/indicatoronthisday` and/or the config at `$HOME/.config/indicatoronthisday`.
 
-In the event an error occurs, a log file will be written to `$HOME/indicatoronthisday.log`.
+In the event an error occurs, a log file should be written to `$HOME/indicatoronthisday.log`.  Running the indicator from the terminal (refer to the previous section `Usage`) should show any warnings/errors which do not appear in the log.
 
 
 
@@ -193,7 +233,7 @@ Uninstall
 
 </details>
 
-<details><summary><b>Fedora 42 | Fedora 43</b></summary>
+<details><summary><b>Fedora 43 | Fedora 44</b></summary>
 
 1. Uninstall operating system packages:
 
@@ -229,6 +269,62 @@ Uninstall
 
     ```
     sudo apt-get -y remove calendar gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository1.0-dev python3-pip python3-venv wl-clipboard
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatoronthisday && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatoronthisday` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatoronthisday` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
+
+</details>
+
+<details><summary><b>Kubuntu 26.04 | Lubuntu 26.04 | Ubuntu 26.04 | Ubuntu Budgie 26.04 | Ubuntu Cinnamon 26.04</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo apt-get -y remove calendar gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev python3-pip python3-venv wl-clipboard
+    ```
+
+2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+    ```
+    indicator=indicatoronthisday && \
+    venv=$HOME/.local/venv_indicators && \
+    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
+    . ${venv}/bin/activate && \
+    python3 -m pip uninstall --yes ${indicator} && \
+    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
+    deactivate && \
+    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
+    ```
+
+    The configuration directory `$HOME/.config/indicatoronthisday` will not be deleted.
+
+    The cache directory `$HOME/.cache/indicatoronthisday` will be deleted.
+
+    If no other indicators remain installed, the virtual environment will be deleted.
+
+</details>
+
+<details><summary><b>Xubuntu 26.04</b></summary>
+
+1. Uninstall operating system packages:
+
+    ```
+    sudo apt-get -y remove calendar gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7 libcairo2-dev libgirepository-2.0-dev python3-pip python3-venv wl-clipboard
     ```
 
 2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
