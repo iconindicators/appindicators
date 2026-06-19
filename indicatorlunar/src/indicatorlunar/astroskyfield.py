@@ -19,6 +19,13 @@
 ''' Calculate astronomical information using Skyfield. '''
 
 
+#TODO Have deleted the file
+#    tools/convert_minor_planet_or_comet_data.py
+# from the repository as I suspect it is no longer needed.
+# Just in case (if needed for when/if astroskyfield comes online):
+#    https://github.com/iconindicators/appindicators/blob/4d3c73ecff0834fa0ffb937add06d268652356b0/indicatorlunar/tools/convert_minor_planet_or_comet_data.py
+
+
 #TODO Doing more reading; it is possible that numpy/pandas did not install on
 # the Debian 12 32 bit laptop due to some error; this suggests that numpy/pandas
 # should install and so too then should skyfield.
