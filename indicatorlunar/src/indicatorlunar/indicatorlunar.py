@@ -16,7 +16,6 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-
 ''' Application indicator for the home astronomer. '''
 
 
@@ -2207,7 +2206,7 @@ class IndicatorLunar( IndicatorBase ):
                 tooltip_text = _(
                     "If a body sets before sunset,\n" +
                     "show the body's next rise instead\n" +
-                    "(excludes satellites)." ),
+                    "(excludes moon and satellites)." ),
                 active = self.show_rise_when_set_before_sunset ) )
 
         grid.attach( show_rise_when_set_before_sunset_checkbutton, 0, 0, 1, 1 )
