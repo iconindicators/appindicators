@@ -255,10 +255,8 @@ which should fail, then:
 
 Repeat for each indicator, or as each indicator is run.
 
-**Run a Script**
-
-To run any of the scripts in `tools`, under `Run Configurations...` for the script, ensure that `Working Directory` is set to `Default` and the `Python` interpreter is set to `python3`.
-
+**Run Script**
+To run any of the scripts in `tools`, under `Run Configurations...` for the script, ensure that `Working Directory` is set to `Default` and the `Python` interpreter is set to `python3` (do not use a `venv`).  If the script takes arguments, such as the indicator name, add to the `Program arguments` under the `Arguments` tab.
 References:
 
 - [https://www.pydev.org/manual_101_interpreter.html](https://www.pydev.org/manual_101_interpreter.html)
