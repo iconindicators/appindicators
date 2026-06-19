@@ -31,6 +31,9 @@ import gi
 gi.require_version( "Gtk", "3.0" )
 from gi.repository import Gtk
 
+gi.require_version( 'WebKit2', '4.1' )
+from gi.repository import WebKit2
+
 gi.require_version( "Pango", "1.0" )
 from gi.repository import Pango
 
@@ -107,6 +110,7 @@ class IndicatorTest( IndicatorBase ):
         self._build_menu_icon( menu )
         self._build_menu_label_tooltip_osd( menu )
         self._build_menu_execute_command( menu )
+        self._build_menu_webview( menu )
 
         if self.is_clipboard_supported():
             self._build_menu_clipboard( menu )
@@ -530,6 +534,34 @@ class IndicatorTest( IndicatorBase ):
                 args = ( command_, ) ).start()
 
             print( "Executing command: " + command_ )
+
+
+    def _build_menu_webview(
+        self,
+        menu ):
+
+        submenu = Gtk.Menu()
+
+        self.create_and_append_menuitem(
+            submenu,
+            _( "Show Project Homepage" ),
+            activate_functionandarguments = (
+                lambda menuitem: self._show_webview(), ),
+            indent = ( 2, 0 ) )
+
+        self.create_and_append_menuitem(
+            menu,
+            _( "Webview" ),
+            indent = ( 1, 1 ) ).set_submenu( submenu )
+
+
+    def _show_webview( self ):
+        window = Gtk.Window()
+        window.set_default_size( 600, 400 )
+        webview = WebKit2.WebView()
+        webview.load_uri( self.get_project_url_homepage() )
+        window.add( webview )
+        window.show_all()
 
 
     def on_preferences(
