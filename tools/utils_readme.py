@@ -58,7 +58,7 @@ class OperatingSystem( Enum ):
     LINUX_MINT_CINNAMON_22 = auto()
     LUBUNTU_2404 = auto()
     LUBUNTU_2604 = auto()
-    MANJARO_26 = auto()
+    MANJARO_26_GNOME = auto()
     OPENSUSE_TUMBLEWEED = auto()
     UBUNTU_2204 = auto()
     UBUNTU_2404 = auto()
@@ -99,7 +99,7 @@ OPERATING_SYSTEMS_FEDORA_BASED = {
 
 
 OPERATING_SYSTEMS_MANJARO_BASED = {
-    OperatingSystem.MANJARO_26 }
+    OperatingSystem.MANJARO_26_GNOME }
 
 
 OPERATING_SYSTEMS_OPENSUSE_BASED = {
@@ -244,7 +244,7 @@ def _get_install_uninstall(
             and
             _is_operating_system(
                 operating_system,
-                OperatingSystem.MANJARO_26,
+                OperatingSystem.MANJARO_26_GNOME,
                 OperatingSystem.OPENSUSE_TUMBLEWEED ) ):
 
             continue
@@ -638,6 +638,16 @@ def _get_operating_system_packages_debian(
             OperatingSystem.UBUNTU_UNITY_2404,
             OperatingSystem.XUBUNTU_2404 ) )
 
+    needs_webkit = (
+        _is_operating_system(
+            operating_system,
+            OperatingSystem.KUBUNTU_2404,
+            OperatingSystem.KUBUNTU_2604,
+            OperatingSystem.LUBUNTU_2404,
+            OperatingSystem.LUBUNTU_2604,
+            OperatingSystem.UBUNTU_2204,
+            OperatingSystem.XUBUNTU_2604 ) )
+
     needs_wmctrl = (
         _is_operating_system(
             operating_system,
@@ -705,8 +715,15 @@ def _get_operating_system_packages_debian(
         if needs_pulseaudio:
             packages.append( "pulseaudio-utils" )
 
+        if needs_webkit:
+            packages.append( "gir1.2-webkit2-4.1" )
+
         if needs_wmctrl:
             packages.append( "wmctrl" )
+
+    if _is_indicator( indicator, IndicatorName.INDICATORTIDE ):
+        if needs_webkit:
+            packages.append( "gir1.2-webkit2-4.1" )
 
     if _is_indicator( indicator, IndicatorName.INDICATORVIRTUALBOX ):
         if needs_notify:
