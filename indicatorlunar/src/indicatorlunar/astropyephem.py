@@ -56,6 +56,11 @@ class AstroPyEphem( AstroBase ):
 
 
     @staticmethod
+    def initialise():
+        return ""
+
+
+    @staticmethod
     def calculate(
         utc_now,
         latitude,

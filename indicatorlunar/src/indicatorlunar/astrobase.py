@@ -428,6 +428,17 @@ class AstroBase( ABC ):
 
     @staticmethod
     @abstractmethod
+    def initialise():
+        '''
+        Returns "" if the backend is initialised.
+
+        Otherwise returns a non-empty message.
+        '''
+        return ""
+
+
+    @staticmethod
+    @abstractmethod
     def calculate(
         utc_now,
         latitude,

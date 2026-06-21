@@ -19,6 +19,43 @@
 ''' Calculate astronomical information using Skyfield. '''
 
 
+#TODO Until Skyfield runs at a reasonable speed (compared to PyEphem)
+# when computing comets and minor planets, cannot release astroskyfield.
+#
+# Running the indicator with skyfield on Ubuntu 20.04 with debug = True yields:
+#
+#         magnitude : timing (seconds)
+#                 7 : 6
+#                 8 : 6
+#                 9 : 6
+#                10 : 7
+#                11 : 9
+#                12 : 16
+#                13 : 37
+#                14 : 77
+#                15 : 159
+#
+# Compare with PyEphem at around 2 to 3 seconds (even up to magnitude 15).
+
+
+#TODO If/when astroskyfield is released, installing on 32 bit will require pip
+# to do a local compilation.
+#
+# As such, installation on 32 bit is potentially painful for the average user
+# if the appropriate operating system packages for compilation are not
+# installed.
+#
+# Possible ideas for 32 bit support:
+#
+# 1) Build a 32 bit wheel of indicatorlunar which uses pyephem (not skyfield).
+#    Requires changes to the build script and perhaps a 32 bit version of the
+#    pyprojectspecific.toml, MANIFEDTspecific.in et al.
+#
+# 2) Pin numpy==1.24.3 and pandas==2.0.3 (according to Google AI) which are the
+#    last versions to install on 32 bit without requiring local compilation.
+#    This would work until skyfield needs a newer version of numpy/pandas.
+
+
 #TODO Have deleted the file
 #    tools/convert_minor_planet_or_comet_data.py
 # from the repository as I suspect it is no longer needed.
@@ -26,108 +63,21 @@
 #    https://github.com/iconindicators/appindicators/blob/4d3c73ecff0834fa0ffb937add06d268652356b0/indicatorlunar/tools/convert_minor_planet_or_comet_data.py
 
 
-#TODO Doing more reading; it is possible that numpy/pandas did not install on
-# the Debian 12 32 bit laptop due to some error; this suggests that numpy/pandas
-# should install and so too then should skyfield.
+#TODO If/when astroskyfield is included:
 #
-# Based on this reading:
+#    Add astroskyfield.py to locale/POTFILES.in.
 #
-#     https://numpy.org/doc/2.0/release/1.22.0-notes.html
-#     https://discuss.python.org/t/dropping-32-bit-packages/5476
-#     https://discuss.python.org/t/python-3-12-1-32-bit-unable-to-pip-install-pandas/42407
-#     https://stackoverflow.com/questions/78339788/how-can-i-use-numpy-and-pandas-on-python-3-8-32-bits
-#     https://pypi.org/project/pandas/2.0.3/#files
-
-
-#TODO If astroskyfield will be released, it will only be for 64 bit.
+#    In MANIFESTspecific.in
+#        Remove the line
+#            exclude src/indicatorlunar/astroskyfield.py
+#    Add the lines
+#        include src/indicatorlunar/planets.bsp
+#        include src/indicatorlunar/stars.dat
 #
-# So for 32 bit, only install ephem.
-# For 64 bit, install skyfield/pandas, but also ephem?
-#
-# What is the point of installing ephem on 64 bit?
-
-
-#TODO Is it possible to do a check to see if the planets.bsp date range is valid?
-# See TODO further down.
-# That is, starts at least a month before today's date AND runs far enough into
-# the future (whatever "far enough" means).
-# If the planets.bsp is not okay, then what?
-# Flash message to user?
-# Autoswitch to astropyephem?
-# I think that if planets.bsp is no good, then NONE of the calculations will work!
-#
-    # from skyfield.api import load
-    #
-    #
-    # def print_epoch( bsp ):
-    #     planets = load( bsp )
-    #
-    #     print( f"Name: { bsp }" )
-    #     print( f"Print: { planets }" )
-    #
-    #     for i in range( len( planets.segments ) ):
-    #         segment = planets.segments[ i ]
-    #         start, end = segment.time_range( load.timescale() )
-    #         print( f"\tCenter: { segment.center_name }" )
-    #         print( f"\tTarget: { segment.target_name }" )
-    #         print( f"\tDate range: { start.tdb_strftime() } - { end.tdb_strftime() }" )
-    #         print()
-    #
-    #     print()
-    #     print()
-    #
-    #
-    # print_epoch( "de442s.bsp" )
-    # print_epoch( "de442s_excerpt.bsp" )
-#
-# https://github.com/brandon-rhodes/python-jplephem/issues/60
-
-
-#TODO Document (perhaps on the GitHub page for indicatorlunar) how to make a
-# new planets.bsp
-# Refer to the PyPI jplephem page?
-
-
-#TODO Ran the indicator with skyfield on Ubuntu 20.04
-# with debug = True and got the following:
-# magnitude : timing (seconds)
-# 7 : 6
-# 8 : 6
-# 9 : 6
-# 10 : 7
-# 11 : 9
-# 12 : 16
-# 13 : 37
-# 14 : 77
-# 15 : 159
-#
-# Compare with PyEphem at around 2 to 3 seconds (even up to magnitude 15).
-
-
-#TODO If/when astroskyfield is included, add astroskyfield.py to
-# locale/POTFILES.in.
-
-
-#TODO If astropyephem is dropped, remove from POTFILES.in
-
-
-#TODO If astroskyfield is released:
-# In MANIFESTspecific.in
-#     Remove the line
-#         exclude src/indicatorlunar/astroskyfield.py
-#     Add the lines
-#         include src/indicatorlunar/planets.bsp
-#         include src/indicatorlunar/stars.dat
-#
-# In pyprojectspecific.toml
-#     Remove ephem from the dependencies, leaving only sgp4
-#
-# In the Python PyPI pip install instructions, using some bash trickery to
-# determine if 32 bit or 64 bit.
-# Can then either install
-#   ephem
-# or
-#   skyfield pandas
+#    In pyprojectspecific.toml
+#        Remove ephem from the dependencies and add pandas and numpy.
+#    
+# If astropyephem is dropped, remove from POTFILES.in
 
 
 #TODO Might be able to use new OMM method to load satellite data:
@@ -142,11 +92,11 @@
 #   https://github.com/skyfielders/python-skyfield/issues/993
 
 
-import datetime
 import io
 import locale
 import math
 
+from datetime import date, timedelta
 from pathlib import Path
 
 import skyfield
@@ -187,6 +137,7 @@ class AstroSkyfield( AstroBase ):
     #     https://github.com/skyfielders/python-skyfield/issues/123
     _EPHEMERIS_PLANETS = (
         load( str( Path( __file__ ).parent / "planets.bsp" ) ) )
+        # load( str( Path( __file__ ).parent / "de442s.bsp" ) ) )# Testing
 
     ephemeris_stars_path = Path( __file__ ).parent / "stars.dat"
     with load.open( str( ephemeris_stars_path ) ) as f:
@@ -343,6 +294,55 @@ class AstroSkyfield( AstroBase ):
 
 
     @staticmethod
+    def initialise():
+        return AstroSkyfield._planets_ephemeris_has_sufficient_date_range()
+
+
+    @staticmethod
+    def _planets_ephemeris_has_sufficient_date_range():
+        '''
+        Ensure the planets ephemeris:
+            - Starts a month before today
+            - Finishes at least 18 months from today
+
+        If the planets ephemeris has a sufficient date range, return "".
+        Otherwise, return a message.
+        '''
+        start_date_ephemeris = "0000-01-01"
+        end_date_ephemeris = "9999-12-31"
+        for i in range( len( AstroSkyfield._EPHEMERIS_PLANETS.segments ) ):
+            segment = AstroSkyfield._EPHEMERIS_PLANETS.segments[ i ]
+            start, end = segment.time_range( load.timescale() )
+
+            if start.tdb_strftime()[ 0 : 11 ] > start_date_ephemeris:
+                start_date_ephemeris = start.tdb_strftime()[ 0 : 10 ]
+
+            if end.tdb_strftime()[ 0 : 11 ] < end_date_ephemeris:
+                end_date_ephemeris = end.tdb_strftime()[ 0 : 10 ]
+
+        date_format = "%Y-%m-%d"
+        today = date.today()
+
+        start_date_required = (
+            ( today - timedelta( days = 31 ) ).strftime( date_format ) )
+
+        end_date_required = (
+            ( today + timedelta( days = 548 ) ).strftime( date_format ) )
+
+        message = ""
+        if start_date_ephemeris > start_date_required:
+            message = _( "Planets ephemeris must start on or before {0}." ).format( start_date_required )
+
+        if end_date_ephemeris < end_date_required:
+            if message:
+                message += '\n'
+
+            message += _( "Planets ephemeris must end on or after {0}." ).format( end_date_required )
+
+        return message
+
+
+    @staticmethod
     def calculate(
         utc_now,
         latitude,
@@ -366,7 +366,7 @@ class AstroSkyfield( AstroBase ):
         '''
         data = { }
 
-        timescale = load.timescale( builtin = True ) #TODO Was "timeScale =" so hopefully the rename to timescale does not clash with load.timescale.
+        timescale = load.timescale( builtin = True )
         now = (
             timescale.utc(
                 utc_now.year,
@@ -377,7 +377,7 @@ class AstroSkyfield( AstroBase ):
                 utc_now.second ) )
 
         # Rise/set window for most bodies.
-        now_plus_twenty_five_hours = now + datetime.timedelta( hours = 25 )
+        now_plus_twenty_five_hours = now + timedelta( hours = 25 )
 
         latitude_longitude_elevation = (
             wgs84.latlon( latitude, longitude, elevation ) )
@@ -453,38 +453,6 @@ class AstroSkyfield( AstroBase ):
         return data
 
 
-#TODO If/when astroskyfield is activated, uncomment the function below.
-# See TODO at top of this file...
-# Should be called at the top of indicatorlunar before running the __init()__
-# to abort if the planet ephemeris is out of date
-# and send the message to alert the user.
-# Check old versions of indicatorlunar on how to do this.
-# Might need to make check_planet_ephemeris_dates() an abstract function in astrobase
-# and so also a dummy function in astropyephem.
-#   message = check_planet_ephemeris_dates( load( str( Path( __file__ ).parent ) + "/data/planets.bsp" ) )
-    # @staticmethod
-    # def check_planet_ephemeris_dates( planet_ephemeris ):
-    #     message = ""
-    #     segment = planet_ephemeris.segments[ 0 ]
-    #     start, end = segment.time_range( load.timescale( builtin = True ) )
-    #     start = datetime.datetime.strptime( start.tdb_strftime()[ 0 : 10 ], "%Y-%m-%d" ).replace( tzinfo = datetime.timezone.utc )
-    #     end = datetime.datetime.strptime( end.tdb_strftime()[ 0 : 10 ], "%Y-%m-%d" ).replace( tzinfo = datetime.timezone.utc )
-    #     utcNow = datetime.datetime.now( datetime.timezone.utc )
-    #     if start > ( utcNow - datetime.timedelta( days = 31 * 3 ) ):
-    #         message = f"The ephemeris start date {start.date()} must be at least three months before today's date."
-    #
-    #     if end < ( utcNow + datetime.timedelta( days = 31 * 18 ) ):
-    #         if len( message ) > 0:
-    #             message += "\n"
-    #
-    #         message += f"The ephemeris end date {end.date()} must be at least eighteen months after today's date."
-    #
-    #     if len( message ) == 0:
-    #         message = None
-    #
-    #     return message
-
-
     @staticmethod
     def get_cities():
         '''
@@ -540,7 +508,7 @@ class AstroSkyfield( AstroBase ):
         data[ key + ( AstroBase.DATA_TAG_ILLUMINATION, ) ] = str( illumination )
 
         # Moon phases search window.
-        now_plus_thirty_one_days = now + datetime.timedelta( days = 31 )
+        now_plus_thirty_one_days = now + timedelta( days = 31 )
 
         date_times, events = (
             almanac.find_discrete(
@@ -577,7 +545,7 @@ class AstroSkyfield( AstroBase ):
         never_up = (
             AstroSkyfield._calculate_common(
                 now,
-                now + datetime.timedelta( hours = 36 ), # Rise/set window for the moon.
+                now + timedelta( hours = 36 ), # Rise/set window for the moon.
                 location,
                 location_at_now,
                 data,
@@ -623,7 +591,7 @@ class AstroSkyfield( AstroBase ):
             date_times, events = (
                 almanac.find_discrete(
                     now,
-                    now + datetime.timedelta( days = 366 / 12 * 7 ), # Solstice/equinox search window.
+                    now + timedelta( days = 366 / 12 * 7 ), # Solstice/equinox search window.
                     almanac.seasons( AstroSkyfield._EPHEMERIS_PLANETS ) ) )
 
             # Take first two events to avoid an unforeseen edge case!
@@ -703,19 +671,19 @@ class AstroSkyfield( AstroBase ):
             data[ key + ( AstroBase.DATA_TAG_ECLIPSE_LATITUDE, ) ] = latitude
             data[ key + ( AstroBase.DATA_TAG_ECLIPSE_LONGITUDE, ) ] = longitude
 
-#TODO When solar eclipses are implemented,
-# swap the code above with the code below and
-# update the eclipse credit in the indicator.
-# https://github.com/skyfielders/python-skyfield/issues/445
+            #TODO When solar eclipses are implemented,
+            # swap the code above with the code below and
+            # update the eclipse credit in the indicator.
+            # https://github.com/skyfielders/python-skyfield/issues/445
             # dateTimes, events, details = eclipselib.solar_eclipses( now, now_plus_one_year, AstroSkyfield._EPHEMERIS_PLANETS )
             # data[ key + ( AstroBase.DATA_TAG_ECLIPSE_DATE_TIME, ) ] = dateTimes[ 0 ].utc_datetime()
             # data[ key + ( AstroBase.DATA_TAG_ECLIPSE_TYPE, ) ] = _get_native_eclipse_type( events[ 0 ], False )
 
         else:
-#TODO Submitted a discussion to see if possible to get the lat/long.
-# If feasible, add here and remove check in indicator front-end.
-# https://github.com/skyfielders/python-skyfield/discussions/801
-            now_plus_one_year = now + datetime.timedelta( days = 366 ) # Eclipse search window.
+            #TODO Submitted a discussion to see if possible to get the lat/long.
+            # If feasible, add here and remove check in indicator front-end.
+            # https://github.com/skyfielders/python-skyfield/discussions/801
+            now_plus_one_year = now + timedelta( days = 366 ) # Eclipse search window.
             date_times, events, details = (
                 eclipselib.lunar_eclipses(
                     now,
@@ -791,10 +759,10 @@ class AstroSkyfield( AstroBase ):
                     Star.from_dataframe( star_ ) )
 
 
-#TODO Issue logged with regard to slow speed of processing comets / minor planets:
-# https://github.com/skyfielders/python-skyfield/issues/490
-# https://github.com/skyfielders/python-skyfield/pull/532
-# https://github.com/skyfielders/python-skyfield/pull/526
+    #TODO Issue logged with regard to slow speed of processing comets / minor planets:
+    # https://github.com/skyfielders/python-skyfield/issues/490
+    # https://github.com/skyfielders/python-skyfield/pull/532
+    # https://github.com/skyfielders/python-skyfield/pull/526
     @staticmethod
     def _calculate_comets(
         now,
@@ -823,7 +791,7 @@ class AstroSkyfield( AstroBase ):
 
         # Found that using 25 hours throws a ValueError, so using 48.
         # https://github.com/skyfielders/python-skyfield/issues/959
-        now_plus_forty_eight_hours = now + datetime.timedelta( hours = 48 )
+        now_plus_forty_eight_hours = now + timedelta( hours = 48 )
 
         for name, row in dataframe.iterrows():
             key = ( AstroBase.BodyType.COMET, name.upper() )
@@ -852,10 +820,10 @@ class AstroSkyfield( AstroBase ):
                     data, key, body )
 
 
-#TODO Issue logged with regard to slow speed of processing comets / minor planets:
-# https://github.com/skyfielders/python-skyfield/issues/490
-# https://github.com/skyfielders/python-skyfield/pull/532
-# https://github.com/skyfielders/python-skyfield/pull/526
+    #TODO Issue logged with regard to slow speed of processing comets / minor planets:
+    # https://github.com/skyfielders/python-skyfield/issues/490
+    # https://github.com/skyfielders/python-skyfield/pull/532
+    # https://github.com/skyfielders/python-skyfield/pull/526
     @staticmethod
     def _calculate_minor_planets(
         now,
@@ -897,7 +865,7 @@ class AstroSkyfield( AstroBase ):
 
             # Found that using 25 hours throws a ValueError, so using 48.
             # https://github.com/skyfielders/python-skyfield/issues/959
-            now_plus_forty_eight_hours = now + datetime.timedelta( hours = 48 )
+            now_plus_forty_eight_hours = now + timedelta( hours = 48 )
             AstroSkyfield._calculate_common(
                 now,
                 now_plus_forty_eight_hours,
@@ -955,9 +923,9 @@ class AstroSkyfield( AstroBase ):
         return never_up
 
 
-#TODO Read
-#    https://rhodesmill.org/skyfield/earth-satellites.html
-# and ensure the code below follows the example as best practise.
+    #TODO Read
+    #    https://rhodesmill.org/skyfield/earth-satellites.html
+    # and ensure the code below follows the example as best practise.
     # References:
     #    https://github.com/skyfielders/python-skyfield/issues/327
     #    https://github.com/skyfielders/python-skyfield/issues/558
@@ -975,7 +943,7 @@ class AstroSkyfield( AstroBase ):
         end = (
             now
             +
-            datetime.timedelta(
+            timedelta(
                 hours = AstroBase.SATELLITE_SEARCH_DURATION_HOURS ) )
 
         windows = (
@@ -1062,7 +1030,9 @@ class AstroSkyfield( AstroBase ):
                         data[ key + ( AstroBase.DATA_TAG_RISE_DATE_TIME, ) ] = (
                             rise_date_time.utc_datetime() )
 
-                        alt, az, earth_satellite_distance = ( earth_satellite - latitude_longitude_elevation ).at( rise_date_time ).altaz()  #TODO Too long
+                        alt, az, earth_satellite_distance = (
+                            ( earth_satellite - latitude_longitude_elevation ).at(
+                                rise_date_time ).altaz() )
 
                         data[ key + ( AstroBase.DATA_TAG_RISE_AZIMUTH, ) ] = (
                             str( az.radians ) )
@@ -1070,7 +1040,10 @@ class AstroSkyfield( AstroBase ):
                         data[ key + ( AstroBase.DATA_TAG_SET_DATE_TIME, ) ] = (
                             date_time.utc_datetime() )
 
-                        alt, az, earth_satellite_distance = ( earth_satellite - latitude_longitude_elevation ).at( date_time ).altaz()  #TODO Too long
+                        alt, az, earth_satellite_distance = (
+                            ( earth_satellite - latitude_longitude_elevation ).at(
+                                date_time ).altaz() )
+
                         data[ key + ( AstroBase.DATA_TAG_SET_AZIMUTH, ) ] = (
                             str( az.radians ) )
 
@@ -1091,7 +1064,9 @@ class AstroSkyfield( AstroBase ):
         is_twilight_function,
         earth_satellite ):
 
-        seconds_from_rise_to_set = ( end_date_time.utc_datetime() - start_date_time.utc_datetime() ).total_seconds() #TODO Too long
+        seconds_from_rise_to_set = (
+            ( end_date_time.utc_datetime() - start_date_time.utc_datetime() ).total_seconds() )
+
         range_start = math.ceil( start_date_time.utc.second )
         range_end = (
             math.ceil(

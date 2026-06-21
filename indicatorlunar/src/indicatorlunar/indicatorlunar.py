@@ -62,6 +62,17 @@ class IndicatorLunar( IndicatorBase ):
 
     astro_backend = getattr( astro_backend_module, astro_backend_name )
 
+    astro_backend_initialised_message = astro_backend.initialise()
+    if astro_backend_initialised_message:
+        IndicatorBase.show_dialog_message(
+            _( "Unable to run {0}" ).format( INDICATOR_NAME_HUMAN_READABLE ),
+            astro_backend_initialised_message,
+            message_type = Gtk.MessageType.ERROR )
+
+        import sys
+        sys.exit( 1 )
+
+
     CONFIG_CITY_ELEVATION = "cityElevation"
     CONFIG_CITY_LATITUDE = "cityLatitude"
     CONFIG_CITY_LONGITUDE = "cityLongitude"
