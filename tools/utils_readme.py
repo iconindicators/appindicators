@@ -215,8 +215,16 @@ def _get_introduction_indicator(
     #   hidden on openSUSE/Manjaro so no need to flag to the user.
     if _is_indicator( indicator, IndicatorName.INDICATORONTHISDAY ):
         introduction += (
-            " Note that `Manjaro` and `openSUSE Tumbleweed` are unsupported as "
-            "these distrubutions do not contain the `calendar` package." )
+            "\n\nNote that `Manjaro` and `openSUSE Tumbleweed` are unsupported "
+            "as these distrubutions do not contain the `calendar` package." )
+
+    # indicatortide depends upon pandas and numpy which pip no longer supports
+    # by direct installation and instead does a local compilation.
+    if _is_indicator( indicator, IndicatorName.INDICATORTIDE ):
+        introduction += (
+            "\n\nNote that installing on 32 bit requires additional operating "
+            "system packages; refer to the end of the `Installation / Updating`"
+            " section." )
 
     introduction += "\n\n"
 
@@ -357,6 +365,21 @@ def _get_install(
              _get_extension_install )  )
 
 
+def _get_32_bit(
+    indicator ):
+
+    message = ""
+
+    if _is_indicator( indicator, IndicatorName.INDICATORTIDE ):
+        message += (
+            "### 32 Bit\n"
+            "`indicatortide` depends upon `pandas`, `numpy` et al which `pip` "
+            "compiles on your machine.  Ensure you have installed the operating"
+            " system packages required for compilation.\n\n" )
+
+    return message
+
+
 def _get_uninstall(
     indicator,
     version,
@@ -383,6 +406,16 @@ def _get_uninstall(
              _get_python_virtual_environment_uninstall,
 
              _get_extension_uninstall ) )
+
+
+def _get_wheel_url(
+    indicator,
+    version,
+    tag,
+    project_url_homepage ):
+
+    wheel_file = f"{ indicator }-{ version }-py3-none-any.whl"
+    return f"{ project_url_homepage }/releases/download/{ tag }/{ wheel_file }"
 
 
 def _get_python_virtual_environment_install(
@@ -425,8 +458,7 @@ def _get_python_virtual_environment_install(
 
         pygobject = r"PyGObject\<=3.50.0"
 
-    wheel_file = f"{ indicator }-{ version }-py3-none-any.whl"
-    wheel_url = f"{ project_url_homepage }/releases/download/{ tag }/{ wheel_file }"
+    wheel_url = _get_wheel_url( indicator, version, tag, project_url_homepage )
 
     return (
         f"Create a `Python3` virtual environment at `{ utils.VENV_INSTALL }` "
@@ -1075,6 +1107,7 @@ def build_readme_for_indicator(
         _get_introduction_indicator( indicator ) +
         separator +
         _get_install( indicator, version, tag, project_url_homepage ) +
+        _get_32_bit( indicator ) +
         separator +
         _get_usage( indicator, name_human_readable ) +
         separator +
