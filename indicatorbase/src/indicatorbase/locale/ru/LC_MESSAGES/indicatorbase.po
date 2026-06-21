@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorbase 1.0.2\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-06-18 14:29+1000\n"
+"POT-Creation-Date: 2026-06-21 13:30+1000\n"
 "PO-Revision-Date: 2025-07-25 10:59+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -67,39 +67,39 @@ msgstr "."
 msgid "error log"
 msgstr "журнал ошибок"
 
-#: indicatorbase.py:1829
+#: indicatorbase.py:1850
 msgid "Autostart"
 msgstr "Автозапуск"
 
-#: indicatorbase.py:1830
+#: indicatorbase.py:1851
 msgid "Run the indicator automatically."
 msgstr "Запускать индикатор автоматически."
 
-#: indicatorbase.py:1838
+#: indicatorbase.py:1859
 msgid "Start up delay (seconds)."
 msgstr "Задержка автозапуска (секунд)."
 
-#: indicatorbase.py:1856
+#: indicatorbase.py:1877
 msgid "Check Latest Version"
 msgstr "Проверить наличие обновлений"
 
-#: indicatorbase.py:1858
+#: indicatorbase.py:1879
 msgid "Check for the latest version of the indicator on start up."
 msgstr "Проверить наличие обновлений индикатора во время запуска."
 
-#: indicatorbase.py:1872
+#: indicatorbase.py:1893
 #, fuzzy, python-brace-format
 msgid "An update is available at <a href=\"{0}\">{1}</a>"
 msgstr "Доступно обновление по адресу <a href=\"{0}\">{1}</a>."
 
-#: indicatorbase.py:2694
+#: indicatorbase.py:2715
 msgid "Enabled"
 msgstr "Включен"
 
-#: indicatorbase.py:2732
+#: indicatorbase.py:2753
 msgid "Add"
 msgstr "Добавить"
 
-#: indicatorbase.py:2733
+#: indicatorbase.py:2754
 msgid "Remove"
 msgstr "Удалить"
