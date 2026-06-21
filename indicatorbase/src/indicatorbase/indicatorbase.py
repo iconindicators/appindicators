@@ -1758,6 +1758,27 @@ class IndicatorBase( ABC ):
                 title = title ) )
 
 
+    @staticmethod
+    def show_dialog_message(
+        text,
+        secondary_text,
+        message_type = Gtk.MessageType.ERROR ):
+        '''
+        Show dialog with a text message (and optional secondary text message).
+        '''
+        dialog = (
+            Gtk.MessageDialog(
+            message_type = message_type,
+            buttons = Gtk.ButtonsType.OK,
+            text = text ) )
+
+        if secondary_text:
+            dialog.format_secondary_text( secondary_text )
+
+        dialog.run()
+        dialog.destroy()
+
+
     def _show_dialog(
         self,
         parent_widget,
