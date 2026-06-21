@@ -1,7 +1,9 @@
 indicatoronthisday
 ---
 
-`indicatoronthisday` calls the 'calendar' program and displays events in the menu. Note that `Manjaro` and `openSUSE Tumbleweed` are unsupported as these distrubutions do not contain the `calendar` package.
+`indicatoronthisday` calls the 'calendar' program and displays events in the menu.
+
+Note that `Manjaro` and `openSUSE Tumbleweed` are unsupported as these distrubutions do not contain the `calendar` package.
 
 
 ---

@@ -3,6 +3,8 @@ indicatortide
 
 `indicatortide` displays tidal information.
 
+Note that installing on 32 bit requires additional operating system packages; refer to the end of the `Installation / Updating` section.
+
 
 ---
 Installation / Updating
@@ -202,6 +204,9 @@ Installation / Updating
     ```
 </details>
 
+
+### 32 Bit
+`indicatortide` depends upon `pandas`, `numpy` et al which `pip` compiles on your machine.  Ensure you have installed the operating system packages required for compilation.
 
 
 ---
