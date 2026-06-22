@@ -270,7 +270,7 @@ def run():
 
     print( f"Compressing to tar.xz { output_file }" )
     with tarfile.open( output_file_tar, "w:xz" ) as tar:
-        tar.add( output_file )
+        tar.add( output_file, arcname = output_file.name )
 
     output_file.unlink( missing_ok = True )
 
