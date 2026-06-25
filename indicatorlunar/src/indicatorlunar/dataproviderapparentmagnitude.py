@@ -108,15 +108,11 @@ class DataProviderApparentMagnitude( DataProvider ):
             "query": query,
             "variables": variables }
 
-        json_, error_network, error_timeout = (
-            IndicatorBase.get_json(
-                url,
-                data = data ) )
-
+        json = IndicatorBase.get_json( url, data = data )
         downloaded = False
-        if json_:
+        if json:
             downloaded = True
-            minor_planets = json_[ "data" ][ "minorplanet" ]
+            minor_planets = json[ "data" ][ "minorplanet" ]
             content = ""
             for minor_planet in minor_planets:
                 asteroid_number = minor_planet[ "ast_number" ]

@@ -1286,13 +1286,11 @@ class IndicatorLunar( IndicatorBase ):
 
         def comet_on_click_function(
             menuitem ):
-            json_, error_network, error_timeout = (
-                self.get_json( menuitem.get_name() ) )
-
-            if json_:
+            json = self.get_json( menuitem.get_name() )
+            if json:
                 webbrowser.open(
                     f"{ IndicatorLunar.SEARCH_URL_COMET_ID }"
-                    f"{ str( json_[ 'object' ][ 'id' ] ) }" )
+                    f"{ str( json[ 'object' ][ 'id' ] ) }" )
 
             else:
                 self.show_notification(

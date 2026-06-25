@@ -156,7 +156,6 @@ class PPA():
         NO_PUBLISHED_BINARIES = auto()
         ERROR_NETWORK = auto()
         ERROR_OTHER = auto()
-        ERROR_TIMEOUT = auto()
 
 
     def __init__(
@@ -276,11 +275,7 @@ class PPA():
         Returns True if the PPA has any of the error statuses.
         If ignore_other is set to True, the status of ERROR_OTHER is ignored.
         '''
-        has_status_error = (
-                self.get_status() == PPA.Status.ERROR_NETWORK
-                or
-                self.get_status() == PPA.Status.ERROR_TIMEOUT )
-
+        has_status_error = self.get_status() == PPA.Status.ERROR_NETWORK
         if not ignore_other:
             has_status_error = (
                 has_status_error

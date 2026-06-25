@@ -125,16 +125,12 @@ class DataProviderOrbitalElement( DataProvider ):
             "query": query,
             "variables": variables }
 
-        json_, error_network, error_timeout = (
-            IndicatorBase.get_json(
-                url,
-                data = data ) )
-
+        json = IndicatorBase.get_json( url, data = data )
         downloaded = False
-        if json_:
+        if json:
             downloaded = True
             DataProviderOrbitalElement._process_json_and_write(
-                json_,
+                json,
                 orbital_element_data_type,
                 filename )
 

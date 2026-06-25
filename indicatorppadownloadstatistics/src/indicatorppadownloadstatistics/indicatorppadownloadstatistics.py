@@ -57,7 +57,6 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
 
     MESSAGE_ERROR_NETWORK = _( "(network error - check the log)" )
     MESSAGE_ERROR_OTHER = _( "(unknown error - check the log)" )
-    MESSAGE_ERROR_TIMEOUT = _( "(timeout error - check the log)" )
     MESSAGE_FILTERED = _( "(published binaries completely filtered)" )
     MESSAGE_NO_PUBLISHED_BINARIES = _( "(no published binaries)" )
 
@@ -190,9 +189,6 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
         elif ppa.get_status() == PPA.Status.ERROR_OTHER:
             message = IndicatorPPADownloadStatistics.MESSAGE_ERROR_OTHER
 
-        elif ppa.get_status() == PPA.Status.ERROR_TIMEOUT:
-            message = IndicatorPPADownloadStatistics.MESSAGE_ERROR_TIMEOUT
-
         elif ppa.get_status() == PPA.Status.NO_PUBLISHED_BINARIES:
             message = IndicatorPPADownloadStatistics.MESSAGE_NO_PUBLISHED_BINARIES
 
@@ -302,14 +298,9 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
         self_links = [ ]
         next_collection_link = "next_collection_link"
         while True:
-            json, error_network, error_timeout = self.get_json( url )
-
-            if error_network:
+            json = self.get_json( url )
+            if json is None:
                 ppa.set_status( PPA.Status.ERROR_NETWORK )
-                break
-
-            if error_timeout:
-                ppa.set_status( PPA.Status.ERROR_TIMEOUT )
                 break
 
             for entry in json[ "entries" ]:
@@ -375,19 +366,14 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
             error = ppa.has_status_error( ignore_other = True )
 
         if not error:
-            download_count, error_network, error_timeout = self.get_json( url )
-
-            if error_network:
-                with lock:
-                    ppa.set_status( PPA.Status.ERROR_NETWORK )
-
-            elif error_timeout:
-                with lock:
-                    ppa.set_status( PPA.Status.ERROR_TIMEOUT )
-
-            else:
+            download_count = self.get_json( url )
+            if download_count:
                 published_binary.set_download_count( download_count )
                 ppa.add_published_binary( published_binary )
+
+            else:
+                with lock:
+                    ppa.set_status( PPA.Status.ERROR_NETWORK )
 
 
     def on_preferences(

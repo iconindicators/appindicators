@@ -48,7 +48,6 @@ import logging.handlers
 import pickle
 import shutil
 import signal
-import socket
 import subprocess
 import sys
 import tempfile
@@ -151,7 +150,7 @@ class IndicatorBase( ABC ):
     # is out of alignment with respect to text in a menuitem.
     _GNOME_SHELL_VERSION_FOR_RADIOMENUITEM_WORKAROUND = 46.0
 
-    _LOGGING_INITIALISED = False
+    _LOGGING_INITIALISED = False # Only available for indicators; not for tools.
 
     _TERMINALS_AND_EXECUTION_FLAGS = [ [ "gnome-terminal", "--" ] ]
     _TERMINALS_AND_EXECUTION_FLAGS.extend( [
@@ -373,12 +372,7 @@ class IndicatorBase( ABC ):
 
 
     def _check_for_newer_version( self ):
-        # Ignore failure on version check as this is non-critical.
-        data_json, error_network, error_timeout = (
-            self.get_json(
-                self.get_project_url_releases_api(),
-                ignore_failure = True ) )
-
+        data_json = self.get_json( self.get_project_url_releases_api() )
         version_github = ""
         if data_json:
             for item in data_json:
@@ -409,29 +403,21 @@ class IndicatorBase( ABC ):
     @staticmethod
     def get_json(
         url,
-        data = None,
-        ignore_failure = False ):
+        data = None ):
         '''
-        Retrieves the JSON content from a URL.
+        Download JSON from a URL.
 
-        If data is not None, this request is treated as a POST
-        and the data is serialised to a JSON object.
+        If data is not None, the data is serialised to a JSON object and POSTed
+        to the URL.
 
-        On success, returns a tuple of the JSON and two booleans set to false.
+        On success, returns the JSON.
 
-        On exception (timeout, network error) returns a tuple with None for the
-        JSON followed by two booleans, one of which will be set to True.
-        The first boolean indicates a network error and the second boolean
-        indicates a timeout.
-
-        If ignore_failure is True, any error/exception will be ignored and the
-        timeout and network booleans will be set to None (as will be the json).
+        Returns None on exception (timeout, network error); further details, if
+        available, are logged.
 
         https://stackoverflow.com/q/72388829/2156453
         https://stackoverflow.com/q/8763451/2156453
         '''
-        error_network = False
-        error_timeout = False
         try:
             data_ = data
             if data:
@@ -446,29 +432,34 @@ class IndicatorBase( ABC ):
                 json_ = json.loads( f.read().decode( "utf-8" ) )
 
         except ( HTTPError, URLError, TimeoutError ) as e:
-            if not ignore_failure:
-                if isinstance( e.reason, socket.timeout ):
-                    error_timeout = True
-
-                else:
-                    error_network = True
-
-                if IndicatorBase._LOGGING_INITIALISED:
-                    logging.error( f"Problem with { url }" )
-                    logging.exception( e )
+            if IndicatorBase._LOGGING_INITIALISED:
+                logging.error( f"Error downloading from { url }" )
+                logging.exception( e )
 
             json_ = None
 
-        except socket.timeout as e:
-            if not ignore_failure:
-                error_timeout = True
-                if IndicatorBase._LOGGING_INITIALISED:
-                    logging.error( f"Problem with { url }" )
-                    logging.exception( e )
+        return json_
 
-            json_ = None
 
-        return json_, error_network, error_timeout
+    @staticmethod
+    def download(
+        url,
+        filename ):
+        ''' Download the contents of the given URL and save to file. '''
+        try:
+            with urlopen( url, timeout = IndicatorBase.TIMEOUT_IN_SECONDS ) as f_in:
+                IndicatorBase.write_text_file( filename, f_in.read().decode() )
+
+            downloaded = True
+
+        except ( HTTPError, URLError, TimeoutError ) as e:
+            if IndicatorBase._LOGGING_INITIALISED:
+                logging.error( f"Error downloading from { url }" )
+                logging.exception( e )
+
+            downloaded = False
+
+        return downloaded
 
 
     @staticmethod
@@ -3161,26 +3152,6 @@ class IndicatorBase( ABC ):
         https://docs.python.org/3/library/sys.html#sys.maxsize
         '''
         return sys.maxsize > 2**32
-
-
-    @staticmethod
-    def download(
-        url,
-        filename ):
-        ''' Download the contents of the given URL and save to file. '''
-        downloaded = False
-        try:
-            with urlopen( url, timeout = IndicatorBase.TIMEOUT_IN_SECONDS ) as f_in:
-                IndicatorBase.write_text_file( filename, f_in.read().decode() )
-
-            downloaded = True
-
-        except ( HTTPError, URLError, TimeoutError ) as e:
-            if IndicatorBase._LOGGING_INITIALISED:
-                logging.error( "Error downloading from " + str( url ) )
-                logging.exception( e )
-
-        return downloaded
 
 
     @abstractmethod
