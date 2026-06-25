@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorscriptrunner 1.0.28\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-03-05 17:50+1100\n"
+"POT-Creation-Date: 2026-06-24 17:56+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -56,7 +56,8 @@ msgid ""
 "will be added to the icon text."
 msgstr ""
 
-#: indicatorscriptrunner.py:405 indicatorscriptrunner.py:1511
+#: indicatorscriptrunner.py:405 indicatorscriptrunner.py:1380
+#: indicatorscriptrunner.py:1723
 msgid "The terminal script/command, along with any arguments."
 msgstr ""
 
@@ -72,47 +73,57 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: indicatorscriptrunner.py:411
+#: indicatorscriptrunner.py:410
+msgid "Restore"
+msgstr ""
+
+#: indicatorscriptrunner.py:412
 msgid "Add a new script."
 msgstr ""
 
-#: indicatorscriptrunner.py:466 indicatorscriptrunner.py:671
-#: indicatorscriptrunner.py:1075 indicatorscriptrunner.py:1344
-#: indicatorscriptrunner.py:1480
+#: indicatorscriptrunner.py:415
+msgid "Restore a sample script"
+msgstr ""
+
+#: indicatorscriptrunner.py:428 indicatorscriptrunner.py:641
+#: indicatorscriptrunner.py:1127 indicatorscriptrunner.py:1391
+#: indicatorscriptrunner.py:1556 indicatorscriptrunner.py:1692
 msgid "Group"
 msgstr ""
 
-#: indicatorscriptrunner.py:467 indicatorscriptrunner.py:672
-#: indicatorscriptrunner.py:1084 indicatorscriptrunner.py:1492
+#: indicatorscriptrunner.py:429 indicatorscriptrunner.py:642
+#: indicatorscriptrunner.py:1138 indicatorscriptrunner.py:1392
+#: indicatorscriptrunner.py:1704
 msgid "Name"
 msgstr ""
 
-#: indicatorscriptrunner.py:468 indicatorscriptrunner.py:673
+#: indicatorscriptrunner.py:430 indicatorscriptrunner.py:643
 msgid "Sound"
 msgstr ""
 
-#: indicatorscriptrunner.py:469 indicatorscriptrunner.py:674
+#: indicatorscriptrunner.py:431 indicatorscriptrunner.py:644
 msgid "Notification"
 msgstr ""
 
-#: indicatorscriptrunner.py:470 indicatorscriptrunner.py:1637
+#: indicatorscriptrunner.py:432 indicatorscriptrunner.py:1393
+#: indicatorscriptrunner.py:1849
 msgid "Background"
 msgstr ""
 
-#: indicatorscriptrunner.py:471
+#: indicatorscriptrunner.py:433
 msgid "Terminal"
 msgstr ""
 
-#: indicatorscriptrunner.py:472 indicatorscriptrunner.py:675
-#: indicatorscriptrunner.py:1665
+#: indicatorscriptrunner.py:434 indicatorscriptrunner.py:645
+#: indicatorscriptrunner.py:1877
 msgid "Interval"
 msgstr ""
 
-#: indicatorscriptrunner.py:473 indicatorscriptrunner.py:676
+#: indicatorscriptrunner.py:435 indicatorscriptrunner.py:646
 msgid "Force Update"
 msgstr ""
 
-#: indicatorscriptrunner.py:533
+#: indicatorscriptrunner.py:495
 msgid ""
 "Double-click to edit a script.\n"
 "\n"
@@ -123,159 +134,177 @@ msgid ""
 "default, the name will appear in bold."
 msgstr ""
 
-#: indicatorscriptrunner.py:552 indicatorscriptrunner.py:1499
+#: indicatorscriptrunner.py:514 indicatorscriptrunner.py:1711
 msgid "Command"
 msgstr ""
 
-#: indicatorscriptrunner.py:581
+#: indicatorscriptrunner.py:551
 msgid "Send command to log"
 msgstr ""
 
-#: indicatorscriptrunner.py:583
+#: indicatorscriptrunner.py:553
 msgid ""
 "When a script is run,\n"
 "send the command to the log\n"
 "(located in your home directory)."
 msgstr ""
 
-#: indicatorscriptrunner.py:590
+#: indicatorscriptrunner.py:560
 msgid "Scripts"
 msgstr ""
 
-#: indicatorscriptrunner.py:597
+#: indicatorscriptrunner.py:567
 msgid "Show non-background scripts"
 msgstr ""
 
-#: indicatorscriptrunner.py:603
+#: indicatorscriptrunner.py:573
 msgid "In sub-menus"
 msgstr ""
 
-#: indicatorscriptrunner.py:612
+#: indicatorscriptrunner.py:582
 msgid "Indented by group"
 msgstr ""
 
-#: indicatorscriptrunner.py:620
+#: indicatorscriptrunner.py:590
 msgid "Hide groups"
 msgstr ""
 
-#: indicatorscriptrunner.py:622
+#: indicatorscriptrunner.py:592
 msgid ""
 "If checked, only script names are displayed.\n"
 "Otherwise, script names are indented\n"
 "within their respective group."
 msgstr ""
 
-#: indicatorscriptrunner.py:637
+#: indicatorscriptrunner.py:607
 msgid "Menu"
 msgstr ""
 
-#: indicatorscriptrunner.py:645
+#: indicatorscriptrunner.py:615
 msgid "Icon Text"
 msgstr ""
 
-#: indicatorscriptrunner.py:653
+#: indicatorscriptrunner.py:623
 msgid "The separator will be added between script tags."
 msgstr ""
 
-#: indicatorscriptrunner.py:658
+#: indicatorscriptrunner.py:628
 msgid "Separator"
 msgstr ""
 
-#: indicatorscriptrunner.py:717
+#: indicatorscriptrunner.py:687
 msgid "Double click on a script to add to the icon text."
 msgstr ""
 
-#: indicatorscriptrunner.py:724
+#: indicatorscriptrunner.py:694
 msgid "Icon"
 msgstr ""
 
-#: indicatorscriptrunner.py:734
+#: indicatorscriptrunner.py:704
 msgid "General"
 msgstr ""
 
-#: indicatorscriptrunner.py:919
+#: indicatorscriptrunner.py:943
 msgid "Duplicate the selected script."
 msgstr ""
 
-#: indicatorscriptrunner.py:920
+#: indicatorscriptrunner.py:944
 msgid "Remove the selected script."
 msgstr ""
 
-#: indicatorscriptrunner.py:924
+#: indicatorscriptrunner.py:948
 msgid ""
 "Duplicate the selected group,\n"
 "and all scripts within the group."
 msgstr ""
 
-#: indicatorscriptrunner.py:928
+#: indicatorscriptrunner.py:952
 msgid ""
 "Remove the selected group and\n"
 "all scripts within the group."
 msgstr ""
 
-#: indicatorscriptrunner.py:1003
-msgid "Group Name"
-msgstr ""
-
-#: indicatorscriptrunner.py:1011
-msgid "Copy Group"
-msgstr ""
-
-#: indicatorscriptrunner.py:1022 indicatorscriptrunner.py:1103
-#: indicatorscriptrunner.py:1364 indicatorscriptrunner.py:1741
-msgid "The group cannot be empty."
-msgstr ""
-
-#: indicatorscriptrunner.py:1030 indicatorscriptrunner.py:1372
-msgid "The group already exists!"
-msgstr ""
-
-#: indicatorscriptrunner.py:1066
-msgid "Choose an existing group or enter a new one."
-msgstr ""
-
-#: indicatorscriptrunner.py:1092
+#: indicatorscriptrunner.py:1023
 msgid "Copy Script"
 msgstr ""
 
-#: indicatorscriptrunner.py:1112 indicatorscriptrunner.py:1749
+#: indicatorscriptrunner.py:1045
+msgid "Group Name"
+msgstr ""
+
+#: indicatorscriptrunner.py:1053
+msgid "Copy Group"
+msgstr ""
+
+#: indicatorscriptrunner.py:1064 indicatorscriptrunner.py:1159
+#: indicatorscriptrunner.py:1576 indicatorscriptrunner.py:1953
+msgid "The group cannot be empty."
+msgstr ""
+
+#: indicatorscriptrunner.py:1072 indicatorscriptrunner.py:1584
+msgid "The group already exists!"
+msgstr ""
+
+#: indicatorscriptrunner.py:1110
+msgid "Choose an existing group or enter a new one."
+msgstr ""
+
+#: indicatorscriptrunner.py:1119
+msgid ""
+"A script with the same group/name already exists;\n"
+"choose a new group and/or name for the restored script:"
+msgstr ""
+
+#: indicatorscriptrunner.py:1168 indicatorscriptrunner.py:1961
 msgid "The name cannot be empty."
 msgstr ""
 
-#: indicatorscriptrunner.py:1120
+#: indicatorscriptrunner.py:1176
 msgid "A script of the same group and name already exists!"
 msgstr ""
 
-#: indicatorscriptrunner.py:1202
+#: indicatorscriptrunner.py:1259
 msgid ""
 "Remove the selected group and\n"
 "all scripts within the group?"
 msgstr ""
 
-#: indicatorscriptrunner.py:1244
+#: indicatorscriptrunner.py:1301
 msgid "Remove the selected script?"
 msgstr ""
 
-#: indicatorscriptrunner.py:1352
+#: indicatorscriptrunner.py:1412
+msgid "Select a sample script to restore."
+msgstr ""
+
+#: indicatorscriptrunner.py:1430
+msgid "Restore Sample Script"
+msgstr ""
+
+#: indicatorscriptrunner.py:1459
+msgid "Rename Restored Script"
+msgstr ""
+
+#: indicatorscriptrunner.py:1564
 msgid "Edit Group"
 msgstr ""
 
-#: indicatorscriptrunner.py:1470
+#: indicatorscriptrunner.py:1682
 msgid ""
 "The group to which the script belongs.\n"
 "\n"
 "Choose an existing group or enter a new one."
 msgstr ""
 
-#: indicatorscriptrunner.py:1487
+#: indicatorscriptrunner.py:1699
 msgid "The name of the script."
 msgstr ""
 
-#: indicatorscriptrunner.py:1528
+#: indicatorscriptrunner.py:1740
 msgid "Play sound"
 msgstr ""
 
-#: indicatorscriptrunner.py:1530
+#: indicatorscriptrunner.py:1742
 msgid ""
 "For non-background scripts, play a sound\n"
 "on script completion.\n"
@@ -284,11 +313,11 @@ msgid ""
 "only if the script returns non-empty text."
 msgstr ""
 
-#: indicatorscriptrunner.py:1549
+#: indicatorscriptrunner.py:1761
 msgid "Show notification"
 msgstr ""
 
-#: indicatorscriptrunner.py:1551
+#: indicatorscriptrunner.py:1763
 msgid ""
 "For non-background scripts, show a\n"
 "notification on script completion.\n"
@@ -297,30 +326,30 @@ msgid ""
 "only if the script returns non-empty text."
 msgstr ""
 
-#: indicatorscriptrunner.py:1574
+#: indicatorscriptrunner.py:1786
 msgid "Non-background"
 msgstr ""
 
-#: indicatorscriptrunner.py:1576
+#: indicatorscriptrunner.py:1788
 msgid ""
 "Non-background scripts are displayed\n"
 "in the menu and run when the user\n"
 "clicks on the corresponding menu item."
 msgstr ""
 
-#: indicatorscriptrunner.py:1595
+#: indicatorscriptrunner.py:1807
 msgid "Leave terminal open"
 msgstr ""
 
-#: indicatorscriptrunner.py:1597
+#: indicatorscriptrunner.py:1809
 msgid "Leave the terminal open on script completion."
 msgstr ""
 
-#: indicatorscriptrunner.py:1619
+#: indicatorscriptrunner.py:1831
 msgid "Default script"
 msgstr ""
 
-#: indicatorscriptrunner.py:1621
+#: indicatorscriptrunner.py:1833
 msgid ""
 "One script may be set as default\n"
 "which is run on a middle mouse\n"
@@ -329,7 +358,7 @@ msgid ""
 "Not supported on all desktops."
 msgstr ""
 
-#: indicatorscriptrunner.py:1639
+#: indicatorscriptrunner.py:1851
 msgid ""
 "A background script, added to the icon text,\n"
 "will be run at the interval specified.\n"
@@ -342,15 +371,15 @@ msgid ""
 "tag will remain in the icon text."
 msgstr ""
 
-#: indicatorscriptrunner.py:1660
+#: indicatorscriptrunner.py:1872
 msgid "Interval, in minutes, between runs."
 msgstr ""
 
-#: indicatorscriptrunner.py:1684
+#: indicatorscriptrunner.py:1896
 msgid "Force update"
 msgstr ""
 
-#: indicatorscriptrunner.py:1686
+#: indicatorscriptrunner.py:1898
 msgid ""
 "Useful for a script which generally returns\n"
 "an empty string, but on occasion returns\n"
@@ -362,23 +391,23 @@ msgid ""
 "if the script returned a non-empty message."
 msgstr ""
 
-#: indicatorscriptrunner.py:1730
+#: indicatorscriptrunner.py:1942
 msgid "Add Script"
 msgstr ""
 
-#: indicatorscriptrunner.py:1730
+#: indicatorscriptrunner.py:1942
 msgid "Edit Script"
 msgstr ""
 
-#: indicatorscriptrunner.py:1757
+#: indicatorscriptrunner.py:1969
 msgid "The command cannot be empty."
 msgstr ""
 
-#: indicatorscriptrunner.py:1764
+#: indicatorscriptrunner.py:1976
 msgid "A script of the same group and name already exists."
 msgstr ""
 
-#: indicatorscriptrunner.py:2113
+#: indicatorscriptrunner.py:2419
 msgid ""
 "No scripts are present.\n"
 "\n"

@@ -405,55 +405,17 @@ class IndicatorScriptRunner( IndicatorBase ):
                     "The terminal script/command, along with any arguments." ),
                 editable = False ) )
 
-        box, add, copy_, remove = (
+        box, add, copy_, remove, restore = (
             self.create_buttons_in_box(
-                ( _( "Add" ), _( "Copy" ), _( "Remove" ) ),
-                (  _( "Add a new script." ), "", "" ),
-                ( None, None, None ) ) )
+                ( _( "Add" ), _( "Copy" ), _( "Remove" ), _( "Restore" ) ),
+                (
+                    _( "Add a new script." ),
+                    "",
+                    "",
+                    _( "Restore a sample script" ) ),
+                ( None, None, None, None ) ) )
 
-        # Rows describe either a
-        #   group, displaying only the group name,
-        # or a
-        #   script, displaying the script name and attributes.
-        #
-        # In addition, each row contains a column for
-        #   group
-        #   script command
-        #   script default
-        # which are not displayed, but used programmatically.
-        treestore = Gtk.TreeStore( str, str, str, str, str, str, str, str, str, str, str )
-        scripts_by_group = self.get_scripts_by_group( self.scripts )
-        for group, scripts in scripts_by_group.items():
-            row = [ group, group, None, None, None, None, None, None, None, None, None ]
-            parent = treestore.append( None, row )
-            for script in scripts:
-                row = [
-                    group,
-                    None,
-                    script.get_name(),
-                    script.get_command(),
-                    self.SYMBOL_TICK if script.get_play_sound()
-                    else None,
-                    self.SYMBOL_TICK if script.get_show_notification()
-                    else None,
-                    self.SYMBOL_TICK if isinstance( script, Background )
-                    else None,
-                    self.SYMBOL_DASH if isinstance( script, Background )
-                    else (
-                        self.SYMBOL_TICK if script.get_terminal_open()
-                        else None
-                    ),
-                    None if isinstance( script, Background )
-                    else str( script.get_default() ),
-                    str( script.get_interval_in_minutes() )
-                    if isinstance( script, Background )
-                    else self.SYMBOL_DASH,
-                    (
-                        self.SYMBOL_TICK if script.get_force_update()
-                        else None )
-                    if isinstance( script, Background ) else self.SYMBOL_DASH ]
-
-                treestore.append( parent, row )
+        treestore = self._populate_treestore( self.scripts )
 
         self._dump_treestore( treestore )
 
@@ -572,6 +534,14 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         copy_.set_sensitive( len( treestore ) )
         remove.set_sensitive( len( treestore ) )
+
+        restore.connect(
+            "clicked",
+            self.on_restore,
+            copy_,
+            remove,
+            dialog,
+            scripts_treeview )
 
         box.set_margin_top( self.INDENT_WIDGET_TOP )
         grid.attach( box, 0, 31, 1, 1 )
@@ -822,6 +792,57 @@ class IndicatorScriptRunner( IndicatorBase ):
         return response_type
 
 
+    def _populate_treestore(
+        self,
+        scripts ):
+
+        # Rows describe either a
+        #   group, displaying only the group name,
+        # or a
+        #   script, displaying the script name and attributes.
+        #
+        # In addition, each row contains a column for
+        #   group
+        #   script command
+        #   script default
+        # which are not displayed, but used programmatically.
+        treestore = Gtk.TreeStore( str, str, str, str, str, str, str, str, str, str, str )
+        scripts_by_group = self.get_scripts_by_group( scripts )
+        for group, scripts in scripts_by_group.items():
+            row = [ group, group, None, None, None, None, None, None, None, None, None ]
+            parent = treestore.append( None, row )
+            for script in scripts:
+                row = [
+                    group,
+                    None,
+                    script.get_name(),
+                    script.get_command(),
+                    self.SYMBOL_TICK if script.get_play_sound()
+                    else None,
+                    self.SYMBOL_TICK if script.get_show_notification()
+                    else None,
+                    self.SYMBOL_TICK if isinstance( script, Background )
+                    else None,
+                    self.SYMBOL_DASH if isinstance( script, Background )
+                    else (
+                        self.SYMBOL_TICK if script.get_terminal_open()
+                        else None
+                    ),
+                    None if isinstance( script, Background )
+                    else str( script.get_default() ),
+                    str( script.get_interval_in_minutes() )
+                    if isinstance( script, Background )
+                    else self.SYMBOL_DASH,
+                    (
+                        self.SYMBOL_TICK if script.get_force_update()
+                        else None )
+                    if isinstance( script, Background ) else self.SYMBOL_DASH ]
+
+                treestore.append( parent, row )
+
+        return treestore
+
+
     def _background_scripts_filter(
         self,
         model,
@@ -868,10 +889,8 @@ class IndicatorScriptRunner( IndicatorBase ):
                 IndicatorScriptRunner.COLUMN_MODEL_DEFAULT_HIDDEN ) )
 
         value = (
-            Pango.Weight.BOLD
-            if default == "True"
-            else
-            Pango.Weight.NORMAL )
+            Pango.Weight.BOLD if default == "True"
+            else Pango.Weight.NORMAL )
 
         cell_renderer.set_property( "weight", value )
 
@@ -886,13 +905,17 @@ class IndicatorScriptRunner( IndicatorBase ):
         return (
             Info.compare(
                 model.get_value(
-                    row1, IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ),
+                    row1,
+                    IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ),
                 model.get_value(
-                    row1, IndicatorScriptRunner.COLUMN_MODEL_NAME ),
+                    row1,
+                    IndicatorScriptRunner.COLUMN_MODEL_NAME ),
                 model.get_value(
-                    row2, IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ),
+                    row2,
+                    IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ),
                 model.get_value(
-                    row2, IndicatorScriptRunner.COLUMN_MODEL_NAME ) ) )
+                    row2,
+                    IndicatorScriptRunner.COLUMN_MODEL_NAME ) ) )
 
 
     def _on_row_selection(
@@ -908,7 +931,8 @@ class IndicatorScriptRunner( IndicatorBase ):
         if iter_:
             name = (
                 model.get_value(
-                    iter_, IndicatorScriptRunner.COLUMN_MODEL_NAME ) )
+                    iter_,
+                    IndicatorScriptRunner.COLUMN_MODEL_NAME ) )
 
             if name:
                 command_text = (
@@ -941,12 +965,15 @@ class IndicatorScriptRunner( IndicatorBase ):
         model = treeview.get_model()
         iter_ = model.get_iter( path )
         name = (
-            model.get_value( iter_, IndicatorScriptRunner.COLUMN_MODEL_NAME ) )
+            model.get_value(
+                iter_,
+                IndicatorScriptRunner.COLUMN_MODEL_NAME ) )
 
         if name:
             group = (
                 model.get_value(
-                    iter_, IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ) )
+                    iter_,
+                    IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ) )
 
             textentry.insert_text(
                 '[' + self._create_key( group, name ) + ']',
@@ -962,11 +989,14 @@ class IndicatorScriptRunner( IndicatorBase ):
         '''
         model, iter_ = treeview.get_selection().get_selected()
         name = (
-            model.get_value( iter_, IndicatorScriptRunner.COLUMN_MODEL_NAME ) )
+            model.get_value(
+                iter_,
+                IndicatorScriptRunner.COLUMN_MODEL_NAME ) )
 
         group = (
             model.get_value(
-                iter_, IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ) )
+                iter_,
+                IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ) )
 
         groups = [
             row[ IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ]
@@ -974,12 +1004,24 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         if name is None:
             iter_select = (
-                self._on_copy_group( treeview, model, iter_, group, groups ) )
+                self._on_copy_group(
+                    treeview,
+                    model,
+                    iter_,
+                    group,
+                    groups ) )
 
         else:
-            iter_select = (
+            iter_select, group, name = (
                 self._on_copy_script(
-                    treeview, model, iter_, group, name, groups ) )
+                    treeview,
+                    model,
+                    iter_,
+                    group,
+                    name,
+                    groups,
+                    _( "Copy Script" ),
+                    True ) )
 
         if iter_select:
             self._select_row( treeview, iter_select )
@@ -1057,7 +1099,9 @@ class IndicatorScriptRunner( IndicatorBase ):
         iter_script,
         group,
         name,
-        groups ):
+        groups,
+        title,
+        do_the_copy ):
 
         script_group_combo = (
             self.create_comboboxtext(
@@ -1069,12 +1113,22 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         grid = self.create_grid()
 
+        row = 0
+        if not do_the_copy:
+            grid.attach(
+                Gtk.Label.new( _( "A script with the same group/name already exists;\nchoose a new group and/or name for the restored script:" ) ),
+                0, row, 1, 1 )
+
+            row += 1
+
         grid.attach(
             self.create_box(
                 (
                     ( Gtk.Label.new( _( "Group" ) ), False ),
                     ( script_group_combo, True ) ) ),
-            0, 0, 1, 1 )
+            0, row, 1, 1 )
+
+        row += 1
 
         script_name_entry = self.create_entry( name )
 
@@ -1084,16 +1138,18 @@ class IndicatorScriptRunner( IndicatorBase ):
                     ( Gtk.Label.new( _( "Name" ) ), False ),
                     ( script_name_entry, True ) ),
                 margin_top = self.INDENT_WIDGET_TOP ),
-            0, 1, 1, 1 )
+            0, row, 1, 1 )
 
         dialog = (
             self.create_dialog(
                 treeview,
-                _( "Copy Script" ),
+                title,
                 content_widget = grid ) )
 
         iter_select = None
         while True:
+            group_ = None
+            name_ = None
             dialog.show_all()
             if dialog.run() == Gtk.ResponseType.OK:
                 group_ = script_group_combo.get_active_text().strip()
@@ -1122,24 +1178,25 @@ class IndicatorScriptRunner( IndicatorBase ):
                     script_group_combo.grab_focus()
                     continue
 
-                if group_ not in groups:
-                    row = [ group_, group_, None, None, None, None, None, None, None, None, None ]
-                    parent = model.append( None, row )
+                if do_the_copy:
+                    if group_ not in groups:
+                        row = [ group_, group_, None, None, None, None, None, None, None, None, None ]
+                        parent = model.append( None, row )
 
-                else:
-                    parent = self._get_iter_to_group( group_, model )
+                    else:
+                        parent = self._get_iter_to_group( group_, model )
 
-                row = [ group_, None, name_ ]
-                for column in range( model.get_n_columns() - 3 ):
-                    row.append( model.get_value( iter_script, column + 3 ) )
+                    row = [ group_, None, name_ ]
+                    for column in range( model.get_n_columns() - 3 ):
+                        row.append( model.get_value( iter_script, column + 3 ) )
 
-                iter_select = model.append( parent, row )
+                    iter_select = model.append( parent, row )
 
             break
 
         dialog.destroy()
         self._dump_treestore( model )
-        return iter_select
+        return iter_select, group_, name_
 
 
     def on_remove(
@@ -1288,6 +1345,161 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         self._dump_treestore( model )
         return iter_select, old_tag_new_tag_pairs
+
+
+    def _on_row_selection_restore_script_dialog(
+        self,
+        treeview,
+        textview ):
+
+        model, iter_ = treeview.get_selection().get_selected()
+
+        command_text = (
+            model.get_value(
+                iter_,
+                IndicatorScriptRunner.COLUMN_MODEL_COMMAND_HIDDEN ) )
+
+        if command_text:
+            textview.get_buffer().set_text( command_text )
+
+
+    def on_restore(
+        self,
+        button_restore,
+        button_copy,
+        button_remove,
+        parent_dialog,
+        treeview ):
+        '''
+        Show a dialog of the sample scripts allowing the user to select one for
+        restoration into the current list of user scripts.
+        '''
+        command_text_view = (
+            self.create_textview(
+                tooltip_text = _(
+                    "The terminal script/command, along with any arguments." ),
+                editable = False ) )
+
+        treestore = self._populate_treestore( self._get_sample_scripts() )
+
+        renderer_column_name_text = Gtk.CellRendererText()
+
+        scripts_treeview, scripts_scrolledwindow = (
+            self.create_treeview_within_scrolledwindow(
+                treestore,
+                (
+                    _( "Group" ),
+                    _( "Name" ),
+                    _( "Background" ) ),
+                (
+                    (
+                        Gtk.CellRendererText(),
+                        "text",
+                        IndicatorScriptRunner.COLUMN_MODEL_GROUP ),
+                    (
+                        renderer_column_name_text,
+                        "text",
+                        IndicatorScriptRunner.COLUMN_MODEL_NAME ),
+                    (
+                        Gtk.CellRendererText(),
+                        "text",
+                        IndicatorScriptRunner.COLUMN_MODEL_BACKGROUND ) ),
+                alignments_columnviewids = (
+                    (
+                        0.5,
+                        IndicatorScriptRunner.COLUMN_VIEW_SCRIPTS_ALL_BACKGROUND ), ),
+                default_sort_func = self._script_sort,
+                tooltip_text = _( "Select a sample script to restore." ),
+                cursorchangedfunctionandarguments = (
+                    self._on_row_selection_restore_script_dialog,
+                    command_text_view ) ) )
+
+        self._select_row(
+            scripts_treeview,
+            treestore.get_iter_from_string( "0:0" ) )
+
+        grid = self.create_grid()
+
+        grid.attach( scripts_scrolledwindow, 0, 0, 1, 20 )
+
+        grid.attach( self.create_scrolledwindow( command_text_view ), 0, 20, 1, 10 )
+
+        dialog = (
+            self.create_dialog(
+                parent_dialog,
+                _( "Restore Sample Script" ),
+                content_widget = grid ) )
+
+        dialog.show_all()
+        if dialog.run() == Gtk.ResponseType.OK:
+            model, iter_ = scripts_treeview.get_selection().get_selected()
+            group = (
+                model.get_value(
+                    iter_,
+                    IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ) )
+
+            name = (
+                model.get_value(
+                    iter_,
+                    IndicatorScriptRunner.COLUMN_MODEL_NAME ) )
+
+            groups = [
+                row[ IndicatorScriptRunner.COLUMN_MODEL_GROUP_HIDDEN ]
+                for row in treeview.get_model() ]
+
+            if self._get_iter_to_script( group, name, treeview.get_model() ):
+                iter_select, group, name = (
+                    self._on_copy_script(
+                        dialog,
+                        treeview.get_model(),
+                        None,
+                        group,
+                        name,
+                        groups,
+                        _( "Rename Restored Script" ),
+                        False ) )
+
+            if group is not None:
+                if group not in groups:
+                    row = [ group, group, None, None, None, None, None, None, None, None, None ]
+                    parent = treeview.get_model().append( None, row )
+
+                else:
+                    parent = self._get_iter_to_group( group, treeview.get_model() )
+
+                row = [
+                    group,
+                    None,
+                    name,
+                    self.get_textview_text( command_text_view ).strip(),
+                    model.get_value(
+                        iter_,
+                        IndicatorScriptRunner.COLUMN_MODEL_SOUND ),
+                    model.get_value(
+                        iter_,
+                        IndicatorScriptRunner.COLUMN_MODEL_NOTIFICATION ),
+                    model.get_value(
+                        iter_,
+                        IndicatorScriptRunner.COLUMN_MODEL_BACKGROUND ),
+                    model.get_value(
+                        iter_,
+                        IndicatorScriptRunner.COLUMN_MODEL_TERMINAL ),
+                    model.get_value(
+                        iter_,
+                        IndicatorScriptRunner.COLUMN_MODEL_DEFAULT_HIDDEN ),
+                    model.get_value(
+                        iter_,
+                        IndicatorScriptRunner.COLUMN_MODEL_INTERVAL ),
+                    model.get_value(
+                        iter_,
+                        IndicatorScriptRunner.COLUMN_MODEL_FORCE_UPDATE ) ]
+
+                iter_select = treeview.get_model().append( parent, row )
+                self._select_row( treeview, iter_select )
+                button_copy.set_sensitive( len( treeview.get_model() ) )
+                button_remove.set_sensitive( len( treeview.get_model() ) )
+
+        dialog.destroy()
 
 
     def on_edit(
@@ -2048,6 +2260,100 @@ class IndicatorScriptRunner( IndicatorBase ):
         return indicator_text in self.indicator_text
 
 
+    def _get_sample_scripts(
+        self ):
+ 
+        example_scripts = [ ]
+
+        # Example non-background scripts.
+        example_scripts.append(
+            NonBackground(
+                "Network",
+                "Ping Google",
+                "ping -c 3 www.google.com",
+                False, False, False, False ) )
+
+        notify_send = "notify-send -i " + self.get_icon_name() + " "
+        example_scripts.append(
+            NonBackground(
+                "Network",
+                "Public IP address",
+                notify_send +
+                "\"Public IP address:\" " +
+                "\"$( wget https://ipinfo.io/ip -qO - )\"",
+                False, False, False, False ) )
+
+        example_scripts.append(
+            NonBackground(
+                "Network",
+                "Up or down",
+                "if wget -qO /dev/null http://google.com > /dev/null; " +
+                "then " + notify_send + "\"Internet is UP\"; " +
+                "else " + notify_send + "\"Internet is DOWN\"; fi",
+                False, False, False, True ) )
+
+        usage_ram = "$( free | grep Mem | awk \'\\'' { printf \"%.0f\", $3/$2*100 } \'\\'' )"
+        usage_hdd = "$( df -h | grep sda2 | awk \'\\'' { print $5 } \'\\'' )"
+        example_scripts.append(
+            NonBackground(
+                "System",
+                "Usage RAM / HDD (sda2)",
+                notify_send +
+                "\"System Usage:\" " +
+                f"\"RAM { usage_ram }%   HDD (sda2) { usage_hdd }\"",
+                False, False, False, False ) )
+
+        example_scripts.append(
+            NonBackground(
+                "Update",
+                "autoclean | autoremove | update | dist-upgrade",
+                "sudo apt-get update && " +
+                "sudo apt-get -y dist-upgrade && " +
+                "sudo apt-get autoclean && " +
+                "sudo apt-get -y autoremove",
+                True, True, True, False ) )
+
+        # Example background scripts.
+        example_scripts.append(
+            Background(
+                "Network",
+                "Internet Down",
+                "if wget -qO /dev/null http://google.com > /dev/null; " +
+                "then echo \"\"; else echo \"Internet is DOWN\"; fi",
+                False, True, 60, True ) )
+
+        usage_ram = "$( free | grep Mem | awk ' { printf \"%.0f\", $3/$2*100 } ' )\"%\""
+        example_scripts.append(
+            Background(
+                "System",
+                "Usage RAM",
+                f"echo \"Usage RAM: \"{ usage_ram }",
+                False, False, 5, False ) )
+
+        # Assume /dev/sda2...good enough and the user can easily change if not.
+        usage_hdd = "$( df -h /dev/sda2 | grep sda2 | awk ' { print $5 } ' )"
+        example_scripts.append(
+            Background(
+                "System",
+                "Usage HDD (sda2)",
+                f"echo \"Usage: HDD (sda2)) \" { usage_hdd }",
+                False, False, 5, False ) )
+
+        battery_level_warning = (
+            "if [ -f \"/sys/class/power_supply/BAT0/status\" ]; then "
+            "  if [ $(cat /sys/class/power_supply/BAT0/status) = \"Discharging\" ]; then "
+            "    if [ $(cat /sys/class/power_supply/BAT0/capacity) -lt \"15\" ]; then "
+            "      echo \"BATTERY LEVEL CRITICAL ! ! !\"; fi; fi; fi" )
+        example_scripts.append(
+            Background(
+                "System",
+                "Battery Level Warning",
+                battery_level_warning,
+                True, True, 5, False ) )
+
+        return example_scripts
+
+
     def load_config(
         self,
         config ):
@@ -2114,91 +2420,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                         "Restore the sample scripts?" ) ) )
 
         if response == Gtk.ResponseType.YES:
-            # Example non-background scripts.
-            self.scripts.append(
-                NonBackground(
-                    "Network",
-                    "Ping Google",
-                    "ping -c 3 www.google.com",
-                    False, False, False, False ) )
-
-            notify_send = "notify-send -i " + self.get_icon_name() + " "
-            self.scripts.append(
-                NonBackground(
-                    "Network",
-                    "Public IP address",
-                    notify_send +
-                    "\"Public IP address:\" " +
-                    "\"$( wget https://ipinfo.io/ip -qO - )\"",
-                    False, False, False, False ) )
-
-            self.scripts.append(
-                NonBackground(
-                    "Network",
-                    "Up or down",
-                    "if wget -qO /dev/null http://google.com > /dev/null; " +
-                    "then " + notify_send + "\"Internet is UP\"; " +
-                    "else " + notify_send + "\"Internet is DOWN\"; fi",
-                    False, False, False, True ) )
-
-            usage_ram = "$( free | grep Mem | awk \'\\'' { printf \"%.0f\", $3/$2*100 } \'\\'' )"
-            usage_hdd = "$( df -h | grep sda2 | awk \'\\'' { print $5 } \'\\'' )"
-            self.scripts.append(
-                NonBackground(
-                    "System",
-                    "Usage RAM / HDD (sda2)",
-                    notify_send +
-                    "\"System Usage:\" " +
-                    f"\"RAM { usage_ram }%   HDD (sda2) { usage_hdd }\"",
-                    False, False, False, False ) )
-
-            self.scripts.append(
-                NonBackground(
-                    "Update",
-                    "autoclean | autoremove | update | dist-upgrade",
-                    "sudo apt-get update && " +
-                    "sudo apt-get -y dist-upgrade && " +
-                    "sudo apt-get autoclean && " +
-                    "sudo apt-get -y autoremove",
-                    True, True, True, False ) )
-
-            # Example background scripts.
-            self.scripts.append(
-                Background(
-                    "Network",
-                    "Internet Down",
-                    "if wget -qO /dev/null http://google.com > /dev/null; " +
-                    "then echo \"\"; else echo \"Internet is DOWN\"; fi",
-                    False, True, 60, True ) )
-
-            usage_ram = "$( free | grep Mem | awk ' { printf \"%.0f\", $3/$2*100 } ' )\"%\""
-            self.scripts.append(
-                Background(
-                    "System",
-                    "Usage RAM",
-                    f"echo \"Usage RAM: \"{ usage_ram }",
-                    False, False, 5, False ) )
-
-            # Assume /dev/sda2...good enough and the user can easily change if not.
-            usage_hdd = "$( df -h /dev/sda2 | grep sda2 | awk ' { print $5 } ' )"
-            self.scripts.append(
-                Background(
-                    "System",
-                    "Usage HDD (sda2)",
-                    f"echo \"Usage: HDD (sda2)) \" { usage_hdd }",
-                    False, False, 5, False ) )
-
-            battery_level_warning = (
-                "if [ -f \"/sys/class/power_supply/BAT0/status\" ]; then "
-                "  if [ $(cat /sys/class/power_supply/BAT0/status) = \"Discharging\" ]; then "
-                "    if [ $(cat /sys/class/power_supply/BAT0/capacity) -lt \"15\" ]; then "
-                "      echo \"BATTERY LEVEL CRITICAL ! ! !\"; fi; fi; fi" )
-            self.scripts.append(
-                Background(
-                    "System",
-                    "Battery Level Warning",
-                    battery_level_warning,
-                    True, True, 5, False ) )
+            self.scripts = self._get_sample_scripts()
 
             self.indicator_text = (
                 " [Network::Internet Down][System::Usage RAM][System::Usage HDD (sda2)][System::Battery Level Warning]" )

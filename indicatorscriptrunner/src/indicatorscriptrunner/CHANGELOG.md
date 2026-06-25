@@ -2,6 +2,7 @@
 
 ## v1.0.28 (2026-06-18)
 
+- Added a Restore button to Preferences allowing a user to select any of the sample scripts and restore back into the user's scripts.
 - Added the package `wget` to the install requirements as it is used by the sample scripts.
 - When returning from a screen lock/blank or suspend, the label is absent (on some distributions) and so an update is initiated (after 20 seconds).
 - Bug fix: each time the .desktop file was saved, additional carriage returns were mistakenly included.
