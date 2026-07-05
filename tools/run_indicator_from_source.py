@@ -33,11 +33,18 @@ from . import utils
 
 is_64_bit_or_more = indicatorbase.IndicatorBase.is_64_bit_or_more()
 
+# When an indicator's pyprojectspecific.toml lists dependencies,
+# list those same dependencies below...
 indicator_to_dependencies = {
     "indicatorlunar" :
         list( compress(
-            [ "ephem", "sgp4",     "skyfield",         "pandas"     ],
-            [  True,    True,  is_64_bit_or_more, is_64_bit_or_more ] ) ) }
+            [ "ephem", "sgp4",    "skyfield",         "pandas"     ],
+            [  True,    True,  is_64_bit_or_more, is_64_bit_or_more ] ) ),
+
+    "indicatortide" :
+        list( compress(
+            [ "folium", "numpy", "pandas", "pyTMD" ],
+            [   True,    True,     True,    True ] ) ) }
 
 
 if __name__ == "__main__":
