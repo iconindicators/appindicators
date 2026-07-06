@@ -19,32 +19,15 @@
 ''' Run an indicator from within the source tree. '''
 
 
+import configparser
 import sys
 
-from itertools import compress
+from pathlib import Path
 
 if '../' not in sys.path:
     sys.path.insert( 0, '../' )
 
-from indicatorbase.src.indicatorbase import indicatorbase
-
 from . import utils
-
-
-is_64_bit_or_more = indicatorbase.IndicatorBase.is_64_bit_or_more()
-
-# When an indicator's pyprojectspecific.toml lists dependencies,
-# list those same dependencies below...
-indicator_to_dependencies = {
-    "indicatorlunar" :
-        list( compress(
-            [ "ephem", "sgp4",    "skyfield",         "pandas"     ],
-            [  True,    True,  is_64_bit_or_more, is_64_bit_or_more ] ) ),
-
-    "indicatortide" :
-        list( compress(
-            [ "folium", "numpy", "pandas", "pyTMD" ],
-            [   True,    True,     True,    True ] ) ) }
 
 
 if __name__ == "__main__":
@@ -73,13 +56,23 @@ if __name__ == "__main__":
     modules_to_install = [
         f"{ utils.get_pygobject() }" ]
 
-    if indicator in indicator_to_dependencies:
-        modules_to_install.extend( indicator_to_dependencies[ indicator ] )
+    config_indicator = configparser.ConfigParser()
+    config_indicator.read( Path( '.' ) / indicator / "pyprojectspecific.toml" )
+    if config_indicator.has_option( "project", "dependencies" ):
+        dependencies = config_indicator.get( "project", "dependencies" )
+        modules_to_install.extend(
+            dependencies.
+                replace( '[', '' ).
+                replace( ']', '' ).
+                replace( '"', '' ).
+                replace( '\n', '' ).
+                strip().
+                split( ',' ) )
 
     result = (
         utils.python_run(
             command,
             utils.VENV_RUN,
             *modules_to_install ) )
-
+    
     utils.print_stdout_stderr_return_code( *result )
