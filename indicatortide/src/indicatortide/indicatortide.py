@@ -21,6 +21,7 @@
 
 from datetime import datetime, timedelta
 from importlib.resources import files
+from math import asin, cos, sqrt
 from pathlib import Path
 
 import gi
@@ -36,6 +37,8 @@ import numpy
 import pandas
 import pyTMD
 import timescale
+
+from branca.element import Element
 
 from .indicatorbase import IndicatorBase
 
@@ -72,6 +75,9 @@ class IndicatorTide( IndicatorBase ):
         "Global Extreme Sea Level Analysis https://gesla787883612.wordpress.com",
         "pyTMD https://github.com/pyTMD/pyTMD",
         "TICON-4: TIdal CONstants based on GESLA-4 sea-level records https://www.seanoe.org/data/00980/109129" ]
+
+    LATITUDE_LONGITUDE_TO_TIDE_GAUGE_NAME = {
+        v: k for k, v in TIDE_GAUGE_NAME_TO_LATITUDE_LONGITUDE.items() }
 
     MENU_ITEM_TAG_LEVEL = "[LEVEL]"
     MENU_ITEM_TAG_TIME = "[TIME]"
@@ -423,9 +429,22 @@ class IndicatorTide( IndicatorBase ):
         notebook = Gtk.Notebook()
         notebook.set_margin_bottom( self.INDENT_WIDGET_TOP )
 
+        tide_gauge_name_entry = (
+            self.create_entry(
+                TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ self.tide_gauge_name ],
+                tooltip_text = _( "Select a tide gauge from the map." ),
+                editable = False ) )
+
         webview = WebKit2.WebView()
 
-        # Countries and tide gauges. 
+        content_manager = webview.get_user_content_manager()
+        content_manager.register_script_message_handler( "markerClicked" )
+        content_manager.connect(
+            "script-message-received::markerClicked",
+            self._on_marker_clicked,
+            tide_gauge_name_entry
+        )
+
         column_id_country_code = 0
         column_id_country_name = 1
 
@@ -438,36 +457,7 @@ class IndicatorTide( IndicatorBase ):
             column_id_country_name,
             Gtk.SortType.ASCENDING )
 
-        column_id_tide_gauge_name = 0
-        column_id_tide_gauge_name_human_readable = 1
-
-        store_tide_gauges = Gtk.ListStore( str, str ) # Tide gauge name, human readable.
-        store_tide_gauges = Gtk.TreeModelSort.new_with_model( store_tide_gauges )
-        store_tide_gauges.set_sort_column_id(
-            column_id_tide_gauge_name_human_readable,
-            Gtk.SortType.ASCENDING )
-
         renderer_text = Gtk.CellRendererText()
-
-        treeview_tide_gauges, scrolledwindow_tide_gauges = (
-            self.create_treeview_within_scrolledwindow(
-                store_tide_gauges,
-                ( _( "Tide Gauge Name" ), ),
-                ( (
-                    renderer_text,
-                    "text",
-                    column_id_tide_gauge_name_human_readable ), ),
-                tooltip_text = _(
-                    "Choose the tide\n"
-                    "gauge of interest.\n\n"
-                    "The map will show\n"
-                    "the location of the\n"
-                    "selected tide gauge\n"
-                    "(requires internet)." ),
-                cursorchangedfunctionandarguments = (
-                    self._on_tide_gauge_click,
-                    column_id_tide_gauge_name,
-                    webview ) ) )
 
         treeview_countries, scrolledwindow_countries = (
             self.create_treeview_within_scrolledwindow(
@@ -477,29 +467,36 @@ class IndicatorTide( IndicatorBase ):
                     renderer_text,
                     "text",
                     column_id_country_name ), ),
-                tooltip_text = _(
-                    "Choose the country\n"
-                    "containing the tide\n"
-                    "gauge of interest." ),
                 cursorchangedfunctionandarguments = (
                     self._on_country_click,
                     column_id_country_code,
-                    treeview_tide_gauges,
-                    store_tide_gauges ) ) )
+                    webview,
+                    tide_gauge_name_entry ) ) )
 
-        scrolledwindow_countries.set_margin_bottom( 20 )
+        countries_and_map = (
+            self.create_box(
+                (
+                    ( scrolledwindow_countries, True ),
+                    ( webview, True ) ),
+                    orientation = Gtk.Orientation.HORIZONTAL,
+                    homogeneous = True ) )
 
-        grid = self.create_grid()
-        grid.attach( scrolledwindow_countries, 0, 0, 1, 3 )
-        grid.attach( scrolledwindow_tide_gauges, 0, 3, 1, 7 )
+        tide_gauge = (
+            self.create_box(
+                (
+                    ( Gtk.Label.new( _( "Tide gauge:" ) ), False ),
+                    ( tide_gauge_name_entry, True ) ),
+                orientation = Gtk.Orientation.HORIZONTAL,
+                homogeneous = False ) )
 
         box = (
             self.create_box(
                 (
-                    ( grid, True ),
-                    ( webview, True ) ),
-                spacing = 10,
-                homogeneous = True ) )
+                    ( countries_and_map, True ),
+                    ( tide_gauge, False ) ),
+                margin_bottom = 10,
+                orientation = Gtk.Orientation.VERTICAL,
+                homogeneous = False ) )
 
         notebook.append_page( box, Gtk.Label.new( _( "Tide Gauges" ) ) )
 
@@ -615,31 +612,23 @@ class IndicatorTide( IndicatorBase ):
         dialog.get_content_area().pack_start( notebook, True, True, 0 )
         dialog.show_all()
 
-        # When a country is selected, the list of tide gauge names (for the
-        # previously selected country) is cleared prior to being populated.
-        # That clearing fires a change event for each tide gauge name removed,
-        # which triggers _on_tide_gauge_click() which is unwanted.
-        #
-        # To avoid this, use the flag below when doing the clear.
-        self.tide_gauges_to_receive_events = True
-
-        self._select_item_in_treeview(
+        self._select_country(
             TIDE_GAUGE_NAME_TO_COUNTRY_CODE[ self.tide_gauge_name ],
             treeview_countries,
             store_countries,
             column_id_country_code )
-        
-        self._select_item_in_treeview(
-            self.tide_gauge_name,
-            treeview_tide_gauges,
-            store_tide_gauges,
-            column_id_tide_gauge_name )
+
+        self._update_map( webview, self.tide_gauge_name )
+
+        tide_gauge_name_entry.set_text(
+            TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ self.tide_gauge_name ] )
 
         response_type = dialog.run()
 
         if response_type == Gtk.ResponseType.OK:
-            model, iter_ = treeview_tide_gauges.get_selection().get_selected()
-            self.tide_gauge_name = model[ iter_ ][ column_id_tide_gauge_name ]
+            self.tide_gauge_name = (
+                { v: k for k, v in TIDE_GAUGE_NAME_TO_HUMAM_READABLE.items() }[
+                    tide_gauge_name_entry.get_text() ] )
 
             if date_format_entry.get_text():
                 self.date_format = date_format_entry.get_text()
@@ -674,21 +663,21 @@ class IndicatorTide( IndicatorBase ):
         return response_type
 
 
-    def _select_item_in_treeview(
+    def _select_country(
         self,
-        item,
+        country_code,
         treeview,
         store,
-        column_id_for_item ):
+        column_id_country_code ):
 
         iter_ = store.get_model().get_iter_first()
         while iter_ is not None:
             country_code_ = (
                 store.get_model().get_value(
                     iter_,
-                    column_id_for_item ) )
+                    column_id_country_code ) )
 
-            if country_code_ == item:
+            if country_code_ == country_code:
                 countries_iter_as_string = (
                     store.get_model().get_string_from_iter( iter_ ) )
 
@@ -709,71 +698,182 @@ class IndicatorTide( IndicatorBase ):
         self,
         tree,
         column_id_country_code,
-        treeview_tide_gauges,
-        store_tide_gauges ):
+        webview,
+        tide_gauge_name_entry ):
 
         model, iter_ = tree.get_selection().get_selected()
         country_code = model[ iter_ ][ column_id_country_code ]
 
-        self.tide_gauges_to_receive_events = False
-        store_tide_gauges.get_model().clear()
-        self.tide_gauges_to_receive_events = True
+        self._update_map(
+            webview,
+            COUNTRY_CODE_TO_TIDE_GAUGE_NAMES[ country_code ][ 0 ] )
 
-        for tide_gauge_code in COUNTRY_CODE_TO_TIDE_GAUGE_NAMES[ country_code ]:
-            store_tide_gauges.get_model().append( [
-                tide_gauge_code,
-                TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ tide_gauge_code ] ] )
-
-        treepath = (
-            store_tide_gauges.convert_child_path_to_path( 
-                Gtk.TreePath.new_from_string( '0' ) ) )
-
-        treeview_tide_gauges.get_selection().select_path( treepath )
-        treeview_tide_gauges.set_cursor( treepath, None, False )
-        treeview_tide_gauges.scroll_to_cell( treepath, None, False, 0.0, 0.0 )
+        tide_gauge_name_entry.set_text(
+            TIDE_GAUGE_NAME_TO_HUMAM_READABLE[
+                COUNTRY_CODE_TO_TIDE_GAUGE_NAMES[ country_code ][ 0 ] ] )
 
 
-    def _on_tide_gauge_click(
+    def _update_map(
         self,
-        tree,
-        column_id_tide_gauge_name,
-        webview ):
+        webview,
+        tide_gauge_name ):
 
-        if self.tide_gauges_to_receive_events:
-            model, iter_ = tree.get_selection().get_selected()
-            tide_gauge_name = model[ iter_ ][ column_id_tide_gauge_name ]
+        latitude, longitude = (
+            TIDE_GAUGE_NAME_TO_LATITUDE_LONGITUDE[ tide_gauge_name ] )
 
-            latitude, longitude = (
-                TIDE_GAUGE_NAME_TO_LATITUDE_LONGITUDE[ tide_gauge_name ] )
+        map_ = (
+            folium.Map(
+                location = [ latitude, longitude ],
+                zoom_start = 11,
+                tiles = "cartodb positron" ) )
 
-            map_ = (
-                folium.Map(
-                    location = [ latitude, longitude ],
-                    zoom_start = 5,
-                    tiles = "cartodb positron" ) )
+        country_code = TIDE_GAUGE_NAME_TO_COUNTRY_CODE[ tide_gauge_name ]
+        for tide_gauge_name_ in COUNTRY_CODE_TO_TIDE_GAUGE_NAMES[ country_code ]:
+            latitude_, longitude_ = (
+                TIDE_GAUGE_NAME_TO_LATITUDE_LONGITUDE[ tide_gauge_name_ ] )
 
-            tooltip_text = (
-                f"<b>{ TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ tide_gauge_name ] }</b>" +
-                "<br>" +
-                _( "Latitude {0}" ).format( latitude ) +
-                "<br>" +
-                _( "Longiitude {0}" ).format( longitude ) )
+            tooltip = (
+                f"<center>" +
+                f"<h2>{ TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ tide_gauge_name_ ] }</h2>" +
+                "<h3>" + _( "Latitude {0}" ).format( latitude_ ) + "</h3>" +
+                "<h3>" + _( "Longitude {0}" ).format( longitude_ ) + "</h3>" +
+                "</center>" )
+
+            z_index_offset = 1
+            if tide_gauge_name == tide_gauge_name_:
+                z_index_offset = 1000
 
             folium.Marker(
-                location = [ latitude, longitude ],
-                tooltip = tooltip_text,
-            ).add_to( map_ )
+                location = [ latitude_, longitude_ ],
+                tooltip = tooltip,
+                z_index_offset = z_index_offset ).add_to( map_ )
 
-            # When rendering straight to text, the resultant HTML is different
-            # to that which would have been saved to file.
-            # Remove spurious text which causes the map to not take up the full
-            # display.
-            #
-            # https://stackoverflow.com/q/79051048/2156453
-            webview.load_html(
-                map_._repr_html_().replace(
-                    "height:0;padding-bottom:60%;",
-                    "height:100%;" ) )
+        # From various sources including AI summaries...
+        #     https://stackoverflow.com/a/78377662/2156453
+        custom_js = """
+            <script>
+            document.addEventListener(
+                "DOMContentLoaded",
+                function() {
+                    var map_element = document.querySelector( '.folium-map' );
+                    var map_object = window[ map_element.id ];
+
+                    map_object.eachLayer(
+                        function( layer ) {
+                            if ( layer instanceof L.Marker ) {
+                                layer.on(
+                                    'click',
+                                    function( e ) {
+                                        var payload =
+                                        {
+                                            lat: e.latlng.lat,
+                                            lng: e.latlng.lng,
+                                            popup: layer.getPopup() ? layer.getPopup().getContent() : ""
+                                        };
+
+                                        window.webkit.messageHandlers.markerClicked.postMessage(
+                                            JSON.stringify( payload ) );
+                                    }
+                                );
+                            }
+                        }
+                    );
+                }
+            );
+            </script>
+            """
+
+        map_.get_root().html.add_child( Element( custom_js ) )
+
+        # When rendering straight to text, the resultant HTML is different
+        # to that which would have been saved to file.
+        # Remove spurious text which causes the map to not take up the full
+        # display.
+        #
+        # https://stackoverflow.com/q/79051048/2156453
+        webview.load_html(
+            map_._repr_html_().replace(
+                "height:0;padding-bottom:60%;",
+                "height:100%;" ) )
+
+
+    def _on_marker_clicked(
+        self,
+        user_content_manager,
+        javascript_result,
+        tide_gauge_name_entry ):
+        '''
+        Called when a map marker is clicked.
+        '''
+        value = javascript_result.get_js_value()
+        if value.is_string():
+            json_data = value.to_string()
+            data = json_data.split( ':' )
+            latitude = data[ 1 ].split( ',' )[ 0 ]
+            longitude = data[ 2 ].split( ',' )[ 0 ]
+
+            tide_gauge_name_entry.set_text(
+                TIDE_GAUGE_NAME_TO_HUMAM_READABLE[
+                    IndicatorTide.LATITUDE_LONGITUDE_TO_TIDE_GAUGE_NAME[
+                        ( latitude, longitude) ] ] )
+
+
+    def _get_tide_gauge_name(
+        self,
+        tide_gauge_name_default ):
+        '''
+        Obtain the latitude/longitude via a network lookup and return the
+        nearest tide gauge.
+
+        If the latitude/longitude lookup fails, return the default.
+        '''
+        result = (
+            self.process_run(
+                "curl -s https://ipinfo.io | grep loc",
+                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+
+        try:
+            def distance( latitude_longitude_1, latitude_longitude_2 ):
+                '''
+                Compute the distance between two locations using the Haversine
+                formula:
+
+                    https://stackoverflow.com/a/41337005
+                '''
+                latitude_1 = float( latitude_longitude_1[ 0 ] )
+                longitude_1 = float( latitude_longitude_1[ 1 ] )
+                latitude_2 = float( latitude_longitude_2[ 0 ] )
+                longitude_2 = float( latitude_longitude_2[ 1 ] )
+
+                p = 0.017453292519943295
+                hav = (
+                    0.5
+                    -
+                    cos( ( latitude_2 - latitude_1 ) * p ) / 2
+                    +
+                    cos( latitude_1 * p )
+                    *
+                    cos( latitude_2 * p )
+                    *
+                    ( 1 - cos( ( longitude_2 - longitude_1 ) * p ) ) / 2 )
+
+                return 12742 * asin( sqrt( hav ) )
+
+
+            latitude_longitude = tuple( result.split( "\"" )[ 3 ].split( ',' ) )
+
+            tide_gauge_name = (
+                min(
+                    TIDE_GAUGE_NAME_TO_LATITUDE_LONGITUDE.keys(),
+                    key = lambda tide_gauge_name :
+                        distance(
+                            TIDE_GAUGE_NAME_TO_LATITUDE_LONGITUDE[ tide_gauge_name ],
+                            latitude_longitude ) ) )
+
+        except IndexError:
+            tide_gauge_name = tide_gauge_name_default
+
+        return tide_gauge_name
 
 
     def load_config( self, config ):
@@ -814,10 +914,24 @@ class IndicatorTide( IndicatorBase ):
                     if name == country_name ),
                     sorted( COUNTRY_CODE_TO_COUNTRY_NAME.keys() )[ 0 ] ) )
 
-        self.tide_gauge_name = (
-            config.get(
-                IndicatorTide.CONFIG_TIDE_GAUGE_NAME,
-                COUNTRY_CODE_TO_TIDE_GAUGE_NAMES[ country_code ][ 0 ] ) )
+        # When getting a value from the config (a dictionary) and a default
+        # value is specified which is a function, the function will ALWAYS be
+        # called, regardless if the key is present.
+        #
+        # As the function call to obtain a default tide gauge name is costly,
+        # only obtain the default tide gauge name if the tide gauge name key is
+        # absent.
+        if IndicatorTide.CONFIG_TIDE_GAUGE_NAME in config:
+            self.tide_gauge_name = (
+                config.get(
+                    IndicatorTide.CONFIG_TIDE_GAUGE_NAME ) )
+
+        else:
+            self.tide_gauge_name = (
+                self._get_tide_gauge_name(
+                    COUNTRY_CODE_TO_TIDE_GAUGE_NAMES[ country_code ][ 0 ] ) )
+
+            self.request_save_config( 1 )
 
         self.time_format = (
             config.get(

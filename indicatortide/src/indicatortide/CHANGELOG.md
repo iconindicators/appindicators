@@ -1,5 +1,14 @@
 # Indicator Tide changelog
 
+## v1.0.34 (2026-07-05)
+
+- On a first run, performs an internet lookup to obtain user's latitude/longitude and if successful, chooses the nearest tide gauge.
+- Changes to preferences:
+  - Choosing a tide gauge is now done via the map.
+  - All tide gauges for a given country are displayed on the map.
+  - Improved readability of a tide gauge marker tooltip.
+
+
 ## v1.0.33 (2026-06-18)
 
 - Complete overhaul: now calculates tide readings for over 3300 tide gauges around the world!  Gratefully acknowledge and appreciate the generous work of the following:

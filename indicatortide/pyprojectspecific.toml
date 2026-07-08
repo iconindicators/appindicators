@@ -2,11 +2,12 @@
 # USED BY THE BUILD WHEEL SCRIPT
 # TO CREATE A COMPLETE PYPROJECT.TOML.
 [project]
-version = "1.0.33"
+version = "1.0.34"
 description = "Application indicator which displays tidal information."
 classifiers = [
   "Topic :: Utilities" ]
 dependencies = [
+  "branca",
   "folium",
   "numpy",
   "pandas",
