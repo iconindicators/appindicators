@@ -147,32 +147,31 @@ class IndicatorTest( IndicatorBase ):
 
         submenu = Gtk.Menu()
 
-        label = (
-            "echo $XDG_CURRENT_DESKTOP:  " +
-            self.get_current_desktop() )
+        self.create_and_append_menuitem(
+            submenu,
+            f"echo $XDG_CURRENT_DESKTOP:  { self.get_current_desktop() }",
+            indent = ( 2, 0 ) )
 
-        self.create_and_append_menuitem( submenu, label, indent = ( 2, 0 ) )
+        self.create_and_append_menuitem(
+            submenu,
+            "os.environ.get( 'DESKTOP_SESSION' ):  " +
+            os.environ.get( "DESKTOP_SESSION" ),
+            indent = ( 2, 0 ) )
 
-        label = (
-            "os.environ.get( 'DESKTOP_SESSION' ):  "
-            +
-            os.environ.get( "DESKTOP_SESSION" ) )
-
-        self.create_and_append_menuitem( submenu, label, indent = ( 2, 0 ) )
-
-        label = (
-            "echo $XDG_SESSION_TYPE:  "
-            +
-            self.get_session_type() )
-
-        self.create_and_append_menuitem( submenu, label, indent = ( 2, 0 ) )
+        self.create_and_append_menuitem(
+            submenu,
+            f"echo $XDG_SESSION_TYPE:  { self.get_session_type() }",
+            indent = ( 2, 0 ) )
 
         gnome_shell_version = self.get_gnome_shell_version()
+        label = f"gnome-shell --version:  "
         if gnome_shell_version > -1.0:
-            self.create_and_append_menuitem(
-                submenu,
-                "gnome-shell --version" + ":  " + str( gnome_shell_version ),
-                indent = ( 2, 0 ) )
+            label += str( gnome_shell_version )
+
+        else:
+            label += "N/A"
+
+        self.create_and_append_menuitem( submenu, label, indent = ( 2, 0 ) )
 
         self.create_and_append_menuitem(
             menu,
@@ -186,13 +185,11 @@ class IndicatorTest( IndicatorBase ):
 
         submenu = Gtk.Menu()
 
-        property_ = "gtk-icon-theme-name"
-        label = (
-            f"Gtk.Settings().get_default().get_property( \"{ property_ }\" ):  "
-            +
-            Gtk.Settings().get_default().get_property( f"{ property_ }" ) )
-
-        self.create_and_append_menuitem( submenu, label, indent = ( 2, 0 ) )
+        self.create_and_append_menuitem(
+            submenu,
+            "Gtk.Settings().get_default().get_property( 'gtk-icon-theme-name' ):  " +
+            Gtk.Settings().get_default().get_property( "gtk-icon-theme-name" ),
+            indent = ( 2, 0 ) )
 
         command = "gsettings get org.gnome.desktop.interface "
 
@@ -224,24 +221,21 @@ class IndicatorTest( IndicatorBase ):
 
         terminal, execution_flag = self.get_terminal_and_execution_flag()
 
+        label = _( "Terminal:  " )
+        if terminal is None:
+            label += _( "<unknown>" )
 
-        label = (
-            _( "Terminal:  " ) +
-            (
-                _( "Unknown terminal!" )
-                if terminal is None
-                else
-                str( terminal ) ) )
+        else:
+            label += str( terminal )
 
         self.create_and_append_menuitem( submenu, label, indent = ( 2, 0 ) )
 
-        label = (
-            _( "Execution flag:  " ) +
-            (
-                _( "Unknown terminal!" )
-                if terminal is None
-                else
-                str( execution_flag ) ) )
+        label = _( "Execution flag:  " )
+        if terminal is None:
+            label += _( "<unknown>" )
+
+        else:
+            label += str( execution_flag )
 
         self.create_and_append_menuitem( submenu, label, indent = ( 2, 0 ) )
 
@@ -296,8 +290,7 @@ class IndicatorTest( IndicatorBase ):
             submenu,
             _( "Reset icon" ),
             activate_functionandarguments = (
-                lambda menuitem:
-                    self.set_icon( self.get_icon_name() ), ),
+                lambda menuitem: self.set_icon( self.get_icon_name() ), ),
             indent = ( 2, 0 ) )
 
         self.create_and_append_menuitem(
@@ -349,7 +342,8 @@ class IndicatorTest( IndicatorBase ):
             activate_functionandarguments = (
                 lambda menuitem:
                     self.show_notification(
-                        _( "Current time..." ), self._get_current_time() ), ),
+                        _( "Current time..." ),
+                        self._get_current_time() ), ),
             indent = ( 2, 0 ) )
 
         self.create_and_append_menuitem(
@@ -377,8 +371,7 @@ class IndicatorTest( IndicatorBase ):
             _( "Copy from clipboard" ),
             activate_functionandarguments = (
                 lambda menuitem:
-                    print(
-                        f"From clipboard: { self.copy_from_clipboard() }"), ),
+                    print( f"From clipboard: { self.copy_from_clipboard() }"), ),
             indent = ( 2, 0 ) )
 
         self.create_and_append_menuitem(
@@ -386,8 +379,7 @@ class IndicatorTest( IndicatorBase ):
             _( "Copy from primary" ),
             activate_functionandarguments = (
                 lambda menuitem:
-                    self. copy_from_primary(
-                        primary_received_callback_function ), ),
+                    self. copy_from_primary( primary_received_callback_function ), ),
             indent = ( 2, 0 ) )
 
         self.create_and_append_menuitem(
@@ -395,8 +387,7 @@ class IndicatorTest( IndicatorBase ):
             _( "Copy current time to clipboard" ),
             activate_functionandarguments = (
                 lambda menuitem:
-                    self.copy_to_clipboard_or_primary(
-                        self._get_current_time() ), ),
+                    self.copy_to_clipboard_or_primary( self._get_current_time() ), ),
             indent = ( 2, 0 ) )
 
         self.create_and_append_menuitem(
@@ -405,7 +396,8 @@ class IndicatorTest( IndicatorBase ):
             activate_functionandarguments = (
                 lambda menuitem:
                     self.copy_to_clipboard_or_primary(
-                        self._get_current_time(), is_primary = True ), ),
+                        self._get_current_time(),
+                        is_primary = True ), ),
             indent = ( 2, 0 ) )
 
         self.create_and_append_menuitem(
@@ -432,7 +424,7 @@ class IndicatorTest( IndicatorBase ):
 
         play_sound_complete_command = self.get_play_sound_complete_command()
         if play_sound_complete_command:
-            labels.append( "pw-play / paplay" )
+            labels.append( "pw-play | paplay" )
             commands.append( play_sound_complete_command )
 
         if self.is_calendar_supported():
@@ -444,6 +436,12 @@ class IndicatorTest( IndicatorBase ):
             labels.append( "wmctrl" )
             commands.append( "wmctrl -l" )
 
+        is_wayland = self.is_session_type_wayland()
+        is_desktop_budgie = self.is_desktop_budgie()
+        if is_wayland and is_desktop_budgie:
+            labels.append( "wlrctl toplevel list" )
+            commands.append( "wlrctl toplevel list" )
+
         for label, command in zip( labels, commands ):
             self.create_and_append_menuitem(
                 submenu,
@@ -452,6 +450,53 @@ class IndicatorTest( IndicatorBase ):
                     # Need command = command to handle lambda late binding.
                     lambda menuitem, command = command:
                         self._execute_command( command ), ),
+                indent = ( 2, 0 ) )
+
+        is_gnome_shell_installed = self.get_gnome_shell_version() > -1.0
+        if is_wayland and not is_desktop_budgie and is_gnome_shell_installed:
+
+            def activate_firefox():
+                extension = "activate-window-by-title@lucaswerkmeister.de"
+                message = None
+                if self.is_gnome_shell_extension_installed( extension ):
+                    firefox = (
+                        self.process_run(
+                            "which firefox",
+                            ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+
+                    if firefox:
+                        command = (
+                            "gdbus call --session "
+                            "--dest org.gnome.Shell "
+                            "--object-path /de/lucaswerkmeister/ActivateWindowByTitle "
+                            "--method de.lucaswerkmeister.ActivateWindowByTitle.activateBySubstring "
+                            "'Firefox'" )
+
+                        if "false" in self.process_run( command )[ 0 ]:
+                            message = _( "Is Firefox running?" )
+
+                    else:
+                        message = _( "Is Firefox installed?" )
+
+                else:
+                    message = (
+                        _(
+                            "Is the gnome-shell extension\n\n"
+                            "\t'Activate Window By Title'\n\n"
+                            "installed and enabled?" ) )
+
+                if message:
+                    self.show_dialog_ok(
+                        None,
+                        message,
+                        title = _( "Unable to activate Firefox!" ) )
+
+
+            self.create_and_append_menuitem(
+                submenu,
+                _( "activate Firefox" ),
+                activate_functionandarguments = (
+                    lambda menuitem: activate_firefox(), ),
                 indent = ( 2, 0 ) )
 
         self.create_and_append_menuitem(
@@ -524,15 +569,10 @@ class IndicatorTest( IndicatorBase ):
 
         else:
             command_ = (
-                terminal + " " + terminal_execution_flag + " ${SHELL} -c '"
-                +
-                command
-                + "; ${SHELL}" + "'" )
+                terminal + " " + terminal_execution_flag +
+                " ${SHELL} -c '" + command + "; ${SHELL}" + "'" )
 
-            Thread(
-                target = self.process_run,
-                args = ( command_, ) ).start()
-
+            Thread( target = self.process_run, args = ( command_, ) ).start()
             print( "Executing command: " + command_ )
 
 

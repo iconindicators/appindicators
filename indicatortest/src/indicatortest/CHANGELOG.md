@@ -1,5 +1,11 @@
 # Indicator Test changelog
 
+## v1.0.21 (2026-07-05)
+
+- Uses `wlrctl` on `Ubuntu Budgie 26.04` to list windows.
+- For desktops which use `GNOME Shell`, uses the extension [activate-window-by-title](https://github.com/lucaswerkmeister/activate-window-by-title) to list windows.
+
+
 ## v1.0.20 (2026-06-18)
 
 - Display `gnome-shell` version (where applicable).
