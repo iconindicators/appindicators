@@ -1,5 +1,28 @@
 # Indicator VirtualBox™ changelog
 
+## v1.0.79 (2026-07-05)
+
+- When launching the VirtualBox™ manager via the menu or a mouse middle button click of the indicator icon, if already running, the manager window will be brought to the front on:
+  - `X11`
+  - `GNOME Shell` on `Wayland`
+  - `Budgie` on `Wayland`
+
+  If not already running, VirtualBox™ manager will be launched.
+
+- When launching a virtual machine, if already running, the virtual machine window will be brought to the front on:
+  - `X11`
+  - `GNOME Shell` on `Wayland`
+  - `Budgie` on `Wayland`
+
+  If not already running, the virtual machine will be started.
+
+  Note that it is possible when wanting to identify virtual machine `ABC`, to instead identify `ABC D`.  In that event, on:
+    - `X11` and `Budgie` on `Wayland`, all matching windows will be brought to front.
+    - `GNOME Shell` on `Wayland`, only the first match will be brought to front.
+
+- Scrolling the mouse wheel over the icon will bring to front each running virtual machine.
+
+
 ## v1.0.78 (2026-06-18)
 
 - To denote a running virtual machine, a radiomenuitem is used.

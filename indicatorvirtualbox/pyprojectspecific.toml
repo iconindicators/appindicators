@@ -2,7 +2,7 @@
 # USED BY THE BUILD WHEEL SCRIPT
 # TO CREATE A COMPLETE PYPROJECT.TOML.
 [project]
-version = "1.0.78"
+version = "1.0.79"
 description = "Application indicator for VirtualBox™ virtual machines."
 classifiers = [
   "Topic :: Utilities" ]

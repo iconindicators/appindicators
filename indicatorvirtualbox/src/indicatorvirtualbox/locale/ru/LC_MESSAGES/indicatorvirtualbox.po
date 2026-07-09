@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: indicatorvirtualbox 1.0.78\n"
+"Project-Id-Version: indicatorvirtualbox 1.0.79\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-03-01 14:16+1100\n"
+"POT-Creation-Date: 2026-07-09 17:20+1000\n"
 "PO-Revision-Date: 2025-07-28 16:37+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -22,11 +22,11 @@ msgstr ""
 msgid "Indicator VirtualBox™"
 msgstr "Индикатор VirtualBox"
 
-#: indicatorvirtualbox.py:66
+#: indicatorvirtualbox.py:65
 msgid "VirtualBox™ is not installed"
 msgstr "VirtualBox не установлен"
 
-#: indicatorvirtualbox.py:72
+#: indicatorvirtualbox.py:71
 msgid ""
 "Shows VirtualBox™ virtual machines\n"
 "and allows them to be started."
@@ -34,11 +34,11 @@ msgstr ""
 "Показывает виртуальные машины VirtualBox\n"
 "и позволяет запускать их."
 
-#: indicatorvirtualbox.py:130
+#: indicatorvirtualbox.py:138
 msgid "Launch VirtualBox™ Manager"
 msgstr "Запустить Менеджер VirtualBox"
 
-#: indicatorvirtualbox.py:331
+#: indicatorvirtualbox.py:339
 msgid ""
 "The virtual machine could not be found - perhaps it has been renamed or "
 "deleted.  The list of virtual machines has been refreshed - please try again."
@@ -46,11 +46,11 @@ msgstr ""
 "Виртуальная машина не найдена: возможно, она была переименована или удалена. "
 "Список виртуальных машин был обновлён -- пожалуйста, повторите попытку."
 
-#: indicatorvirtualbox.py:336
+#: indicatorvirtualbox.py:344
 msgid "Error"
 msgstr "Ошибка"
 
-#: indicatorvirtualbox.py:368
+#: indicatorvirtualbox.py:425
 #, python-brace-format
 msgid ""
 "Unable to find the window for the virtual machine '{0}' - perhaps it is "
@@ -59,20 +59,11 @@ msgstr ""
 "Не удалось найти окно виртуальной машины '{0}': вероятно, она запущена в "
 "автономном режиме."
 
-#: indicatorvirtualbox.py:374
-#, python-brace-format
-msgid ""
-"Unable to bring the virtual machine '{0}' to front as there is more than one "
-"window with overlapping names."
-msgstr ""
-"Невозможно переместить виртуальную машину '{0}' на передний план, так как "
-"существует несколько окон, чьи имена совпадают."
-
-#: indicatorvirtualbox.py:378
+#: indicatorvirtualbox.py:429
 msgid "Warning"
 msgstr "Предупреждение"
 
-#: indicatorvirtualbox.py:651
+#: indicatorvirtualbox.py:751
 msgid ""
 "Click on a virtual machine's start command to edit.\n"
 "\n"
@@ -96,53 +87,31 @@ msgstr ""
 "Пустая команда запуска сбрасывает\n"
 "команду в начальное значение."
 
-#: indicatorvirtualbox.py:659
+#: indicatorvirtualbox.py:759
 msgid "No virtual machines found."
 msgstr "Виртуальные машины не найдены."
 
-#: indicatorvirtualbox.py:668
+#: indicatorvirtualbox.py:768
 msgid "Groups / Virtual Machines"
 msgstr "Группы / Виртуальные машины"
 
-#: indicatorvirtualbox.py:669
+#: indicatorvirtualbox.py:769
 msgid "Autostart"
 msgstr "Автозапуск"
 
-#: indicatorvirtualbox.py:670
+#: indicatorvirtualbox.py:770
 msgid "Start Command"
 msgstr "Команда запуска"
 
-#: indicatorvirtualbox.py:699
+#: indicatorvirtualbox.py:799
 msgid "Virtual Machines"
 msgstr "Виртуальные машины"
 
-#: indicatorvirtualbox.py:709
-msgid ""
-"The window title of VirtualBox™ Manager.\n"
-"You may have to adjust for your local language.\n"
-"\n"
-"This is used to bring the VirtualBox™ Manager\n"
-"window to the front if already running.\n"
-"\n"
-"Only supported under X11."
-msgstr ""
-"Заголовок окна Менеджера VirtualBox.\n"
-"Настройте название для вашего языка.\n"
-"\n"
-"Используется для перемещения окна Менеджера\n"
-"VirtualBox на передний план, если он уже запущен.\n"
-"\n"
-"Поддерживается только в X11."
-
-#: indicatorvirtualbox.py:719
-msgid "VirtualBox™ Manager"
-msgstr "Менеджер VirtualBox"
-
-#: indicatorvirtualbox.py:727
+#: indicatorvirtualbox.py:806
 msgid "Sort groups and virtual machines equally"
 msgstr "Сортировать группы и виртуальные машины одинаково"
 
-#: indicatorvirtualbox.py:729
+#: indicatorvirtualbox.py:808
 msgid ""
 "If checked, groups and virtual machines\n"
 "are sorted without distinction.\n"
@@ -156,11 +125,11 @@ msgstr ""
 "Иначе группы будут размещены в начале,\n"
 "а следом -- виртуальные машины."
 
-#: indicatorvirtualbox.py:743
+#: indicatorvirtualbox.py:820
 msgid "Show groups as submenus"
 msgstr "Показывать подменю для групп"
 
-#: indicatorvirtualbox.py:745
+#: indicatorvirtualbox.py:822
 msgid ""
 "If checked, groups are shown using submenus.\n"
 "\n"
@@ -171,7 +140,7 @@ msgstr ""
 "\n"
 "Иначе группы отображаются в виде списка с отступом."
 
-#: indicatorvirtualbox.py:760
+#: indicatorvirtualbox.py:836
 msgid ""
 "How often the list of virtual machines\n"
 "and their running status are updated."
@@ -179,11 +148,11 @@ msgstr ""
 "Насколько часто обновляется список\n"
 "виртуальных машин и их статус."
 
-#: indicatorvirtualbox.py:766
+#: indicatorvirtualbox.py:842
 msgid "Refresh interval (minutes)"
 msgstr "Интервал обновления (в минутах)"
 
-#: indicatorvirtualbox.py:780
+#: indicatorvirtualbox.py:854
 msgid ""
 "Amount of time to wait from automatically\n"
 "starting one virtual machine to the next."
@@ -191,15 +160,15 @@ msgstr ""
 "Интервал времени до автоматического запуска следующей\n"
 "виртуальной машины после запуска предыдущей."
 
-#: indicatorvirtualbox.py:786
+#: indicatorvirtualbox.py:860
 msgid "Startup delay (seconds)"
 msgstr "Задержка запуска (в секундах)"
 
-#: indicatorvirtualbox.py:799
+#: indicatorvirtualbox.py:870
 msgid "General"
 msgstr "Общие"
 
-#: indicatorvirtualbox.py:907
+#: indicatorvirtualbox.py:976
 msgid ""
 "The start command must contain\n"
 "\t%VM%\n"
@@ -210,3 +179,31 @@ msgstr ""
 "\t%VM%\n"
 "\n"
 "который будет заменён UUID виртуальной машины."
+
+#, python-brace-format
+#~ msgid ""
+#~ "Unable to bring the virtual machine '{0}' to front as there is more than "
+#~ "one window with overlapping names."
+#~ msgstr ""
+#~ "Невозможно переместить виртуальную машину '{0}' на передний план, так как "
+#~ "существует несколько окон, чьи имена совпадают."
+
+#~ msgid ""
+#~ "The window title of VirtualBox™ Manager.\n"
+#~ "You may have to adjust for your local language.\n"
+#~ "\n"
+#~ "This is used to bring the VirtualBox™ Manager\n"
+#~ "window to the front if already running.\n"
+#~ "\n"
+#~ "Only supported under X11."
+#~ msgstr ""
+#~ "Заголовок окна Менеджера VirtualBox.\n"
+#~ "Настройте название для вашего языка.\n"
+#~ "\n"
+#~ "Используется для перемещения окна Менеджера\n"
+#~ "VirtualBox на передний план, если он уже запущен.\n"
+#~ "\n"
+#~ "Поддерживается только в X11."
+
+#~ msgid "VirtualBox™ Manager"
+#~ msgstr "Менеджер VirtualBox"

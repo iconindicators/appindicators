@@ -49,7 +49,6 @@ class IndicatorVirtualBox( IndicatorBase ):
     CONFIG_SHOW_SUBMENU = "showSubmenu"
     CONFIG_SORT_GROUPS_AND_VIRTUAL_MACHINES_EQUALLY = "sortGroupsAndVirtualMachinesEqually"
     CONFIG_VIRTUAL_MACHINE_PREFERENCES = "virtualMachinePreferences"
-    CONFIG_VIRTUALBOX_MANAGER_WINDOW_NAME = "virtualboxManagerWindowName"
 
     VIRTUAL_MACHINE_STARTUP_COMMAND_DEFAULT = "VBoxManage startvm %VM%"
 
@@ -76,9 +75,18 @@ class IndicatorVirtualBox( IndicatorBase ):
         self.scroll_direction_is_up = True
         self.scroll_uuid = None
 
-        # Mouse wheel scroll events use wmctrl to cycle through running
-        # virtual machines to bring each to the front (only work on X11).
-        if self.is_session_type_x11() and self.is_vboxmanage_installed():
+        window_operations_supported = (
+            self.is_session_type_x11()
+            or
+            (
+                self.is_session_type_wayland()
+                and
+                (
+                    self.is_desktop_budgie()
+                    or
+                    self.get_gnome_shell_version() > -1.0 ) ) )
+
+        if self.is_vboxmanage_installed() and window_operations_supported:
             self.request_mouse_wheel_scroll_events(
                 ( self.on_mouse_wheel_scroll, ) )
 
@@ -348,38 +356,79 @@ class IndicatorVirtualBox( IndicatorBase ):
         '''
         Bring the virtual machine window to front.
 
-        Only works on X11 as Wayland has no such mechanism at present.
+        Works for
+            - X11 using wmctrl
+            - Wayland with GNOME Shell using the extension activate-window-by-title
+            - Wayland with Budgie using wlrctl
         '''
+        found = False
         if self.is_session_type_x11():
             all_windows = self.process_run( "wmctrl -l" )[ 0 ]
-            matches = [ ]
             for window in all_windows.splitlines():
                 window_information = window.split( maxsplit = 3 )
                 window_name = window_information[ 3 ]
-                if window_name.startswith( virtual_machine_name ):
-                    matches.append( window_information[ 0 ] )
+                if window_name.startswith( virtual_machine_name + ' ' ):
+                    # The additional space after the virtual machine name
+                    # ensures that when looking for 'ABC', 'ABCD' is not
+                    # included.  However, 'ABC D' will be included.  Further,
+                    # 'ABC' in group 'X' will also be included.
+                    #
+                    # Therefore, show every match; hopefully in most cases
+                    # there will only be one match.
+                    self.process_run( f"wmctrl -i -a { window_information[ 0 ] }" )
+                    found = True
 
-            if len( matches ) == 1:
-                self.process_run( "wmctrl -i -a " + matches[ 0 ] )
+        elif self.is_session_type_wayland():
+            if self.is_desktop_budgie():
+                all_windows = self.process_run( "wlrctl toplevel list" )[ 0 ]
+                for window in all_windows.splitlines():
+                    window_information = window.split( ": " )
+                    window_match = (
+                        window_information[ 0 ].startswith( "VirtualBox Machine" )
+                        and
+                        window_information[ 1 ].startswith( virtual_machine_name + ' ' ) )
 
-            else:
-                if len( matches ) == 0:
-                    message = _(
-                        "Unable to find the window for the virtual machine " +
-                        "'{0}' - perhaps it is running as headless." ).format(
-                            virtual_machine_name )
+                    if window_match:
+                        # The additional space after the virtual machine name
+                        # ensures that when looking for 'ABC', 'ABCD' is not
+                        # included.  However, 'ABC D' will be included.
+                        # Further, 'ABC' in group 'X' will also be included.
+                        #
+                        # Therefore, show every match; hopefully in most cases
+                        # there will only be one match.
+                        self.process_run(
+                            f"wlrctl toplevel focus title:'{ window_information[ 1 ] }'" )
 
-                else:
-                    message = _(
-                        "Unable to bring the virtual machine '{0}' to front " +
-                        "as there is more than one window with overlapping " +
-                        "names." ).format( virtual_machine_name )
+                        found = True
 
-                summary = _( "Warning" )
-                self.show_notification_with_delay(
-                    summary,
-                    message,
-                    delay_in_seconds = delay_in_seconds )
+            elif self.get_gnome_shell_version() > -1.0:
+                command = (
+                    "gdbus call --session "
+                    "--dest org.gnome.Shell "
+                    "--object-path /de/lucaswerkmeister/ActivateWindowByTitle "
+                    "--method de.lucaswerkmeister.ActivateWindowByTitle.activateByPrefix "
+                    f"'{ virtual_machine_name } '" )
+
+                # The additional space after the virtual machine name ensures
+                # that when looking for 'ABC', 'ABCD' is not included.  However,
+                # 'ABC D' will be included.  Further, 'ABC' in group 'X' will
+                # also be included.
+                #
+                # Unfortunately the extension will only activate the first
+                # match; hopefully there will not be many cases in which virtual
+                # machines have identical or partially matching names.
+                if "true" in self.process_run( command )[ 0 ]:
+                    found = True
+
+        if not found:
+            message = _(
+                "Unable to find the window for the virtual machine '{0}' - "
+                "perhaps it is running as headless." ).format( virtual_machine_name )
+
+            self.show_notification_with_delay(
+                _( "Warning" ),
+                message,
+                delay_in_seconds = delay_in_seconds )
 
 
     def show_notification_with_delay(
@@ -411,8 +460,6 @@ class IndicatorVirtualBox( IndicatorBase ):
         '''
         When the mouse wheel is scrolled, cycle through each running virtual
         machine and bring to front.
-
-        Only works on X11 as Wayland has no such mechanism at present.
         '''
         running_names, running_uuids = self.get_running_virtual_machines()
         if running_uuids:
@@ -438,12 +485,19 @@ class IndicatorVirtualBox( IndicatorBase ):
                 self.scroll_direction_is_up = False
 
             self.bring_window_to_front(
-                running_names[ running_uuids.index( self.scroll_uuid ) ], 10 )
+                running_names[ running_uuids.index( self.scroll_uuid ) ],
+                10 )
 
 
     def on_launch_virtual_box_manager( self ):
         '''
-        Launch the VirtualBox Manager user interface.
+        Launch the VirtualBox Manager user interface, or if already running,
+        activate the window (where supported).
+
+        Works for
+            - X11 using wmctrl
+            - Wayland with GNOME Shell using the extension activate-window-by-title
+            - Wayland with Budgie using wlrctl
         '''
 
         def start_virtualbox_manager():
@@ -452,36 +506,82 @@ class IndicatorVirtualBox( IndicatorBase ):
                 capture_output = False )
 
 
-        if self.is_session_type_x11():
-            # Only want one instance of VirtualBox manager.
-            #
-            # The executable for VirtualBox manager does not necessarily appear
-            # in the process list because the executable might be a script
-            # which calls another executable.
-            #
-            # Instead, the user specifies the title of the VirtualBox manager
-            # window in the preferences and using that, find the window by the
-            # window title.
-            window_id = None
-            command = (
-                f"wmctrl -l | grep \"{ self.virtualbox_manager_window_name }\"" )
+        # The text of the title of the Oracle VirtualBox manager is version and
+        # language dependent:
+        #
+        #    VirtualBox 7
+        #        Oracle VirtualBox Manager
+        #
+        #    VirtualBox 6
+        #        Oracle VM VirtualBox Manager
+        #
+        # where 'Manager' is language dependent.
+        #
+        # When obtaining the version from version 6 of VBoxManage, have gotten
+        # the version number, but also a warning message, requiring parsing to
+        # obtain the version number which could be prone to error.
+        #
+        # Instead, search for version 7 first, then if not found, try version 6.
+        virtual_box_manager_title_7 = "Oracle VirtualBox"
+        virtual_box_manager_title_6 = "Oracle VM VirtualBox"
 
-            window_information = (
+        if self.is_session_type_x11():
+            activated = False
+            all_windows = (
                 self.process_run(
-                    command,
+                    "wmctrl -l",
                     ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
 
-            if window_information:
-                window_id = window_information.split()[ 0 ]
-                self.process_run( f"wmctrl -ia { window_id }" )
+            for window in all_windows.splitlines():
+                information = window.split( maxsplit = 3 )
+                title = information[ 3 ]
+                found = (
+                    title.startswith( virtual_box_manager_title_7 )
+                    or
+                    title.startswith( virtual_box_manager_title_6 ) )
 
-            else:
+                if found:
+                    self.process_run( f"wmctrl -ia { information[ 0 ] }" )
+                    activated = True
+                    break
+
+            if not activated:
                 start_virtualbox_manager()
 
         elif self.is_session_type_wayland():
-            # Wayland does not support wmctrl.
-            # Can only run VirtualBox manager again and again...
-            start_virtualbox_manager()
+            if self.is_desktop_budgie():
+                # It is possible to run multiple instances of the VirtualBox
+                # manager via the main application menu; only need to detect if
+                # an instance is running and if so, activate.
+                is_running = (
+                    self.process_run(
+                        "wlrctl toplevel list | grep 'VirtualBox Manager'",
+                        ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+
+                if is_running:
+                    self.process_run( "wlrctl toplevel focus 'VirtualBox Manager'" )
+
+                else:
+                    start_virtualbox_manager()
+
+            elif self.get_gnome_shell_version() > -1.0:
+                command = (
+                    "gdbus call --session "
+                    "--dest org.gnome.Shell "
+                    "--object-path /de/lucaswerkmeister/ActivateWindowByTitle "
+                    "--method de.lucaswerkmeister.ActivateWindowByTitle.activateByPrefix" )
+
+                result = (
+                    self.process_run(
+                        f"{ command } '{ virtual_box_manager_title_7 }'" )[ 0 ] )
+
+                if "false" in result:
+                    result = (
+                        self.process_run(
+                            f"{ command } '{ virtual_box_manager_title_6 }'" )[ 0 ] )
+
+                    if "false" in result:
+                        start_virtualbox_manager()
 
 
     def get_running_virtual_machines( self ):
@@ -700,27 +800,6 @@ class IndicatorVirtualBox( IndicatorBase ):
 
         # General settings.
         grid = self.create_grid()
-        row = 0
-
-        window_name = (
-            self.create_entry(
-                self.virtualbox_manager_window_name,
-                tooltip_text = _(
-                    "The window title of VirtualBox™ Manager.\n" +
-                    "You may have to adjust for your local language.\n\n" +
-                    "This is used to bring the VirtualBox™ Manager\n" +
-                    "window to the front if already running.\n\n" +
-                    "Only supported under X11." ) ) )
-
-        if self.is_session_type_x11():
-            grid.attach(
-                self.create_box(
-                    (
-                        ( Gtk.Label.new( _( "VirtualBox™ Manager" ) ), False ),
-                        ( window_name, True ) ) ),
-                0, row, 1, 1 )
-
-            row += 1
 
         sort_groups_and_virtual_machines_equally_checkbox = (
             self.create_checkbutton(
@@ -734,9 +813,7 @@ class IndicatorVirtualBox( IndicatorBase ):
 
         if groups_exist:
             grid.attach(
-                sort_groups_and_virtual_machines_equally_checkbox, 0, row, 1, 1 )
-
-            row += 1
+                sort_groups_and_virtual_machines_equally_checkbox, 0, 0, 1, 1 )
 
         show_as_submenus_checkbox = (
             self.create_checkbutton(
@@ -747,8 +824,7 @@ class IndicatorVirtualBox( IndicatorBase ):
                 active = self.show_submenu ) )
 
         if groups_exist:
-            grid.attach( show_as_submenus_checkbox, 0, row, 1, 1 )
-            row += 1
+            grid.attach( show_as_submenus_checkbox, 0, 1, 1, 1 )
 
         spinner_refresh_interval = (
             self.create_spinbutton(
@@ -766,9 +842,7 @@ class IndicatorVirtualBox( IndicatorBase ):
                     ( Gtk.Label.new( _( "Refresh interval (minutes)" ) ), False ),
                     ( spinner_refresh_interval, False ) ),
                 margin_top = self.INDENT_WIDGET_TOP ),
-            0, row, 1, 1 )
-
-        row += 1
+            0, 2, 1, 1 )
 
         spinner_delay = (
             self.create_spinbutton(
@@ -786,15 +860,12 @@ class IndicatorVirtualBox( IndicatorBase ):
                     ( Gtk.Label.new( _( "Startup delay (seconds)" ) ), False ),
                     ( spinner_delay, False ) ),
                 margin_top = self.INDENT_WIDGET_TOP ),
-            0, row, 1, 1 )
-
-        row += 1
+            0, 3, 1, 1 )
 
         autostart_checkbox, delay_spinner, latest_version_checkbox, box = (
             self.create_preferences_common_widgets() )
 
-        grid.attach( box, 0, row, 1, 1 )
-        row += 1
+        grid.attach( box, 0, 4, 1, 1 )
 
         notebook.append_page( grid, Gtk.Label.new( _( "General" ) ) )
 
@@ -803,8 +874,6 @@ class IndicatorVirtualBox( IndicatorBase ):
 
         response_type = dialog.run()
         if response_type == Gtk.ResponseType.OK:
-            self.virtualbox_manager_window_name = window_name.get_text().strip()
-
             self.delay_between_autostart_in_seconds = (
                 spinner_delay.get_value_as_int() )
 
@@ -974,11 +1043,6 @@ class IndicatorVirtualBox( IndicatorBase ):
                 IndicatorVirtualBox.CONFIG_VIRTUAL_MACHINE_PREFERENCES,
                 { } ) )
 
-        self.virtualbox_manager_window_name = (
-            config.get(
-                IndicatorVirtualBox.CONFIG_VIRTUALBOX_MANAGER_WINDOW_NAME,
-                "Oracle VM VirtualBox Manager" ) )
-
 
     def save_config( self ):
         '''
@@ -998,10 +1062,7 @@ class IndicatorVirtualBox( IndicatorBase ):
                 self.sort_groups_and_virtual_machines_equally,
 
             IndicatorVirtualBox.CONFIG_VIRTUAL_MACHINE_PREFERENCES:
-                self.virtual_machine_preferences,
-
-            IndicatorVirtualBox.CONFIG_VIRTUALBOX_MANAGER_WINDOW_NAME:
-                self.virtualbox_manager_window_name
+                self.virtual_machine_preferences
         }
 
 
