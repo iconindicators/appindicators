@@ -16,17 +16,17 @@ Installation / Updating
     sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository1.0-dev python3-pip python3-venv
     ```
 
-2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
+1. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorlunar-1.0.104-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.4/indicatorlunar-1.0.104-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
-3. For the `appindicator` extension to take effect, log out / in (or restart) and in a terminal run:
+1. For the `appindicator` extension to take effect, log out / in (or restart) and in a terminal run:
     ```
     gnome-extensions enable ubuntu-appindicators@ubuntu.com
     ```
@@ -41,17 +41,17 @@ Installation / Updating
     sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev python3-pip python3-venv
     ```
 
-2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
+1. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorlunar-1.0.104-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.4/indicatorlunar-1.0.104-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
-3. For the `appindicator` extension to take effect, log out / in (or restart) and in a terminal run:
+1. For the `appindicator` extension to take effect, log out / in (or restart) and in a terminal run:
     ```
     gnome-extensions enable ubuntu-appindicators@ubuntu.com
     ```
@@ -66,17 +66,17 @@ Installation / Updating
     sudo dnf -y install cairo-gobject-devel gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip
     ```
 
-2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
+1. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorlunar-1.0.104-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.4/indicatorlunar-1.0.104-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
-3. Install the `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` [extension](https://extensions.gnome.org/extension/615/appindicator-support).
+1. Install the `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` [extension](https://extensions.gnome.org/extension/615/appindicator-support).
 
 </details>
 
@@ -88,13 +88,13 @@ Installation / Updating
     sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository1.0-dev python3-pip python3-venv
     ```
 
-2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
+1. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorlunar-1.0.104-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.4/indicatorlunar-1.0.104-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
@@ -108,13 +108,13 @@ Installation / Updating
     sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev python3-pip python3-venv
     ```
 
-2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
+1. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorlunar-1.0.104-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.4/indicatorlunar-1.0.104-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
@@ -128,13 +128,13 @@ Installation / Updating
     sudo pacman -S --noconfirm cairo gcc libayatana-appindicator pkgconf
     ```
 
-2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
+1. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorlunar-1.0.104-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.4/indicatorlunar-1.0.104-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
@@ -148,17 +148,17 @@ Installation / Updating
     sudo zypper install -y cairo-devel gcc gobject-introspection-devel python3-devel typelib-1_0-AyatanaAppIndicator3-0_1
     ```
 
-2. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
+1. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatorlunar`, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
     if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
     . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.3/indicatorlunar-1.0.104-py3-none-any.whl && \
+    python3 -m pip install --upgrade PyGObject https://github.com/iconindicators/appindicators/releases/download/1.4/indicatorlunar-1.0.104-py3-none-any.whl && \
     deactivate && \
     . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
     ```
-3. Install the `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` [extension](https://extensions.gnome.org/extension/615/appindicator-support).
+1. Install the `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` [extension](https://extensions.gnome.org/extension/615/appindicator-support).
 
 </details>
 
@@ -216,7 +216,7 @@ Uninstall
     sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository1.0-dev python3-pip python3-venv
     ```
 
-2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+1. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
@@ -244,7 +244,7 @@ Uninstall
     sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository-2.0-dev python3-pip python3-venv
     ```
 
-2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+1. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
@@ -272,7 +272,7 @@ Uninstall
     sudo dnf -y remove cairo-gobject-devel gcc gobject-introspection-devel libappindicator-gtk3 python3-devel python3-pip
     ```
 
-2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+1. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
@@ -290,7 +290,7 @@ Uninstall
 
     If no other indicators remain installed, the virtual environment will be deleted.
 
-3. The `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` extension may be turned [off](https://extensions.gnome.org/extension/615/appindicator-support) if no longer in use by other indicators.
+1. The `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` extension may be turned [off](https://extensions.gnome.org/extension/615/appindicator-support) if no longer in use by other indicators.
 
 </details>
 
@@ -302,7 +302,7 @@ Uninstall
     sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository1.0-dev python3-pip python3-venv
     ```
 
-2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+1. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
@@ -330,7 +330,7 @@ Uninstall
     sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 libcairo2-dev libgirepository-2.0-dev python3-pip python3-venv
     ```
 
-2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+1. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
@@ -358,7 +358,7 @@ Uninstall
     sudo pacman -R --noconfirm cairo gcc libayatana-appindicator pkgconf
     ```
 
-2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+1. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
@@ -386,7 +386,7 @@ Uninstall
     sudo zypper remove -y cairo-devel gcc gobject-introspection-devel python3-devel typelib-1_0-AyatanaAppIndicator3-0_1
     ```
 
-2. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
+1. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
     ```
     indicator=indicatorlunar && \
     venv=$HOME/.local/venv_indicators && \
@@ -404,7 +404,7 @@ Uninstall
 
     If no other indicators remain installed, the virtual environment will be deleted.
 
-3. The `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` extension may be turned [off](https://extensions.gnome.org/extension/615/appindicator-support) if no longer in use by other indicators.
+1. The `GNOME Shell` `AppIndicator and KStatusNotifierItem Support` extension may be turned [off](https://extensions.gnome.org/extension/615/appindicator-support) if no longer in use by other indicators.
 
 </details>
 
