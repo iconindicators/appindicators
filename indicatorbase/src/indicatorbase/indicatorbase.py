@@ -1232,6 +1232,44 @@ class IndicatorBase( ABC ):
         return self.get_session_type() == self.SESSION_TYPE_X11
 
 
+    def is_desktop_budgie( self ):
+        '''
+        Return True if the desktop is Budgie; False otherwise.
+
+        Note that Budgie:GNOME desktop will return false.
+        '''
+        return self.get_current_desktop() == self._DESKTOP_BUDGIE
+
+
+    def is_gnome_shell_extension_installed(
+        self,
+        extension ):
+        '''
+        Return True if the named extension is present; False otherwise.
+
+        The parameter extension must be the same as that which will be present
+        in the extension folder.  For example: 
+            activate-window-by-title@lucaswerkmeister.de
+        '''
+        installed = True
+
+        files = (
+            self.process_run(
+                f"ls $HOME/.local/share/gnome-shell/extensions",
+                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+
+        if extension not in files:
+            files = (
+                self.process_run(
+                    f"ls /usr/share/gnome-shell/extensions",
+                    ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+
+            if extension not in files:
+                installed = False
+
+        return installed
+
+
     def _on_about(
         self,
         menuitem ):
@@ -2150,6 +2188,7 @@ class IndicatorBase( ABC ):
         widgets_and_expands,
         sensitive = True,
         margin_top = 0,
+        margin_bottom = 0,
         margin_left = 0,
         spacing = 6,
         orientation = Gtk.Orientation.HORIZONTAL,
@@ -2161,6 +2200,7 @@ class IndicatorBase( ABC ):
         box = Gtk.Box( spacing = spacing, orientation = orientation )
         box.set_sensitive( sensitive )
         box.set_margin_top( margin_top )
+        box.set_margin_bottom( margin_bottom )
         box.set_margin_left( margin_left )
         box.set_halign( halign )
         box.set_homogeneous( homogeneous )
