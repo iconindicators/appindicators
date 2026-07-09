@@ -243,7 +243,8 @@ def _get_install_uninstall(
     install_uninstall_command_manjaro,
     install_uninstall_command_opensuse,
     get_python_virtual_environment_install_uninstall_function,
-    get_extension_install_uninstall_function ):
+    get_extension_install_uninstall_function,
+    get_additional_install_uninstall_function ):
 
     operating_system_to_content = { }
     for operating_system in OperatingSystem:
@@ -297,12 +298,21 @@ def _get_install_uninstall(
                 project_url_homepage ) )
 
         operating_system_to_content[ operating_system ] += (
-            f"2. { python_install_uninstall }" )
+            f"1. { python_install_uninstall }" )
 
         extension = get_extension_install_uninstall_function( operating_system )
         if extension:
             operating_system_to_content[ operating_system ] += (
-                f"3. { extension }" )
+                f"1. { extension }" )
+
+        additional = (
+            get_additional_install_uninstall_function(
+                indicator,
+                operating_system ) )
+
+        if additional:
+            operating_system_to_content[ operating_system ] += (
+                f"1. { additional }" )
 
     # Group by operating systems with identical content.
     content_to_operating_systems = { }
@@ -362,7 +372,9 @@ def _get_install(
 
              _get_python_virtual_environment_install,
 
-             _get_extension_install )  )
+             _get_extension_install,
+
+             _get_additional_install )  )
 
 
 def _get_32_bit(
@@ -405,7 +417,9 @@ def _get_uninstall(
 
              _get_python_virtual_environment_uninstall,
 
-             _get_extension_uninstall ) )
+             _get_extension_uninstall,
+
+             _get_additional_uninstall ) )
 
 
 def _get_wheel_url(
@@ -558,6 +572,79 @@ def _get_extension_uninstall(
     return extension
 
 
+def _get_additional_install(
+    indicator,
+    operating_system ):
+
+    additional = ""
+
+    operating_system_needs_extension_activate_window_by_title = (
+        _is_operating_system(
+            operating_system,
+            OperatingSystem.DEBIAN_12,
+            OperatingSystem.DEBIAN_13,
+            OperatingSystem.FEDORA_43,
+            OperatingSystem.FEDORA_44,
+            OperatingSystem.LUBUNTU_2604,
+            OperatingSystem.OPENSUSE_TUMBLEWEED,
+            OperatingSystem.UBUNTU_2204,
+            OperatingSystem.UBUNTU_2404,
+            OperatingSystem.UBUNTU_2604 ) )
+
+    indicator_needs_extension_activate_window_by_title = (
+        _is_indicator(
+            indicator,
+            IndicatorName.INDICATORTEST,
+            IndicatorName.INDICATORVIRTUALBOX ) )
+
+    if (
+        operating_system_needs_extension_activate_window_by_title
+        and
+        indicator_needs_extension_activate_window_by_title ):
+
+        additional = (
+            "To locate windows and activate, install the extension "
+            "[Activate Window By Title](https://extensions.gnome.org/extension/5021/activate-window-by-title).\n\n" )
+
+    return additional
+
+
+def _get_additional_uninstall(
+    indicator,
+    operating_system ):
+
+    additional = ""
+
+    operating_system_needs_extension_activate_window_by_title = (
+        _is_operating_system(
+            operating_system,
+            OperatingSystem.DEBIAN_12,
+            OperatingSystem.DEBIAN_13,
+            OperatingSystem.FEDORA_43,
+            OperatingSystem.FEDORA_44,
+            OperatingSystem.LUBUNTU_2604,
+            OperatingSystem.OPENSUSE_TUMBLEWEED,
+            OperatingSystem.UBUNTU_2204,
+            OperatingSystem.UBUNTU_2404,
+            OperatingSystem.UBUNTU_2604 ) )
+
+    indicator_needs_extension_activate_window_by_title = (
+        _is_indicator( indicator, IndicatorName.INDICATORTEST ) )
+
+            
+    if (
+        operating_system_needs_extension_activate_window_by_title
+        and
+        indicator_needs_extension_activate_window_by_title ):
+
+            additional = (
+                "The `GNOME Shell` `Activate Window By Title` extension may "
+                f"be turned [off]({ _URL_GNOME_EXTENSION }) if no longer in use"
+                " by other indicators.\n\n" )
+
+    return additional
+
+
 def _get_summary(
     operating_systems ):
 
@@ -680,6 +767,11 @@ def _get_operating_system_packages_debian(
             OperatingSystem.UBUNTU_2204,
             OperatingSystem.XUBUNTU_2604 ) )
 
+    needs_wlrctl = (
+        _is_operating_system(
+            operating_system,
+            OperatingSystem.UBUNTU_BUDGIE_2604 ) )
+
     needs_wmctrl = (
         _is_operating_system(
             operating_system,
@@ -750,6 +842,9 @@ def _get_operating_system_packages_debian(
         if needs_webkit:
             packages.append( "gir1.2-webkit2-4.1" )
 
+        if needs_wlrctl:
+            packages.append( "wlrctl" )
+
         if needs_wmctrl:
             packages.append( "wmctrl" )
 
@@ -760,6 +855,9 @@ def _get_operating_system_packages_debian(
     if _is_indicator( indicator, IndicatorName.INDICATORVIRTUALBOX ):
         if needs_notify:
             packages.append( "gir1.2-notify-0.7" )
+
+        if needs_wlrctl:
+            packages.append( "wlrctl" )
 
         if needs_wmctrl:
             packages.append( "wmctrl" )
