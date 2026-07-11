@@ -236,12 +236,7 @@ Create a `Python` interpreter which uses `venv_run`:
 
 **Run Indicator**
 
-```
-  Right click on indicatortest.py
-    Run As > Python Run
-```
-
-which should fail, then:
+Right click `indicatortest.py`, then `Run As > Python Run` which should fail, then:
 
 ```
   Run > Run Configurations
@@ -252,6 +247,8 @@ which should fail, then:
       Interpreter
         Interpreter: python3 venv_run
 ```
+
+If the indicator fails to run with message `ImportError: attempted relative import with no known parent package`, right click `src`, then `PyDev > Set as Source Folder (add to PYTHONPATH)`.
 
 Repeat for each indicator, or as each indicator is run.
 
