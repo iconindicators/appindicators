@@ -1,11 +1,11 @@
 # THIS IS THE TEMPLATE USED BY THE BUILD WHEEL SCRIPT
 # TO CREATE A PYPROJECT.TOML FOR EACH INDICATOR.
 [build-system]
-requires = [ "setuptools >= 61.0" ]
+requires = [ "setuptools >= 77.0.3" ] # Minimum version for PEP 639.
 build-backend = "setuptools.build_meta"
 
 [project]
-version = "1.0.2"
+version = "1.0.3"
 authors = [
   { name = "Bernard Giannetti", email = "thebernmeister@hotmail.com" } ]
 maintainers = [
