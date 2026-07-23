@@ -551,19 +551,6 @@ class IndicatorOnThisDay( IndicatorBase ):
         return system_calendar_default
 
 
-    def _upgrade_1_0_17( self ):
-        # Prior to 1.0.17, calendars were saved as a list of paths.
-        # Convert to new format where each calendar path is stored with a
-        # corresponding boolean (whether the calendar is enabled or not).
-        calendars = [ ]
-        for calendar in self.calendars:
-            calendars.append( [ calendar, True ] )
-
-        self.calendars = calendars
-
-        self.request_save_config( 1 )
-
-
     def load_config(
         self,
         config ):
@@ -576,18 +563,6 @@ class IndicatorOnThisDay( IndicatorBase ):
                 IndicatorOnThisDay.CONFIG_CALENDARS,
                 [ [ system_calendar_default, True ] ] if system_calendar_default
                 else [ ] ) )
-
-        version_from_config = (
-            self.versiontuple( self.get_version_from_config( config ) ) )
-
-        if version_from_config < self.versiontuple( "1.0.17" ):
-            # If there were no calendars in the config,
-            # the calendars are set to the the default calendar
-            # and so no upgrade is required.
-            #
-            # Otherwise, upgrade the old format of calendars...
-            if self.calendars != [ [ system_calendar_default, True ] ]:
-                self._upgrade_1_0_17()
 
         self.copy_to_clipboard = (
             config.get(

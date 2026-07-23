@@ -503,58 +503,6 @@ class IndicatorFortune( IndicatorBase ):
         return system_fortune_default
 
 
-    def _upgrade_1_0_44( self ):
-        # Prior to 1.0.44, fortunes were specified as a directory of .dat files,
-        # or as a single .dat file.
-        #
-        # Fortunes are now specified only as a single .dat file.
-        #
-        # Any fortune specified as a directory must be converted to individual
-        # their respective .dat files within.
-        fortunes = [ ]
-        for fortune in self.fortunes:
-            path = Path( fortune[ 0 ] )
-            if path.is_dir():
-                walk_generator = os.walk( path )
-                for root, directories, filenames in walk_generator:
-                    for filename in fnmatch.filter( filenames, "*.dat" ):
-                        fortunes.append( [
-                            str( Path( root ).joinpath( filename ) ),
-                            fortune[ 1 ] ] )
-
-            else:
-                fortunes.append( fortune )
-
-        # Ensure no duplicates...
-        # It is possible to have added a directory (containing .dat files)
-        # and added a single .dat file which happens to be in the directory.
-        self.fortunes = [ ]
-        for fortune in fortunes:
-            duplicate = False
-            for fortune_ in self.fortunes:
-                if fortune[ 0 ] == fortune_[ 0 ]:
-                    duplicate = True
-                    break
-
-            if not duplicate:
-                self.fortunes.append( fortune )
-
-        if self.notification_summary == "":
-            # Prior to 1.0.44 it was possible for the user to set an empty
-            # notification summary.
-            #
-            # On some platforms a notification of "" causes an error and so
-            # a notification of "" was amended " " prior to display.
-            #
-            # Now the preferences checks for "" and sets to " " on a save.
-            #
-            # If a notification in the user properties file is set to "",
-            # correct for this here.
-            self.notification_summary = " "
-
-        self.request_save_config( 1 )
-
-
     def load_config(
         self,
         config ):
@@ -572,18 +520,6 @@ class IndicatorFortune( IndicatorBase ):
             config.get(
                 IndicatorFortune.CONFIG_NOTIFICATION_SUMMARY,
                 IndicatorFortune.NOTIFICATION_SUMMARY ) )
-
-        version_from_config = (
-            self.versiontuple( self.get_version_from_config( config ) ) )
-
-        if version_from_config < self.versiontuple( "1.0.44" ):
-            # If there were no fortunes in the config,
-            # the fortunes are set to the the default fortune
-            # and so no upgrade is required.
-            #
-            # Otherwise, upgrade the old format of fortunes...
-            if self.fortunes != [ [ system_fortune_default, True ] ]:
-                self._upgrade_1_0_44()
 
         self.middle_mouse_click_on_icon = (
             config.get(
