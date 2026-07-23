@@ -17,7 +17,8 @@
 
 
 '''
-Create a Python3 wheel.
+Combine code/translations from indicatorbase with an indicator proper into a
+folder structure suitable for passing to the Python3 build module.
 '''
 
 
@@ -31,7 +32,6 @@ import shutil
 import stat
 import sys
 
-from importlib.metadata import version
 from pathlib import Path
 
 if "../" not in sys.path:
@@ -51,10 +51,11 @@ def _get_linguas_codes(
     linguas_codes = [ ]
 
     file_ = _get_linguas( indicator )
-    lines = indicatorbase.IndicatorBase.read_text_file( file_ )
-    for line in lines:
-        if not line.startswith( '#' ):
-            linguas_codes = line.split()
+    if file_.is_file(): # LINGUAS will not exist for a new indicator without translations.
+        lines = indicatorbase.IndicatorBase.read_text_file( file_ )
+        for line in lines:
+            if not line.startswith( '#' ):
+                linguas_codes = line.split()
 
     return linguas_codes
 
@@ -474,37 +475,6 @@ def _get_translated_names_and_comments_from_po_files(
             comments_from_po_files[ locale ] = msgstr
 
     return names_from_po_files, comments_from_po_files
-
-
-def _check_setuptools():
-    '''
-    PEP 639 allows the license to be specified in the pyproject.toml
-    as its own field.
-
-    This only works in setuptools 77.0.3 and later.
-
-    Ensure the build is on a suitable version.
-
-    https://peps.python.org/pep-0621/#license
-    https://packaging.python.org/en/latest/guides/writing-pyproject-toml
-    '''
-
-    setuptools_installed_version = (
-        indicatorbase.IndicatorBase.versiontuple( version( "setuptools" ) ) )
-
-    setuptools_support_for_pep_639 = (
-        indicatorbase.IndicatorBase.versiontuple( "77.0.3" ) )
-
-    message = ""
-    if setuptools_installed_version < setuptools_support_for_pep_639:
-        message = (
-            "Cannot build because setuptools is at version "
-            f"{ '.'''.join( map( str, setuptools_installed_version ) ) } "
-            "yet requires version "
-            f"{ '.'''.join( map( str, setuptools_support_for_pep_639 ) ) } "
-            "to handle the 'license' field in pyproject.toml." )
-
-    return message
 
 
 def _check_for_t_o_d_o_s(
@@ -956,7 +926,7 @@ def package_source(
     Prepare the indicator's source in the release directory for building the
     wheel.
     '''
-    message = _check_setuptools()
+    message = ""
 
     if not message:
         message = _check_for_t_o_d_o_s( indicator )
