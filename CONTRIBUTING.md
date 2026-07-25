@@ -2,6 +2,7 @@
 
 This project produces the following `appindicators` for `Ubuntu 20.04` et al:
 - `indicatorfortune`
+- `indicatorgithubstatistics`
 - `indicatorlunar`
 - `indicatoronthisday`
 - `indicatorppadownloadstatistics`
@@ -106,7 +107,7 @@ Alternatively to running in a terminal, edit `$HOME/.local/share/applications/in
 
 ## Release to GitHub
 
-**Prerequisite:** ALL indicators' `.whl` / `.tar.gz` must be built with the corresponing release `tag` from `GitHub`.
+**Prerequisite:** ALL indicators' `.whl` / `.tar.gz` must be built with the corresponding release `tag` from `GitHub`.
 
 On `GitHub` create a new release with version tag and upload the `.whl` and `.tar.gz` for **all** indicators.
 
@@ -124,27 +125,25 @@ Note that any operating system packages installed for the indicator(s) will stil
 
 ---
 
+## Updating an Indicator's README.md
+
+The `README.md` for each indicator is created as part of the 'build wheel' process described earlier.
+
+Any time an indicator's `README.md` is updated, that `README.md` must be committed.
+
+---
+
 ## Updating GitHub main landing page (README.md)
 
-The `README.md` for the `GitHub` main landing page is created by the function `build_readme_for_project()` in the script `tools/utils_readme.py`.
+**Prerequisite:** ALL indicators' `.whl` / `.tar.gz` must be built with the corresponding release `tag` from `GitHub`.
 
-The function `build_readme_for_project()` uses each indicator's metadata (`pyproject.toml` and `CHANGELOG.md`) to build the page (so each indicator's metadata must be up to date prior to updating this `README.md`).
-
-To update the `README.md` run:
+The `README.md` for the `GitHub` main landing page is created by the script `tools/utils_readme.py`:
 
 ```
   python3 -m tools.build_readme
 ```
 
 The `README.md` must be committed after it is updated.
-
----
-
-## Updating an Indicator's README.md
-
-The `README.md` for each indicator is created by the function `build_readme_for_indicator()` in the script `tools/utils_readme.py` which is called as part of the 'build wheel' process described earlier.
-
-Any time an indicator's `README.md` is updated, that `README.md` must be committed.
 
 ---
 
