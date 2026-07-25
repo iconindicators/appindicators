@@ -1,5 +1,10 @@
 # Indicator PPA Download Statistics changelog
 
+## v1.0.85 (2026-07-25)
+
+- Bug fix: a download count of zero was incorrectly treated as a network error.
+
+
 ## v1.0.84 (2026-06-18)
 
 - Bug fix: each time the .desktop file was saved, additional carriage returns were mistakenly included.

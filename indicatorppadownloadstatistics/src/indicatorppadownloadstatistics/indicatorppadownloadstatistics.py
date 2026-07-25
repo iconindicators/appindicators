@@ -367,13 +367,13 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
 
         if not error:
             download_count = self.get_json( url )
-            if download_count:
-                published_binary.set_download_count( download_count )
-                ppa.add_published_binary( published_binary )
-
-            else:
+            if download_count is None:
                 with lock:
                     ppa.set_status( PPA.Status.ERROR_NETWORK )
+
+            else:
+                published_binary.set_download_count( int( download_count ) )
+                ppa.add_published_binary( published_binary )
 
 
     def on_preferences(
