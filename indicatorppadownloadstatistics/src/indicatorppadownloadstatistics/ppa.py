@@ -72,7 +72,7 @@ class PublishedBinary():
 
     def get_download_count( self ):
         '''
-        Return the download count of this published binary.
+        Return the download count (integer) of this published binary.
         '''
         return self.download_count
 
@@ -81,7 +81,7 @@ class PublishedBinary():
         self,
         count ):
         '''
-        Set the download count of this published binary.
+        Set the download count (integer) of this published binary.
         '''
         self.download_count = count
 
@@ -149,7 +149,9 @@ class PPA():
     ''' Specifies a PPA. '''
 
     class Status( IntEnum ):
-        ''' Download status of a PPA. '''
+        '''
+        Status of a PPA.
+        '''
         NEEDS_DOWNLOAD = auto()
         OK = auto()
         FILTERED = auto()
@@ -209,7 +211,7 @@ class PPA():
 
     def get_filters( self ):
         '''
-        Return the list of filter strings.
+        Return the list of filters for this PPA.
         '''
         return self.filters
 
@@ -319,7 +321,6 @@ class PPA():
         ppas,
         sort_by_download,
         clip_amount ):
-
         '''
         Sort PPAs by name then user.
 
@@ -358,7 +359,9 @@ class PPA():
     def compare_by_ppa(
         ppa1,
         ppa2 ):
-        ''' Compare two PPAs by user, then by name. '''
+        '''
+        Compare two PPAs by user, then by name.
+        '''
         return (
             PPA.compare_by_user_and_name(
                 ppa1.get_user(), ppa1.get_name(),
@@ -371,7 +374,9 @@ class PPA():
         name1,
         user2,
         name2 ):
-        ''' Compare two PPA users/names, by user, then by name. '''
+        '''
+        Compare two PPAs by user, then by name.
+        '''
         user1_ = locale.strxfrm( user1 )
         user2_ = locale.strxfrm( user2 )
         if user1_ < user2_:
