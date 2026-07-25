@@ -5,6 +5,7 @@ This project contains application indicators written in `Python3` for `Debian`, 
 
 For more details, including how to install, see below:
 - [indicatorfortune](https://github.com/iconindicators/appindicators/blob/main/indicatorfortune/README.md) calls the 'fortune' program displaying the result in the on-screen notification.
+- [indicatorgithubstatistics](https://github.com/iconindicators/appindicators/blob/main/indicatorgithubstatistics/README.md) displays statistics of GitHub™ repositories.
 - [indicatorlunar](https://github.com/iconindicators/appindicators/blob/main/indicatorlunar/README.md) displays lunar, solar, planetary, minor planet, comet, star and satellite information.
 - [indicatoronthisday](https://github.com/iconindicators/appindicators/blob/main/indicatoronthisday/README.md) calls the 'calendar' program and displays events in the menu.
 - [indicatorppadownloadstatistics](https://github.com/iconindicators/appindicators/blob/main/indicatorppadownloadstatistics/README.md) displays the total downloads of PPAs.
