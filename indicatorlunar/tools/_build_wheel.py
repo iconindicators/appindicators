@@ -68,25 +68,6 @@ EPHEMERIS_PLANETS = BASE_DIRECTORY / "planets.bsp"
 EPHEMERIS_STARS = BASE_DIRECTORY / "stars.dat"
 
 
-def _initialise():
-    message = ""
-    stdout_, stderr_, return_code = (
-        utils.python_run(
-            None,
-            utils.VENV_BUILD,
-            "jplephem" ) )
-
-    if stderr_:
-        message = stderr_
-
-    if return_code != 0 and not stderr_:
-        # Non-zero return code and stderr is empty,
-        # so return the return code.
-        message = f"Return code: { return_code }"
-
-    return message
-
-
 def _create_ephemeris_planets():
     '''
     Create a planet ephemeris for astroskyfield, from today's date,
@@ -99,7 +80,6 @@ def _create_ephemeris_planets():
         https://github.com/skyfielders/python-skyfield/issues/123
         https://github.com/skyfielders/python-skyfield/issues/531
     '''
-    message = ""
     if IN_BSP.is_file():
         years_from_today = 10
         today = date.today()
@@ -107,21 +87,24 @@ def _create_ephemeris_planets():
         end_date = today.replace( year = today.year + years_from_today )
         date_format = "%Y/%m/%d"
 
+        command = (
+            "python3 -m jplephem excerpt "
+            f"{ start_date.strftime( date_format ) } "
+            f"{ end_date.strftime( date_format ) } "
+            f"{ IN_BSP } { EPHEMERIS_PLANETS }" )
+
         stdout_, stderr_, return_code = (
             utils.python_run(
-                f"python3 -m jplephem excerpt "
-                f"{ start_date.strftime( date_format ) } "
-                f"{ end_date.strftime( date_format ) } "
-                f"{ IN_BSP } { EPHEMERIS_PLANETS }",
-                utils.VENV_BUILD ) )
+                command,
+                utils.VENV_BUILD,
+                "jplephem" ) )
 
-        if stderr_:
-            message = stderr_
+        if return_code:
+            message = f"{ stderr_ } :: { return_code }"
 
-        if return_code != 0 and not stderr_:
-            # Non-zero return code and stderr is empty,
-            # so return the return code.
-            message = f"Return code: { return_code }"
+        else:
+            print( f"\n{ stdout_ }\n" )
+            message = ""
 
     else:
         message = f"Cannot locate { IN_BSP }"
@@ -133,7 +116,6 @@ def _create_ephemeris_stars():
     '''
     Create a star ephemeris for astroskyfield.
     '''
-    message = ""
     if HIP_MAIN_DAT.is_file():
         content = ""
         hips = [ star[ 1 ] for star in AstroBase.STARS ]
@@ -148,6 +130,9 @@ def _create_ephemeris_stars():
         indicatorbase.IndicatorBase.write_text_file(
             f"{ EPHEMERIS_STARS }",
             content )
+
+        print( f"\nCreated { EPHEMERIS_STARS }\n" )
+        message = ""
 
     else:
         message = f"Cannot locate { HIP_MAIN_DAT }"
@@ -181,20 +166,18 @@ def build( out_path ):
     content = ''.join( content )
 
     message = ""
-    if "exclude src/indicatorlunar/astroskyfield.py" in content:
+    if not "exclude src/indicatorlunar/astroskyfield.py" in content:
         if indicatorbase.IndicatorBase.is_64_bit_or_more():
-            message = _initialise()
+            message = _create_ephemeris_planets()
             if not message:
-                message = _create_ephemeris_planets()
+                message = _create_ephemeris_stars()
                 if not message:
-                    message = _create_ephemeris_stars()
-                    if not message:
-                        shutil.copy( EPHEMERIS_PLANETS, out_path )
-                        shutil.copy( EPHEMERIS_STARS, out_path )
+                    shutil.copy( EPHEMERIS_PLANETS, out_path )
+                    shutil.copy( EPHEMERIS_STARS, out_path )
 
-                        base = BASE_DIRECTORY.parent / "src" / "indicatorlunar"
-                        EPHEMERIS_PLANETS.rename( base / EPHEMERIS_PLANETS.name )
-                        EPHEMERIS_STARS.rename( base / EPHEMERIS_STARS.name )
+                    base = BASE_DIRECTORY.parent / "src" / "indicatorlunar"
+                    EPHEMERIS_PLANETS.rename( base / EPHEMERIS_PLANETS.name )
+                    EPHEMERIS_STARS.rename( base / EPHEMERIS_STARS.name )
 
         else:
             print(
