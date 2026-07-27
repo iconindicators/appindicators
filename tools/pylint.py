@@ -26,6 +26,13 @@ from . import utils
 
 if __name__ == "__main__":
 
+    # List of files and directories to ignore.
+    ignore = [
+        "release",
+        "venv_build",
+        "venv_run",
+        "astroskyfield.py" ]
+
     # Remove symbolic links to indicatorbase.py to avoid duplicates.
     command_remove_symbolic_links = (
         "for dirs in indicator*; do "
@@ -56,7 +63,7 @@ if __name__ == "__main__":
     command_pylint = (
         "python3 -m pylint "
         "--recursive=y "
-        "--ignore=release,venv_build,venv_run,astroskyfield.py "
+        f"--ignore={ ','.join( ignore ) } "
         "--output=pylint.txt " 
         f"{ pylint_disabled_checks } "
         f"../{ Path.cwd().parts[ -1 ] }" )
@@ -81,10 +88,14 @@ if __name__ == "__main__":
     modules_to_install = [
         "pylint" ]
 
+    print( "\nIGNORING THE FOLLOWING FILES / DIRECTORIES:" )
+    newline_tab = "\n\t"
+    print( f"\t{ newline_tab.join( ignore ) }" )
+
     result = (
         utils.python_run(
             command,
             utils.VENV_BUILD,
             *modules_to_install ) )
-
+    
     utils.print_stdout_stderr_return_code( *result )
