@@ -142,7 +142,7 @@ def python_run(
     if PyPI is slow or non-responsive, the command is executed (reasonably)
     quickly (when all modules are already present).
 
-    The command may be None (useful if just wanting two install modules).
+    The command may be None (useful if just wanting to install modules).
     '''
     venv_directory_ = venv_directory
     if "$HOME" in venv_directory_:
@@ -155,7 +155,9 @@ def python_run(
 
     if not Path( venv_directory_ ).is_dir():
         command_ = f"python3 -m venv { venv_directory }"
+
         print( f"\n\nExecuting command:\n\t{ command_ }\n\n" )
+
         stdout_, stderr_, return_code = (
             indicatorbase.IndicatorBase.process_run(
                 command_ ) )
@@ -163,10 +165,13 @@ def python_run(
     if return_code == 0:
         command_ = (
             f". { venv_directory }/bin/activate && "
-            f"python3 -m pip install { ' '.join( modules_to_install ) } && "
-            f"{ command }" )
+            f"python3 -m pip install { ' '.join( modules_to_install ) }" )
+
+        if command:
+            command_ += f" && { command }"
 
         print( f"\n\nExecuting command:\n\t{ command_ }\n\n" )
+
         stdout_, stderr_, return_code = (
             indicatorbase.IndicatorBase.process_run(
                 command_ ) )
