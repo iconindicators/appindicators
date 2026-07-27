@@ -131,47 +131,47 @@ def get_pygobject():
 def python_run(
     command,
     venv_directory,
-    *modules_to_install,
-    force_reinstall = False ):
+    *modules_to_install ):
     '''
-    Creates the Python3 virtual environment if it does not exist,
-    installs modules specified and runs the Python3 command,
-    returning stdout, stderr and the return code as a tuple.
+    Creates the Python3 virtual environment, installs modules, runs the Python3
+    command and returns stdout, stderr and the return code as a tuple.
 
-    Note that --force-reinstall could be removed in the future:
-        https://github.com/pypa/pip/issues/8238
+    If the Python3 virtual environment is not present, it will be created.
+
+    Modules are installed (if not present) but NEVER upgraded; ensures that
+    if PyPI is slow or non-responsive, the command is executed (reasonably)
+    quickly (when all modules are already present).
+
+    The command may be None (useful if just wanting two install modules).
     '''
-    commands = [ ]
-
     venv_directory_ = venv_directory
     if "$HOME" in venv_directory_:
         venv_directory_ = (
             Path( venv_directory_.replace( "$HOME", '~' ) ).expanduser() )
 
+    stdout_ = None
+    stderr_ = None
+    return_code = 0
+
     if not Path( venv_directory_ ).is_dir():
-        commands.append( f"python3 -m venv { venv_directory }" )
+        command_ = f"python3 -m venv { venv_directory }"
+        print( f"\n\nExecuting command:\n\t{ command_ }\n\n" )
+        stdout_, stderr_, return_code = (
+            indicatorbase.IndicatorBase.process_run(
+                command_ ) )
 
-    # https://docs.python.org/3/library/venv.html#how-venvs-work
-    if sys.prefix == sys.base_prefix:
-        commands.append( f". { venv_directory }/bin/activate" )
+    if return_code == 0:
+        command_ = (
+            f". { venv_directory }/bin/activate && "
+            f"python3 -m pip install { ' '.join( modules_to_install ) } && "
+            f"{ command }" )
 
-    if modules_to_install:
-        commands.append(
-            "python3 -m pip install --upgrade"
-            f"{ ' --force-reinstall' if force_reinstall else '' } "
-            f"{ ' '.join( modules_to_install ) }" )
+        print( f"\n\nExecuting command:\n\t{ command_ }\n\n" )
+        stdout_, stderr_, return_code = (
+            indicatorbase.IndicatorBase.process_run(
+                command_ ) )
 
-    if command:
-        commands.append( f"{ command }" )
-
-    if sys.prefix == sys.base_prefix:
-        commands.append( "deactivate" )
-
-    command_ = " && ".join( commands )
-
-    print( f"\n\nExecuting command:\n\n{ command_ }\n\n" )
-
-    return indicatorbase.IndicatorBase.process_run( command_ )
+    return stdout_, stderr_, return_code
 
 
 def print_stdout_stderr_return_code(

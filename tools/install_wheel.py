@@ -39,20 +39,20 @@ if __name__ == "__main__":
 
     for indicator in indicators_to_process:
         command = (
+            f"python3 -m pip install --ignore-installed " 
+            f"$(ls -d { utils.RELEASE_DIRECTORY }/wheel/dist_{ indicator }/{ indicator }*.whl | head -1) && "
             f"$(ls -d { utils.VENV_INSTALL }/lib/python3.* | head -1)/"
             f"site-packages/{ indicator }/platform/linux/install.sh "
             f"{ utils.VENV_INSTALL }" )
 
         modules_to_install = [
-            utils.get_pygobject(),
-             f"$(ls -d { utils.RELEASE_DIRECTORY }/wheel/dist_{ indicator }/{ indicator }*.whl | head -1)" ]
+            utils.get_pygobject() ]
 
-        result = (
+        stdout_, stderr_, return_code = (
             utils.python_run(
                 command,
                 utils.VENV_INSTALL,
-                *modules_to_install,
-                force_reinstall = True ) )
+                *modules_to_install ) )
 
-        if not utils.print_stdout_stderr_return_code( *result ):
+        if not utils.print_stdout_stderr_return_code( stdout_, stderr_, return_code ):
             break

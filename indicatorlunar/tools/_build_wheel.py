@@ -72,7 +72,7 @@ def _initialise():
     message = ""
     stdout_, stderr_, return_code = (
         utils.python_run(
-            "",
+            None,
             utils.VENV_BUILD,
             "jplephem" ) )
 
