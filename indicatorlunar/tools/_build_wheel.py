@@ -166,7 +166,7 @@ def build( out_path ):
     content = ''.join( content )
 
     message = ""
-    if not "exclude src/indicatorlunar/astroskyfield.py" in content:
+    if "exclude src/indicatorlunar/astroskyfield.py" not in content:
         if indicatorbase.IndicatorBase.is_64_bit_or_more():
             message = _create_ephemeris_planets()
             if not message:
