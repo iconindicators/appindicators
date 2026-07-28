@@ -28,6 +28,9 @@ if __name__ == "__main__":
 
     # List of files and directories to ignore.
     ignore = [
+        ".git",
+        ".settings",
+        "__pycache__",
         "release",
         "venv_build",
         "venv_run",
@@ -95,7 +98,7 @@ if __name__ == "__main__":
     result = (
         utils.python_run(
             command,
-            utils.VENV_BUILD,
+            utils.VENV_RUN,
             *modules_to_install ) )
-    
+
     utils.print_stdout_stderr_return_code( *result )
