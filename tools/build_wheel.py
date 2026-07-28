@@ -48,7 +48,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "indicators",
         nargs = '+',
-        help = f"List of indicators to build (separated by spaces)." )
+        help = "List of indicators to build (separated by spaces)." )
 
     parser.add_argument(
         "--no-isolation",
@@ -88,7 +88,7 @@ if __name__ == "__main__":
                 command,
                 utils.VENV_BUILD,
                 *modules_to_install ) )
-        
+
         if not utils.print_stdout_stderr_return_code( *result ):
             break
 
@@ -102,6 +102,6 @@ if __name__ == "__main__":
                 command,
                 utils.VENV_BUILD,
                 *modules_to_install ) )
-        
+
         if not utils.print_stdout_stderr_return_code( *result ):
             break
