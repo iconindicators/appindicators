@@ -32,14 +32,15 @@ if "../" not in sys.path:
 from indicatorbase.src.indicatorbase import indicatorbase
 
 
-# The directory of a .whl release.
+# The directory containing all indicator builds/releases.
 RELEASE_DIRECTORY = "release"
+
 
 # The virtual environment used when building the wheel et al.
 VENV_BUILD = "venv_build"
 
 
-# The virtual environment used when running an indicator.
+# The virtual environment used when running an indicator (in development).
 VENV_RUN = "venv_run"
 
 
@@ -163,9 +164,10 @@ def python_run(
                 command_ ) )
 
     if return_code == 0:
-        command_ = (
-            f". { venv_directory }/bin/activate && "
-            f"python3 -m pip install { ' '.join( modules_to_install ) }" )
+        command_ = f". { venv_directory }/bin/activate"
+
+        if modules_to_install:
+            command_ += f" && python3 -m pip install { ' '.join( modules_to_install ) }"
 
         if command:
             command_ += f" && { command }"
@@ -200,13 +202,12 @@ def print_stdout_stderr_return_code(
     return return_code == 0
 
 
-def _get_parser(
-    description,
-    formatter_class = argparse.ArgumentDefaultsHelpFormatter ):
+def get_parser(
+    description ):
     '''
-    Create an argument parser, setting:
-        The program name without the .py extension.
-        The usage using including the -m parameter for module.
+    Create an argument parser:
+        The program name is without the .py extension.
+        The usage includes the -m parameter for module.
     '''
 
     # The module (file) name, without the .py extension.
@@ -217,90 +218,7 @@ def _get_parser(
             prog = module,
             usage = f"python3 -m { module } [options]",
             description = description,
-            formatter_class = formatter_class ) )
-
-
-def get_arguments(
-    description,
-    argument_names,
-    argument_helps = None,
-    argument_nargs = None,
-    formatter_class = argparse.ArgumentDefaultsHelpFormatter ):
-    '''
-    Creates an argument parser from a tuple of argument names and returns the
-    result of parsing the arguments.
-
-    Associated help and nargs may also be provided as tuples,
-    the same length of the arguments.
-    '''
-    if argument_helps is None:
-        argument_helps = { }
-
-    if argument_nargs is None:
-        argument_nargs = { }
-
-    parser = _get_parser( description, formatter_class )
-
-    for argument_name in argument_names:
-        parser.add_argument(
-            argument_name,
-            help = argument_helps.get( argument_name ),
-            nargs = argument_nargs.get( argument_name ) )
-
-    return parser.parse_args()
-
-
-def get_indicators_to_process(
-    positional_arguments_names,
-    positional_arguments_helps,
-    description,
-    last_word ):
-    '''
-    If the positional arguments are both None, returns the list of indicators
-    on the command line.
-
-    If the positional arguments are both not None, they must be tuples of the
-    same length.  The parsed arguments are returned, one of which is the
-    `indicators` specified on the command line and the other positional
-    arguments are available as they have been named by the caller.
-    '''
-    argument_names = [ "indicators" ]
-
-    argument_helps = {
-        "indicators" :
-            f"List of indicators { last_word } (separated by spaces)." }
-
-    argument_nargs = {
-        "indicators" :
-            "+" }
-
-    positional_arguments_present = (
-        positional_arguments_names
-        and
-        positional_arguments_helps )
-
-    if positional_arguments_present:
-        argument_names = (
-            tuple(
-                list( positional_arguments_names ) + argument_names ) )
-
-        argument_helps.update(
-            dict(
-                zip(
-                    positional_arguments_names,
-                    positional_arguments_helps ) ) )
-
-    return_value = (
-        get_arguments(
-            description,
-            tuple( argument_names ),
-            argument_helps,
-            argument_nargs ) )
-
-    if not positional_arguments_present:
-        return_value = return_value.indicators
-
-    return return_value
+            formatter_class = argparse.ArgumentDefaultsHelpFormatter ) )
 
 
 def get_pyprojectbase_toml_config():
@@ -313,7 +231,8 @@ def get_pyprojectbase_toml_config():
 def get_project_url_homepage():
     return (
         get_pyprojectbase_toml_config().get(
-            "project.urls", "homepage" ).replace( "\"", '' ).strip() )
+            "project.urls",
+            "homepage" ).replace( "\"", '' ).strip() )
 
 
 def get_pyproject_toml_authors(

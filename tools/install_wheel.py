@@ -27,17 +27,21 @@ from . import utils
 
 
 if __name__ == "__main__":
-    indicators_to_process = (
-        utils.get_indicators_to_process(
-            None,
-            None,
+    parser = (
+        utils.get_parser(
             f"Install a Python3 wheel for one or more indicators at "
             f"{ utils.RELEASE_DIRECTORY }, into a Python3 virtual environment "
             f"at { utils.VENV_INSTALL } and copy across the .desktop, run "
-            "script and icons.",
-            "install" ) )
+            "script and icons." ) )
 
-    for indicator in indicators_to_process:
+    parser.add_argument(
+        "indicators",
+        nargs = '+',
+        help = f"List of indicators to install (separated by spaces)." )
+
+    arguments = parser.parse_args()
+
+    for indicator in arguments.indicators:
         command = (
             f"python3 -m pip install --ignore-installed " 
             f"$(ls -d { utils.RELEASE_DIRECTORY }/wheel/dist_{ indicator }/{ indicator }*.whl | head -1) && "
@@ -53,6 +57,6 @@ if __name__ == "__main__":
                 command,
                 utils.VENV_INSTALL,
                 *modules_to_install ) )
-
+        
         if not utils.print_stdout_stderr_return_code( stdout_, stderr_, return_code ):
             break

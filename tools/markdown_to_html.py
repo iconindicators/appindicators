@@ -25,10 +25,13 @@ from . import utils
 
 
 if __name__ == "__main__":
-    arguments = (
-        utils.get_arguments(
-            "Convert a file in markdown to html.",
-            ( "markdown", ) ) )
+    parser = utils.get_parser( "Convert a file in markdown to html." )
+
+    parser.add_argument(
+        "markdown",
+        help = "The markdown file to convert to html." )
+
+    arguments = parser.parse_args()
 
     f_in = Path( arguments.markdown )
     if f_in.is_file():

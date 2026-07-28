@@ -35,13 +35,27 @@ from . import utils
 
 
 if __name__ == "__main__":
-    arguments = (
-        utils.get_indicators_to_process(
-            ( "tag", ),
-            ( "The GitHub tag of the release for which this whl/tar.gz is built.", ),
+    parser = (
+        utils.get_parser(
             "Build a Python3 whl/tar.gz for one or more indicators at "
-            f"{ utils.RELEASE_DIRECTORY }.",
-            "build" ) )
+            f"{ utils.RELEASE_DIRECTORY }." ) )
+
+    parser.add_argument(
+        "tag",
+        type = float,
+        help = "The GitHub tag of the release for which this whl/tar.gz is built." )
+
+    parser.add_argument(
+        "indicators",
+        nargs = '+',
+        help = f"List of indicators to build (separated by spaces)." )
+
+    parser.add_argument(
+        "--no-isolation",
+        action = "store_true",
+        help = "If present, the build process will NOT require internet access." )
+
+    arguments = parser.parse_args()
 
     modules_to_install = [
         "build",
@@ -74,19 +88,20 @@ if __name__ == "__main__":
                 command,
                 utils.VENV_BUILD,
                 *modules_to_install ) )
-
+        
         if not utils.print_stdout_stderr_return_code( *result ):
             break
 
         command = (
-            "python3 -m build --outdir "
-            f"{ directory_dist } { directory_dist / indicator }" )
+            "python3 -m build "
+            f"{ '--no-isolation ' if arguments.no_isolation else '' }"
+            f"--outdir { directory_dist } { directory_dist / indicator }" )
 
         result = (
             utils.python_run(
                 command,
                 utils.VENV_BUILD,
                 *modules_to_install ) )
-
+        
         if not utils.print_stdout_stderr_return_code( *result ):
             break

@@ -31,33 +31,29 @@ from . import utils
 
 
 if __name__ == "__main__":
-    indicators_to_process = (
-        utils.get_indicators_to_process(
-            None,
-            None,
-            "Run an indicator from within the source tree.",
-            "install" ) )
+    parser = utils.get_parser( "Run an indicator from within the source tree." )
 
-    if len( indicators_to_process ) > 1:
-        print( "Only the first indicator will be run!" )
+    parser.add_argument(
+        "indicator",
+        help = "Indicator to run from within the source tree." )
 
-    indicator = indicators_to_process[ 0 ]
+    arguments = parser.parse_args()
 
     command = (
-        "for dirs in indicator*; do "
-        "if [ ! -f $dirs/src/$dirs/indicatorbase.py ]; "
+        f"if [ ! -f { arguments.indicator }/src/{ arguments.indicator }/indicatorbase.py ]; "
         "then ln -sr indicatorbase/src/indicatorbase/indicatorbase.py "
-        "$dirs/src/$dirs/indicatorbase.py; fi ; "
-        "done && "
-        f"cd { indicator }/src && "
-        f"python3 -m { indicator }.{ indicator } && "
+        f"{ arguments.indicator }/src/{ arguments.indicator }/indicatorbase.py; fi && "
+        f"cd { arguments.indicator }/src && "
+        f"python3 -m { arguments.indicator }.{ arguments.indicator } && "
         "cd ../.." )
 
     modules_to_install = [
         f"{ utils.get_pygobject() }" ]
 
     config_indicator = configparser.ConfigParser()
-    config_indicator.read( Path( '.' ) / indicator / "pyprojectspecific.toml" )
+    config_indicator.read(
+        Path( '.' ) / arguments.indicator / "pyprojectspecific.toml" )
+
     if config_indicator.has_option( "project", "dependencies" ):
         dependencies = config_indicator.get( "project", "dependencies" )
         modules_to_install.extend(

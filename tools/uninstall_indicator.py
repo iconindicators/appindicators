@@ -31,18 +31,22 @@ from . import utils
 
 
 if __name__ == "__main__":
-    indicators_to_process = (
-        utils.get_indicators_to_process(
-            None,
-            None,
+    parser = (
+        utils.get_parser(
             f"Uninstall one or more indicators, from the Python3 virtual "
             f"environment at { utils.VENV_INSTALL } including the "
             ".desktop, run script, icons, .config and .cache.  "
             "If all indicators have been uninstalled, the virtual environment "
-            "will also be removed.",
-            "uninstall" ) )
+            "will also be removed." ) )
 
-    for indicator in indicators_to_process:
+    parser.add_argument(
+        "indicators",
+        nargs = '+',
+        help = f"List of indicators to uninstall (separated by spaces)." )
+
+    arguments = parser.parse_args()
+
+    for indicator in arguments.indicators:
         command = (
             f"$(ls -d { utils.VENV_INSTALL }/lib/python3.* | head -1)/"
             f"site-packages/{ indicator }/platform/linux/uninstall.sh && "
@@ -56,6 +60,6 @@ if __name__ == "__main__":
             utils.python_run(
                 command,
                 utils.VENV_INSTALL ) )
-
+        
         if not utils.print_stdout_stderr_return_code( *result ):
             break
