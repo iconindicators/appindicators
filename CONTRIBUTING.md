@@ -33,11 +33,13 @@ To build a wheel for `indicatortest`, at the root of the source tree:
   python3 -m tools.build_wheel tag indicatortest
 ```
 
-which creates a virtual environment `venv_build`, updates locale files `.pot` / `.po` and creates a `.whl` / `.tar.gz` for `indicatortest` in `release/wheel/dist_indicatortest`.
+which creates a virtual environment `venv_build`, updates locale files `.pot` / `.po` and creates a `.whl` / `.tar.gz` for `indicatortest` in `release/wheel/dist_indicatortest`. Any `Python3` modules required for the build will be installed, but will not be updated on subsequent calls (allows subsequent builds to run without internet access).
 
 Additional indicators may be appended to the above command.
 
 The `tag` argument is the tag value (say 1.0) created at the time a release is created on `GitHub`. When building a wheel for testing/development purposes, the tag value is irrelevant. However, when building wheels for a release, the tag value must match that of the intended release.
+
+The argument `--no-isolation` may be added which will allow the build to take place without the need for internet access.
 
 ---
 
@@ -51,11 +53,11 @@ To run `indicatortest`:
   python3 -m tools.run_indicator_from_source indicatortest
 ```
 
-The virtual environment `venv_run` will be created.
+The virtual environment `venv_run` will be created. Any `Python3` modules required to run the indicator will be installed, but will not be updated on subsequent calls (allows subsequent runs without internet access).
 
 If the indicator has not previously been installed to `$HOME/.local/venv_indicators`, the icon and locale will be absent.
 
-As part of running the indicator, a symbolic link to `indicatorbase.py` is created for all indicators. To remove:
+As part of running the indicator, a symbolic link to `indicatorbase.py` is created for that indicator. To remove all symbolic links for all indicators:
 
 ```
   for dirs in indicator*; do \
@@ -158,6 +160,8 @@ To run `Pylint` over the entire project:
 Produces `pylint.txt` in the project root.
 
 Several checks have been disabled; re-enable by editing the script.
+
+Some directories/files are ignored (`release`, `venv_run` et al) which are specified in a list in `tools.pylint`.  Update this list as appropriate.
 
 ---
 
