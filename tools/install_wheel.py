@@ -37,13 +37,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "indicators",
         nargs = '+',
-        help = f"List of indicators to install (separated by spaces)." )
+        help = "List of indicators to install (separated by spaces)." )
 
     arguments = parser.parse_args()
 
     for indicator in arguments.indicators:
         command = (
-            f"python3 -m pip install --ignore-installed " 
+            f"python3 -m pip install --ignore-installed "
             f"$(ls -d { utils.RELEASE_DIRECTORY }/wheel/dist_{ indicator }/{ indicator }*.whl | head -1) && "
             f"$(ls -d { utils.VENV_INSTALL }/lib/python3.* | head -1)/"
             f"site-packages/{ indicator }/platform/linux/install.sh "
@@ -57,6 +57,6 @@ if __name__ == "__main__":
                 command,
                 utils.VENV_INSTALL,
                 *modules_to_install ) )
-        
+
         if not utils.print_stdout_stderr_return_code( stdout_, stderr_, return_code ):
             break
