@@ -24,6 +24,7 @@ import importlib
 import locale
 import math
 import re
+import sys
 import webbrowser
 
 from urllib.parse import urlencode
@@ -69,7 +70,6 @@ class IndicatorLunar( IndicatorBase ):
             astro_backend_initialised_message,
             message_type = Gtk.MessageType.ERROR )
 
-        import sys
         sys.exit( 1 )
 
 
