@@ -222,6 +222,9 @@ def get_parser(
 
 
 def get_pyprojectbase_toml_config():
+    '''
+    Return the pyproject.toml in a ConfigParser object.
+    '''
     pyprojectbase_toml = Path.cwd() / "indicatorbase" / "pyprojectbase.toml"
     config = configparser.ConfigParser()
     config.read( pyprojectbase_toml )
@@ -229,6 +232,9 @@ def get_pyprojectbase_toml_config():
 
 
 def get_project_url_homepage():
+    '''
+    Return the homepage URL from pyproject.toml project.urls.
+    '''
     return (
         get_pyprojectbase_toml_config().get(
             "project.urls",
