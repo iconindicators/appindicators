@@ -32,6 +32,10 @@ from . import filter_ticon4
 
 
 def build( out_path ):
+    '''
+    Called by the build wheel process to filter the TICON-4 tidal constituent
+    data and create a list of countries and tide gauges.
+    '''
     output_file_tar = Path( filter_ticon4.run() )
     output_file = Path ( create_countries_gauges.run() )
 
