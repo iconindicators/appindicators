@@ -42,7 +42,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "indicators",
         nargs = '+',
-        help = f"List of indicators to uninstall (separated by spaces)." )
+        help = "List of indicators to uninstall (separated by spaces)." )
 
     arguments = parser.parse_args()
 
@@ -60,6 +60,6 @@ if __name__ == "__main__":
             utils.python_run(
                 command,
                 utils.VENV_INSTALL ) )
-        
+
         if not utils.print_stdout_stderr_return_code( *result ):
             break
