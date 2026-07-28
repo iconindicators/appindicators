@@ -164,7 +164,7 @@ class IndicatorTest( IndicatorBase ):
             indent = ( 2, 0 ) )
 
         gnome_shell_version = self.get_gnome_shell_version()
-        label = f"gnome-shell --version:  "
+        label = "gnome-shell --version:  "
         if gnome_shell_version > -1.0:
             label += str( gnome_shell_version )
 
