@@ -328,8 +328,8 @@ class IndicatorTide( IndicatorBase ):
         # day longer than the desired 7 days because if not, the first and last
         # readings will be truncated.
         today = datetime.today()
-        start_date = ( today - timedelta( days = 1 ) )
-        end_date = ( today + timedelta( days = interval_days ) )
+        start_date = today - timedelta( days = 1 )
+        end_date = today + timedelta( days = interval_days )
 
         date_format = "%Y%m%d"
         timescale_ = (
@@ -682,7 +682,7 @@ class IndicatorTide( IndicatorBase ):
                     store.get_model().get_string_from_iter( iter_ ) )
 
                 treepath = (
-                    store.convert_child_path_to_path( 
+                    store.convert_child_path_to_path(
                         Gtk.TreePath.new_from_string(
                             countries_iter_as_string ) ) )
 
@@ -733,7 +733,7 @@ class IndicatorTide( IndicatorBase ):
                 TIDE_GAUGE_NAME_TO_LATITUDE_LONGITUDE[ tide_gauge_name_ ] )
 
             tooltip = (
-                f"<center>" +
+                "<center>" +
                 f"<h2>{ TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ tide_gauge_name_ ] }</h2>" +
                 "<h3>" + _( "Latitude {0}" ).format( latitude_ ) + "</h3>" +
                 "<h3>" + _( "Longitude {0}" ).format( longitude_ ) + "</h3>" +
