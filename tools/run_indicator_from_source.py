@@ -70,5 +70,5 @@ if __name__ == "__main__":
             command,
             utils.VENV_RUN,
             *modules_to_install ) )
-    
+
     utils.print_stdout_stderr_return_code( *result )
