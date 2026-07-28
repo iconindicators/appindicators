@@ -53,13 +53,11 @@ import tarfile
 from pathlib import Path
 
 
-'''
-Country codes and corresponding names.
-
-Obtained from "Officially assigned code elements":
-    https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3
-(click 'edit' to view raw text)
-'''
+# Country codes and corresponding names.
+#
+# Obtained from "Officially assigned code elements":
+#     https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3
+# (click 'edit' to view raw text)
 _COUNTRY_CODES_AND_NAMES = {
     "ABW" : "Aruba",
     "AFG" : "Afghanistan",
@@ -313,6 +311,9 @@ _COUNTRY_CODES_AND_NAMES = {
 
 
 def run():
+    '''
+    Program proper...
+    '''
     directory = Path( __file__ ).parent
     input_file_122848 = directory / "122848-filtered.tar.xz"
     input_file_gesla4 = directory / "GESLA4_ALL.csv"
@@ -320,19 +321,17 @@ def run():
 
     output_file.unlink( missing_ok = True )
 
-    '''
-    Extract a list of tide gauge names from the filtered 122848.
-
-    Column format:
-        tide_gauge_name,
-        constituent,
-        amplitude,
-        phase,
-        constituent,
-        amplitude,
-        phase,
-        ...
-    '''
+    # Extract a list of tide gauge names from the filtered 122848.
+    #
+    # Column format:
+    #     tide_gauge_name,
+    #     constituent,
+    #     amplitude,
+    #     phase,
+    #     constituent,
+    #     amplitude,
+    #     phase,
+    #     ...
     print( "Extracting tide gauge names from filtered 122848..." )
     tide_gauges_in_122848_filtered = [ ]
     with tarfile.open( input_file_122848, "r:xz" ) as tar:
@@ -347,31 +346,29 @@ def run():
                         tide_gauges_in_122848_filtered.append( tide_gauge_name )
 
 
-    '''
-    For each tide gauge name in the filtered 122848, extract the corresponding
-    human readable tide gauge name from GESLA4_ALL.
-    
-    Column format for GESLA4_ALL.csv
-        FILE NAME,
-        SITE NAME,
-        SITE CODE,
-        COUNTRY,
-        CONTRIBUTOR (ABBREVIATED),
-        CONTRIBUTOR (FULL),
-        CONTRIBUTOR WEBSITE,
-        CONTRIBUTOR CONTACT,
-        ORGINATOR,
-        ORIGINATOR WEBSITE,
-        ORIGINATOR CONTACT,
-        LATITUDE,
-        LONGITUDE,
-        ...
-    '''
+    # For each tide gauge name in the filtered 122848, extract the corresponding
+    # human readable tide gauge name from GESLA4_ALL.
+    #
+    # Column format for GESLA4_ALL.csv
+    #     FILE NAME,
+    #     SITE NAME,
+    #     SITE CODE,
+    #     COUNTRY,
+    #     CONTRIBUTOR (ABBREVIATED),
+    #     CONTRIBUTOR (FULL),
+    #     CONTRIBUTOR WEBSITE,
+    #     CONTRIBUTOR CONTACT,
+    #     ORGINATOR,
+    #     ORIGINATOR WEBSITE,
+    #     ORIGINATOR CONTACT,
+    #     LATITUDE,
+    #     LONGITUDE,
+    #     ...
     print( "Extracting human-readable tide gauge names, latitude and longitude from GESLA4_ALL..." )
     tide_gauge_name_to_country_code = { }
     tide_gauge_name_to_human_readable = { }
     tide_gauge_name_to_latitude_longitude = { }
-    with open( input_file_gesla4, mode = 'r', encoding = 'utf-8' ) as file:
+    with open( input_file_gesla4, mode = 'r', encoding = "utf-8" ) as file:
         csv_reader = csv.reader( file )
         next( csv_reader )
         for row in csv_reader:
@@ -391,9 +388,7 @@ def run():
                     ( latitude, longitude ) )
 
 
-    '''
-    Map country code to country name.
-    '''
+    # Map country code to country name.
     print( "Map country codes to country names..." )
     country_code_to_country_name = { }
     for country_code in tide_gauge_name_to_country_code.values():
@@ -402,11 +397,9 @@ def run():
                 _COUNTRY_CODES_AND_NAMES[ country_code ] )
 
 
-    '''
-    Write output file.
-    '''
+    # Write output file.
     print( f"Creating { output_file }..." )
-    with open( output_file, 'w' ) as outfile:
+    with open( output_file, mode = 'w', encoding = "utf-8" ) as outfile:
         outfile.write( '''
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
