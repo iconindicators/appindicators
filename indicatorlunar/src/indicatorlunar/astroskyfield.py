@@ -295,6 +295,11 @@ class AstroSkyfield( AstroBase ):
 
     @staticmethod
     def initialise():
+        '''
+        Returns "" if the backend is initialised.
+
+        Otherwise returns a non-empty message.
+        '''
         return AstroSkyfield._planets_ephemeris_has_sufficient_date_range()
 
 

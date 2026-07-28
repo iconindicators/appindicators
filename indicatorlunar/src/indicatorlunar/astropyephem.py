@@ -57,6 +57,11 @@ class AstroPyEphem( AstroBase ):
 
     @staticmethod
     def initialise():
+        '''
+        Returns "" if the backend is initialised.
+
+        Otherwise returns a non-empty message.
+        '''
         return ""
 
 
