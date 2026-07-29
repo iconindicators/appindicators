@@ -808,10 +808,10 @@ class IndicatorScriptRunner( IndicatorBase ):
         # which are not displayed, but used programmatically.
         treestore = Gtk.TreeStore( str, str, str, str, str, str, str, str, str, str, str )
         scripts_by_group = self.get_scripts_by_group( scripts )
-        for group, scripts in scripts_by_group.items():
+        for group, scripts_ in scripts_by_group.items():
             row = [ group, group, None, None, None, None, None, None, None, None, None ]
             parent = treestore.append( None, row )
-            for script in scripts:
+            for script in scripts_:
                 row = [
                     group,
                     None,
@@ -2262,7 +2262,7 @@ class IndicatorScriptRunner( IndicatorBase ):
 
     def _get_sample_scripts(
         self ):
- 
+
         example_scripts = [ ]
 
         # Example non-background scripts.
