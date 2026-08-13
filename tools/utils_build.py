@@ -509,7 +509,53 @@ def _check_for_t_o_d_o_s(
                     message += f"\t{ file_ }\n"
 
     if message:
-        message = f"Found one or more { t_o_d_o.upper() }s:\n" + message
+        message = f"Found one or more { t_o_d_o.upper() }s:\n{ message }"
+
+    return message
+
+
+def _check_file_permissions(
+    indicator ):
+    '''
+    Report back on files which have the execution bit set (but should not).
+
+    When copying files from one computer via a USB formatted as NTFS, the
+    execution bit can be erroneously flipped.
+    '''
+    paths = [
+        "indicatorbase",
+        indicator,
+        "tools" ]
+
+    file_types = [
+        "*.desktop",
+        "*.frink",
+        "*.in",
+        "*.jar",
+        "LINGUAS",
+        "*.md",
+        "*.po*",
+        "*.py",
+        "*.svg",
+        "*.toml" ]
+
+    message = ""
+    for path in paths:
+        for file_type in file_types:
+            for file_ in ( Path( '.' ) / path ).resolve().rglob( file_type ):
+                status_result = os.stat( file_ )
+                is_executable = (
+                    bool( status_result.st_mode & stat.S_IXUSR )
+                    or
+                    bool( status_result.st_mode & stat.S_IXGRP )
+                    or
+                    bool( status_result.st_mode & stat.S_IXOTH ) )
+
+                if is_executable:
+                    message += f"\t{ file_ }\n"
+
+    if message:
+        message = f"Found one or more files with the execution bit set:\n{ message }"
 
     return message
 
@@ -801,7 +847,7 @@ def _package_source(
         module = f"{ indicator }.tools._build_wheel"
         indicator_build_wheel = importlib.import_module( module )
         out_path = directory_dist / indicator / "src" / indicator
-        out_path.mkdir( parents = True, exist_ok = True )        
+        out_path.mkdir( parents = True, exist_ok = True )
         message = indicator_build_wheel.build( out_path )
 
     # Start putting together the source and metafiles for the wheel build...
@@ -927,6 +973,9 @@ def package_source(
     wheel.
     '''
     message = ""
+
+    if not message:
+        message = _check_file_permissions( indicator )
 
     if not message:
         message = _check_for_t_o_d_o_s( indicator )
