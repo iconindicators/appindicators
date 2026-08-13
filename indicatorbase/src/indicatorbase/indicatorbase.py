@@ -150,6 +150,14 @@ class IndicatorBase( ABC ):
     # is out of alignment with respect to text in a menuitem.
     _GNOME_SHELL_VERSION_FOR_RADIOMENUITEM_WORKAROUND = 46.0
 
+    # When returning from a screen lock or suspend, indicators with a label
+    # next to the icon do not refresh (until the indicator refreshes itself).
+    _INDICATORS_REQUIRING_REFRESH_AFTER_RETURN_FROM_SCREEN_LOCK = (
+        'indicatorlunar',
+        'indicatorscriptrunner',
+        'indicatorstardate',
+        'indicatortest' )
+
     _LOGGING_INITIALISED = False # Only available for indicators; not for tools.
 
     _TERMINALS_AND_EXECUTION_FLAGS = [ [ "gnome-terminal", "--" ] ]
@@ -460,6 +468,25 @@ class IndicatorBase( ABC ):
             downloaded = False
 
         return downloaded
+
+
+    @staticmethod
+    def url_is_okay(
+        url ):
+        '''
+        Download the URL and if a response code of 200 is received, return True;
+        otherwise, return False.
+        '''
+        url_is_okay = False
+        try:
+            with urlopen( url, timeout = 5 ) as response:
+                if response.status == 200:
+                    url_is_okay = True
+
+        except ( HTTPError, URLError, TimeoutError ):
+            url_is_okay = False
+
+        return url_is_okay
 
 
     @staticmethod
@@ -826,10 +853,9 @@ class IndicatorBase( ABC ):
                 'VERSION_ID="24.04"' in etc_os_release ) )
 
         indicator_requires_refresh = (
-            self.indicator_name == "indicatorlunar" or
-            self.indicator_name == "indicatorscriptrunner" or
-            self.indicator_name == "indicatorstardate" or
-            self.indicator_name == "indicatortest" )
+            self.indicator_name
+            in
+            IndicatorBase._INDICATORS_REQUIRING_REFRESH_AFTER_RETURN_FROM_SCREEN_LOCK )
 
         return os_requires_refresh and indicator_requires_refresh
 
@@ -1255,13 +1281,13 @@ class IndicatorBase( ABC ):
 
         files = (
             self.process_run(
-                f"ls $HOME/.local/share/gnome-shell/extensions",
+                "ls $HOME/.local/share/gnome-shell/extensions",
                 ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
 
         if extension not in files:
             files = (
                 self.process_run(
-                    f"ls /usr/share/gnome-shell/extensions",
+                    "ls /usr/share/gnome-shell/extensions",
                     ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
 
             if extension not in files:
@@ -1301,13 +1327,16 @@ class IndicatorBase( ABC ):
             author_and_email[ 0 ]
             for author_and_email in authors_and_emails ]
 
+        start_year = self.get_year_in_changelog_markdown( changelog_markdown_path )
+        end_year = str( datetime.datetime.now().year )
+        if start_year == end_year:
+            years = f"{ end_year }"
+
+        else:
+            years = f"{ start_year } - { end_year }"
+
         about_dialog.set_copyright(
-            "Copyright \xa9 " +
-            self.get_year_in_changelog_markdown( changelog_markdown_path ) +
-            '-' +
-            str( datetime.datetime.now().year ) +
-            " " +
-            ' '.join( authors ) )
+            f"Copyright \xa9 { years } { ' '.join( authors ) }" )
 
         about_dialog.set_license_type( Gtk.License.GPL_3_0 )
         about_dialog.set_logo_icon_name( self.get_icon_name() )
@@ -3211,8 +3240,6 @@ class IndicatorBase( ABC ):
             self._get_config_directory() /
             ( self.indicator_name + self._EXTENSION_JSON ) )
 
-        self._copy_config_to_new_directory( config_file )
-
         config = { }
         if config_file.is_file():
             with open( config_file, 'r', encoding = "utf-8" ) as f_in:
@@ -3227,35 +3254,6 @@ class IndicatorBase( ABC ):
 
         self.check_latest_version = (
             config[ self._CONFIG_CHECK_LATEST_VERSION ] )
-
-
-    def _copy_config_to_new_directory(
-        self,
-        config_file ):
-        '''
-        Copies .config using the old indicator name format (using hyphens)
-        to the new format, sans hyphens.
-        '''
-        mapping = {
-            "indicatorfortune":               "indicator-fortune",
-            "indicatorlunar":                 "indicator-lunar",
-            "indicatoronthisday":             "indicator-on-this-day",
-            "indicatorppadownloadstatistics": "indicator-ppa-download-statistics",
-            "indicatorpunycode":              "indicator-punycode",
-            "indicatorscriptrunner":          "indicator-script-runner",
-            "indicatorstardate":              "indicator-stardate",
-            "indicatortide":                  "indicator-tide",
-            "indicatortest":                  "indicator-test",
-            "indicatorvirtualbox":            "indicator-virtual-box" }
-
-        config_file_old = (
-            str( config_file ).replace(
-                self.indicator_name, mapping[ self.indicator_name ] ) )
-
-        config_file_old = Path( config_file_old )
-
-        if not config_file.is_file() and config_file_old.is_file():
-            shutil.copyfile( config_file_old, config_file )
 
 
     def get_version_from_config(
@@ -3805,7 +3803,7 @@ class IndicatorBase( ABC ):
                     ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
 
         if len( timezone ) == 0:
-            self.get_logging().warn(
+            self.get_logging().warning(
                 f"Unable to locate neither '{ command_timedatectl }' "
                 f"nor '{ command_cat }' to obtain the timezone." )
 
@@ -3853,4 +3851,4 @@ class TruncatedFileHandler( logging.handlers.RotatingFileHandler ):
         Path( self.baseFilename ).unlink( missing_ok = True )
         self.mode = 'a'
         self.stream = self._open()
-
+       
