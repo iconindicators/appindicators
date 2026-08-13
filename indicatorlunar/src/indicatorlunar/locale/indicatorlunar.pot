@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorlunar 1.0.104\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-06-25 12:31+1000\n"
+"POT-Creation-Date: 2026-07-29 17:00+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1083,11 +1083,11 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: indicatorlunar.py:49
+#: indicatorlunar.py:50
 msgid "Indicator Lunar"
 msgstr ""
 
-#: indicatorlunar.py:68
+#: indicatorlunar.py:69
 #, python-brace-format
 msgid "Unable to run {0}"
 msgstr ""
