@@ -417,8 +417,6 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         treestore = self._populate_treestore( self.scripts )
 
-        self._dump_treestore( treestore )
-
         renderer_column_name_text = Gtk.CellRendererText()
 
         scripts_treeview, scripts_scrolledwindow = (
@@ -1088,7 +1086,6 @@ class IndicatorScriptRunner( IndicatorBase ):
             break
 
         dialog.destroy()
-        self._dump_treestore( model )
         return parent
 
 
@@ -1195,7 +1192,6 @@ class IndicatorScriptRunner( IndicatorBase ):
             break
 
         dialog.destroy()
-        self._dump_treestore( model )
         return iter_select, group_, name_
 
 
@@ -1286,7 +1282,6 @@ class IndicatorScriptRunner( IndicatorBase ):
 
             model.remove( iter_group )
 
-        self._dump_treestore( model )
         return iter_select, old_tag_new_tag_pairs
 
 
@@ -1343,7 +1338,6 @@ class IndicatorScriptRunner( IndicatorBase ):
 
                 model.remove( iter_group )
 
-        self._dump_treestore( model )
         return iter_select, old_tag_new_tag_pairs
 
 
@@ -1626,7 +1620,6 @@ class IndicatorScriptRunner( IndicatorBase ):
             break
 
         dialog.destroy()
-        self._dump_treestore( model )
         return iter_select, old_tag_new_tag_pairs
 
 
@@ -2079,7 +2072,6 @@ class IndicatorScriptRunner( IndicatorBase ):
             break
 
         dialog.destroy()
-        self._dump_treestore( model )
         return iter_select, old_tag_new_tag_pairs
 
 
@@ -2164,38 +2156,6 @@ class IndicatorScriptRunner( IndicatorBase ):
                 scripts_by_group[ script.get_group() ].append( script )
 
         return scripts_by_group
-
-
-    def _dump_treestore(
-        self,
-        model ):
-        '''
-        Print the contents of the treestore model. 
-        '''
-
-        def dump_treestore_( model, treepath, iter_, dump ):
-            for i in list( range( 11 ) ):
-                dump[ 0 ] += f"{ model.get_value( iter_, i ) } | "
-
-            dump[ 0 ] = dump[ 0 ][ 0 : -2 ] + '\n'
-
-
-        dump = [ "" ]
-        dump[ 0 ] += (
-            "Group Hidden | " +
-            "Group | " +
-            "Name | " +
-            "Command Hidden | " +
-            "Sound | " +
-            "Notification | " +
-            "Background | " +
-            "Terminal | " +
-            "Default Hidden | " +
-            "Interval | " +
-            "Force Update\n" )
-
-        model.foreach( dump_treestore_, dump )
-        print( dump[ 0 ]+ "\n\n" )
 
 
     def _select_row(

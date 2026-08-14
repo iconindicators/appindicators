@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorscriptrunner 1.0.28\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-06-24 17:56+1000\n"
+"POT-Creation-Date: 2026-08-14 10:04+1000\n"
 "PO-Revision-Date: 2025-07-28 15:23+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -72,8 +72,8 @@ msgstr ""
 "Результат выполнения фонового сценария\n"
 "будет добавлен к тексту возле значка."
 
-#: indicatorscriptrunner.py:405 indicatorscriptrunner.py:1380
-#: indicatorscriptrunner.py:1723
+#: indicatorscriptrunner.py:405 indicatorscriptrunner.py:1374
+#: indicatorscriptrunner.py:1716
 msgid "The terminal script/command, along with any arguments."
 msgstr ""
 "Команда/сценарий с любыми аргументами\n"
@@ -104,45 +104,45 @@ msgstr "Добавить новый сценарий."
 msgid "Restore a sample script"
 msgstr "Удалить выбранный сценарий."
 
-#: indicatorscriptrunner.py:428 indicatorscriptrunner.py:641
-#: indicatorscriptrunner.py:1127 indicatorscriptrunner.py:1391
-#: indicatorscriptrunner.py:1556 indicatorscriptrunner.py:1692
+#: indicatorscriptrunner.py:426 indicatorscriptrunner.py:639
+#: indicatorscriptrunner.py:1124 indicatorscriptrunner.py:1385
+#: indicatorscriptrunner.py:1550 indicatorscriptrunner.py:1685
 msgid "Group"
 msgstr "Группа"
 
-#: indicatorscriptrunner.py:429 indicatorscriptrunner.py:642
-#: indicatorscriptrunner.py:1138 indicatorscriptrunner.py:1392
-#: indicatorscriptrunner.py:1704
+#: indicatorscriptrunner.py:427 indicatorscriptrunner.py:640
+#: indicatorscriptrunner.py:1135 indicatorscriptrunner.py:1386
+#: indicatorscriptrunner.py:1697
 msgid "Name"
 msgstr "Название"
 
-#: indicatorscriptrunner.py:430 indicatorscriptrunner.py:643
+#: indicatorscriptrunner.py:428 indicatorscriptrunner.py:641
 msgid "Sound"
 msgstr "Звук"
 
-#: indicatorscriptrunner.py:431 indicatorscriptrunner.py:644
+#: indicatorscriptrunner.py:429 indicatorscriptrunner.py:642
 msgid "Notification"
 msgstr "Уведомление"
 
-#: indicatorscriptrunner.py:432 indicatorscriptrunner.py:1393
-#: indicatorscriptrunner.py:1849
+#: indicatorscriptrunner.py:430 indicatorscriptrunner.py:1387
+#: indicatorscriptrunner.py:1842
 msgid "Background"
 msgstr "Фоновый"
 
-#: indicatorscriptrunner.py:433
+#: indicatorscriptrunner.py:431
 msgid "Terminal"
 msgstr "Терминал"
 
-#: indicatorscriptrunner.py:434 indicatorscriptrunner.py:645
-#: indicatorscriptrunner.py:1877
+#: indicatorscriptrunner.py:432 indicatorscriptrunner.py:643
+#: indicatorscriptrunner.py:1870
 msgid "Interval"
 msgstr "Интервал"
 
-#: indicatorscriptrunner.py:435 indicatorscriptrunner.py:646
+#: indicatorscriptrunner.py:433 indicatorscriptrunner.py:644
 msgid "Force Update"
 msgstr "Принудительное обновление"
 
-#: indicatorscriptrunner.py:495
+#: indicatorscriptrunner.py:493
 msgid ""
 "Double-click to edit a script.\n"
 "\n"
@@ -161,15 +161,15 @@ msgstr ""
 "будет отображено жирным шрифтом\n"
 "(кроме фоновых сценариев)."
 
-#: indicatorscriptrunner.py:514 indicatorscriptrunner.py:1711
+#: indicatorscriptrunner.py:512 indicatorscriptrunner.py:1704
 msgid "Command"
 msgstr "Команда"
 
-#: indicatorscriptrunner.py:551
+#: indicatorscriptrunner.py:549
 msgid "Send command to log"
 msgstr "Записать команду в журнал"
 
-#: indicatorscriptrunner.py:553
+#: indicatorscriptrunner.py:551
 msgid ""
 "When a script is run,\n"
 "send the command to the log\n"
@@ -179,27 +179,27 @@ msgstr ""
 "полную команду в журнал\n"
 "(находящийся в домашней папке)."
 
-#: indicatorscriptrunner.py:560
+#: indicatorscriptrunner.py:558
 msgid "Scripts"
 msgstr "Сценарии"
 
-#: indicatorscriptrunner.py:567
+#: indicatorscriptrunner.py:565
 msgid "Show non-background scripts"
 msgstr "Отображать сценарии (кроме фоновых)"
 
-#: indicatorscriptrunner.py:573
+#: indicatorscriptrunner.py:571
 msgid "In sub-menus"
 msgstr "В виде подменю"
 
-#: indicatorscriptrunner.py:582
+#: indicatorscriptrunner.py:580
 msgid "Indented by group"
 msgstr "В виде групп с отступом"
 
-#: indicatorscriptrunner.py:590
+#: indicatorscriptrunner.py:588
 msgid "Hide groups"
 msgstr "Скрыть группы"
 
-#: indicatorscriptrunner.py:592
+#: indicatorscriptrunner.py:590
 msgid ""
 "If checked, only script names are displayed.\n"
 "Otherwise, script names are indented\n"
@@ -210,43 +210,43 @@ msgstr ""
 "Иначе названия сценариев группируются\n"
 "в виде списка с отступами."
 
-#: indicatorscriptrunner.py:607
+#: indicatorscriptrunner.py:605
 msgid "Menu"
 msgstr "Меню"
 
-#: indicatorscriptrunner.py:615
+#: indicatorscriptrunner.py:613
 msgid "Icon Text"
 msgstr "Текст на панели"
 
-#: indicatorscriptrunner.py:623
+#: indicatorscriptrunner.py:621
 msgid "The separator will be added between script tags."
 msgstr "Разделитель, добавляемый между метками сценариев."
 
-#: indicatorscriptrunner.py:628
+#: indicatorscriptrunner.py:626
 msgid "Separator"
 msgstr "Разделитель"
 
-#: indicatorscriptrunner.py:687
+#: indicatorscriptrunner.py:685
 msgid "Double click on a script to add to the icon text."
 msgstr "Щёлкните дважды по сценарию, чтобы добавить текст для панели."
 
-#: indicatorscriptrunner.py:694
+#: indicatorscriptrunner.py:692
 msgid "Icon"
 msgstr "Значок"
 
-#: indicatorscriptrunner.py:704
+#: indicatorscriptrunner.py:702
 msgid "General"
 msgstr "Общие"
 
-#: indicatorscriptrunner.py:943
+#: indicatorscriptrunner.py:941
 msgid "Duplicate the selected script."
 msgstr "Создать копию выбранного сценария."
 
-#: indicatorscriptrunner.py:944
+#: indicatorscriptrunner.py:942
 msgid "Remove the selected script."
 msgstr "Удалить выбранный сценарий."
 
-#: indicatorscriptrunner.py:948
+#: indicatorscriptrunner.py:946
 msgid ""
 "Duplicate the selected group,\n"
 "and all scripts within the group."
@@ -254,7 +254,7 @@ msgstr ""
 "Создать копию выбранной группы\n"
 "и всех сценариев в этой группе."
 
-#: indicatorscriptrunner.py:952
+#: indicatorscriptrunner.py:950
 msgid ""
 "Remove the selected group and\n"
 "all scripts within the group."
@@ -262,46 +262,46 @@ msgstr ""
 "Удалить выбранную группу и\n"
 "все сценарии в этой группе."
 
-#: indicatorscriptrunner.py:1023
+#: indicatorscriptrunner.py:1021
 msgid "Copy Script"
 msgstr "Копировать сценарий"
 
-#: indicatorscriptrunner.py:1045
+#: indicatorscriptrunner.py:1043
 msgid "Group Name"
 msgstr "Название группы"
 
-#: indicatorscriptrunner.py:1053
+#: indicatorscriptrunner.py:1051
 msgid "Copy Group"
 msgstr "Копировать группу"
 
-#: indicatorscriptrunner.py:1064 indicatorscriptrunner.py:1159
-#: indicatorscriptrunner.py:1576 indicatorscriptrunner.py:1953
+#: indicatorscriptrunner.py:1062 indicatorscriptrunner.py:1156
+#: indicatorscriptrunner.py:1570 indicatorscriptrunner.py:1946
 msgid "The group cannot be empty."
 msgstr "Группа не может быть пустой."
 
-#: indicatorscriptrunner.py:1072 indicatorscriptrunner.py:1584
+#: indicatorscriptrunner.py:1070 indicatorscriptrunner.py:1578
 msgid "The group already exists!"
 msgstr "Группа с таким названием уже существует!"
 
-#: indicatorscriptrunner.py:1110
+#: indicatorscriptrunner.py:1107
 msgid "Choose an existing group or enter a new one."
 msgstr "Выберите существующую группу или создайте новую."
 
-#: indicatorscriptrunner.py:1119
+#: indicatorscriptrunner.py:1116
 msgid ""
 "A script with the same group/name already exists;\n"
 "choose a new group and/or name for the restored script:"
 msgstr ""
 
-#: indicatorscriptrunner.py:1168 indicatorscriptrunner.py:1961
+#: indicatorscriptrunner.py:1165 indicatorscriptrunner.py:1954
 msgid "The name cannot be empty."
 msgstr "Название не может быть пустым."
 
-#: indicatorscriptrunner.py:1176
+#: indicatorscriptrunner.py:1173
 msgid "A script of the same group and name already exists!"
 msgstr "Сценарий с таким названием и группой уже существует!"
 
-#: indicatorscriptrunner.py:1259
+#: indicatorscriptrunner.py:1255
 msgid ""
 "Remove the selected group and\n"
 "all scripts within the group?"
@@ -309,28 +309,28 @@ msgstr ""
 "Удалить выбранную группу и\n"
 "все сценарии в этой группе?"
 
-#: indicatorscriptrunner.py:1301
+#: indicatorscriptrunner.py:1296
 msgid "Remove the selected script?"
 msgstr "Удалить выбранный сценарий?"
 
-#: indicatorscriptrunner.py:1412
+#: indicatorscriptrunner.py:1406
 msgid "Select a sample script to restore."
 msgstr ""
 
-#: indicatorscriptrunner.py:1430
+#: indicatorscriptrunner.py:1424
 msgid "Restore Sample Script"
 msgstr ""
 
-#: indicatorscriptrunner.py:1459
+#: indicatorscriptrunner.py:1453
 #, fuzzy
 msgid "Rename Restored Script"
 msgstr "Удалить выбранный сценарий."
 
-#: indicatorscriptrunner.py:1564
+#: indicatorscriptrunner.py:1558
 msgid "Edit Group"
 msgstr "Редактировать группу"
 
-#: indicatorscriptrunner.py:1682
+#: indicatorscriptrunner.py:1675
 msgid ""
 "The group to which the script belongs.\n"
 "\n"
@@ -341,15 +341,15 @@ msgstr ""
 "Выберите существующую группу\n"
 "или создайте новую."
 
-#: indicatorscriptrunner.py:1699
+#: indicatorscriptrunner.py:1692
 msgid "The name of the script."
 msgstr "Название сценария."
 
-#: indicatorscriptrunner.py:1740
+#: indicatorscriptrunner.py:1733
 msgid "Play sound"
 msgstr "Воспроизвести звук"
 
-#: indicatorscriptrunner.py:1742
+#: indicatorscriptrunner.py:1735
 msgid ""
 "For non-background scripts, play a sound\n"
 "on script completion.\n"
@@ -362,11 +362,11 @@ msgstr ""
 "Для фоновых сценариев -- воспроизвести звук\n"
 "только если сценарий возвращает непустой текст."
 
-#: indicatorscriptrunner.py:1761
+#: indicatorscriptrunner.py:1754
 msgid "Show notification"
 msgstr "Показать уведомление"
 
-#: indicatorscriptrunner.py:1763
+#: indicatorscriptrunner.py:1756
 msgid ""
 "For non-background scripts, show a\n"
 "notification on script completion.\n"
@@ -379,11 +379,11 @@ msgstr ""
 "Для фоновых сценариев -- показать уведомление\n"
 "только если сценарий возвращает непустой текст."
 
-#: indicatorscriptrunner.py:1786
+#: indicatorscriptrunner.py:1779
 msgid "Non-background"
 msgstr "Не фоновый"
 
-#: indicatorscriptrunner.py:1788
+#: indicatorscriptrunner.py:1781
 msgid ""
 "Non-background scripts are displayed\n"
 "in the menu and run when the user\n"
@@ -392,19 +392,19 @@ msgstr ""
 "Не фоновые сценарии отображаются в меню\n"
 "и запускаются по нажатию на пункт в меню."
 
-#: indicatorscriptrunner.py:1807
+#: indicatorscriptrunner.py:1800
 msgid "Leave terminal open"
 msgstr "Оставить терминал открытым"
 
-#: indicatorscriptrunner.py:1809
+#: indicatorscriptrunner.py:1802
 msgid "Leave the terminal open on script completion."
 msgstr "Оставить терминал открытым по завершении сценария."
 
-#: indicatorscriptrunner.py:1831
+#: indicatorscriptrunner.py:1824
 msgid "Default script"
 msgstr "Сценарий по умолчанию"
 
-#: indicatorscriptrunner.py:1833
+#: indicatorscriptrunner.py:1826
 msgid ""
 "One script may be set as default\n"
 "which is run on a middle mouse\n"
@@ -418,7 +418,7 @@ msgstr ""
 "\n"
 "Поддерживается не во всех средах рабочего стола."
 
-#: indicatorscriptrunner.py:1851
+#: indicatorscriptrunner.py:1844
 msgid ""
 "A background script, added to the icon text,\n"
 "will be run at the interval specified.\n"
@@ -440,15 +440,15 @@ msgstr ""
 "находящийся в домашней папке пользователя,\n"
 "а метка сценария останется в тексте значка."
 
-#: indicatorscriptrunner.py:1872
+#: indicatorscriptrunner.py:1865
 msgid "Interval, in minutes, between runs."
 msgstr "Интервал между запусками в минутах."
 
-#: indicatorscriptrunner.py:1896
+#: indicatorscriptrunner.py:1889
 msgid "Force update"
 msgstr "Обновлять принудительно"
 
-#: indicatorscriptrunner.py:1898
+#: indicatorscriptrunner.py:1891
 msgid ""
 "Useful for a script which generally returns\n"
 "an empty string, but on occasion returns\n"
@@ -468,23 +468,23 @@ msgstr ""
 "если сценарий вернул непустое сообщение, то он\n"
 "будет запущен при следующем запуске ЛЮБОГО сценария."
 
-#: indicatorscriptrunner.py:1942
+#: indicatorscriptrunner.py:1935
 msgid "Add Script"
 msgstr "Добавить сценарий"
 
-#: indicatorscriptrunner.py:1942
+#: indicatorscriptrunner.py:1935
 msgid "Edit Script"
 msgstr "Редактировать сценарий"
 
-#: indicatorscriptrunner.py:1969
+#: indicatorscriptrunner.py:1962
 msgid "The command cannot be empty."
 msgstr "Команда не может быть пустой."
 
-#: indicatorscriptrunner.py:1976
+#: indicatorscriptrunner.py:1969
 msgid "A script of the same group and name already exists."
 msgstr "Сценарий с таким названием и группой уже существует."
 
-#: indicatorscriptrunner.py:2419
+#: indicatorscriptrunner.py:2379
 msgid ""
 "No scripts are present.\n"
 "\n"
