@@ -1903,7 +1903,7 @@ class IndicatorBase( ABC ):
                 delay = int(
                     line.split( "sleep" )[ 1 ].split( "&&" )[ 0 ].strip() )
 
-        autostart_checkbox = (
+        autostart_checkbutton = (
             self.create_checkbutton(
                 _( "Autostart" ),
                 tooltip_text = _( "Run the indicator automatically." ),
@@ -1915,22 +1915,22 @@ class IndicatorBase( ABC ):
                 0,
                 1000,
                 tooltip_text = _( "Start up delay (seconds)." ),
-                sensitive = autostart_checkbox.get_active() ) )
+                sensitive = autostart_checkbutton.get_active() ) )
 
-        autostart_checkbox.connect(
+        autostart_checkbutton.connect(
             "toggled",
-            self.on_radio_or_checkbox,
+            self.on_radio_or_check_button,
             True,
             autostart_spinner )
 
         box_autostart = (
             self.create_box(
                 (
-                    ( autostart_checkbox, False ),
+                    ( autostart_checkbutton, False ),
                     ( autostart_spinner, False ) ),
                 margin_top = self.INDENT_WIDGET_TOP ) )
 
-        latest_version_checkbox = (
+        latest_version_checkbutton = (
             self.create_checkbutton(
                 _( "Check Latest Version" ),
                 tooltip_text = _(
@@ -1940,7 +1940,7 @@ class IndicatorBase( ABC ):
 
         box_latest_version = (
             self.create_box(
-                ( ( latest_version_checkbox, False ), ),
+                ( ( latest_version_checkbutton, False ), ),
                 margin_top = self.INDENT_WIDGET_TOP ) )
 
         if self.new_version_available and self.check_latest_version:
@@ -1969,9 +1969,9 @@ class IndicatorBase( ABC ):
         box = self.create_box( boxes, orientation = Gtk.Orientation.VERTICAL )
 
         return (
-            autostart_checkbox,
+            autostart_checkbutton,
             autostart_spinner,
-            latest_version_checkbox,
+            latest_version_checkbutton,
             box )
 
 
@@ -2171,16 +2171,16 @@ class IndicatorBase( ABC ):
 
 
     @staticmethod
-    def on_radio_or_checkbox(
-        radio_or_checkbox,
+    def on_radio_or_check_button(
+        radio_or_check_button,
         sense,
         *widgets ):
         '''
-        Listens to radio/checkbox "toggled" events and toggles the visibility
-        of the widgets according to the boolean value of 'sense'.
+        Listens to radio/check button "toggled" events and toggles the
+        visibility of the widgets according to the boolean value of 'sense'.
         '''
         for widget in widgets:
-            widget.set_sensitive( sense and radio_or_checkbox.get_active() )
+            widget.set_sensitive( sense and radio_or_check_button.get_active() )
 
 
     @staticmethod
@@ -2535,16 +2535,16 @@ class IndicatorBase( ABC ):
         for i, ( title, renderer_attribute_columnmodelid ) in enumerate( z ):
             treeviewcolumn = Gtk.TreeViewColumn( title )
 
-            # Expand the column unless the column contains a single checkbox
+            # Expand the column unless the column contains a single checkbutton
             # and no column header title.
-            is_checkbox_column = (
+            is_checkbutton_column = (
                 isinstance(
                     renderer_attribute_columnmodelid[ 0 ],
                     Gtk.CellRendererToggle )
                 and
                 not title )
 
-            treeviewcolumn.set_expand( not is_checkbox_column )
+            treeviewcolumn.set_expand( not is_checkbutton_column )
 
             # Add the renderer / attribute / column model id for each column.
             is_single_tuple = (
@@ -2649,14 +2649,15 @@ class IndicatorBase( ABC ):
 
 
     @staticmethod
-    def create_cell_renderer_toggle_for_checkbox_within_treeview(
+    def create_cell_renderer_toggle_for_checkbutton_within_treeview(
         store,
         model_column_id ):
         '''
-        Return a cell renderer toggle containg a checkbox used with a treeview.
+        Return a cell renderer toggle containing a checkbutton used within a
+        treeview.
         '''
 
-        def on_checkbox(
+        def on_checkbutton(
             cell_renderer_toggle,
             path,
             store,
@@ -2678,7 +2679,7 @@ class IndicatorBase( ABC ):
         cell_renderer_toggle = Gtk.CellRendererToggle()
         cell_renderer_toggle.connect(
             "toggled",
-            on_checkbox,
+            on_checkbutton,
             store,
             model_column_id )
 
@@ -2779,7 +2780,7 @@ class IndicatorBase( ABC ):
                         "text",
                         column_id_fortune_or_calendar_file ),
                     (
-                        self.create_cell_renderer_toggle_for_checkbox_within_treeview(
+                        self.create_cell_renderer_toggle_for_checkbutton_within_treeview(
                             store,
                             column_id_fortune_or_calendar_enabled ),
                         "active",

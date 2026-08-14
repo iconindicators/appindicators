@@ -801,7 +801,7 @@ class IndicatorVirtualBox( IndicatorBase ):
         # General settings.
         grid = self.create_grid()
 
-        sort_groups_and_virtual_machines_equally_checkbox = (
+        sort_groups_and_virtual_machines_equally_checkbutton = (
             self.create_checkbutton(
                 _( "Sort groups and virtual machines equally" ),
                 tooltip_text = _(
@@ -813,9 +813,9 @@ class IndicatorVirtualBox( IndicatorBase ):
 
         if groups_exist:
             grid.attach(
-                sort_groups_and_virtual_machines_equally_checkbox, 0, 0, 1, 1 )
+                sort_groups_and_virtual_machines_equally_checkbutton, 0, 0, 1, 1 )
 
-        show_as_submenus_checkbox = (
+        show_as_submenus_checkbutton = (
             self.create_checkbutton(
                 _( "Show groups as submenus" ),
                 tooltip_text = _(
@@ -824,7 +824,7 @@ class IndicatorVirtualBox( IndicatorBase ):
                 active = self.show_submenu ) )
 
         if groups_exist:
-            grid.attach( show_as_submenus_checkbox, 0, 1, 1, 1 )
+            grid.attach( show_as_submenus_checkbutton, 0, 1, 1, 1 )
 
         spinner_refresh_interval = (
             self.create_spinbutton(
@@ -862,7 +862,7 @@ class IndicatorVirtualBox( IndicatorBase ):
                 margin_top = self.INDENT_WIDGET_TOP ),
             0, 3, 1, 1 )
 
-        autostart_checkbox, delay_spinner, latest_version_checkbox, box = (
+        autostart_checkbutton, delay_spinner, latest_version_checkbutton, box = (
             self.create_preferences_common_widgets() )
 
         grid.attach( box, 0, 4, 1, 1 )
@@ -877,10 +877,10 @@ class IndicatorVirtualBox( IndicatorBase ):
             self.delay_between_autostart_in_seconds = (
                 spinner_delay.get_value_as_int() )
 
-            self.show_submenu = show_as_submenus_checkbox.get_active()
+            self.show_submenu = show_as_submenus_checkbutton.get_active()
 
             self.sort_groups_and_virtual_machines_equally = (
-                sort_groups_and_virtual_machines_equally_checkbox.get_active() )
+                sort_groups_and_virtual_machines_equally_checkbutton.get_active() )
 
             self.refresh_interval_in_minutes = (
                 spinner_refresh_interval.get_value_as_int() )
@@ -891,9 +891,9 @@ class IndicatorVirtualBox( IndicatorBase ):
                 treestore, treeview.get_model().get_iter_first() )
 
             self.set_preferences_common_attributes(
-                autostart_checkbox.get_active(),
+                autostart_checkbutton.get_active(),
                 delay_spinner.get_value_as_int(),
-                latest_version_checkbox.get_active() )
+                latest_version_checkbutton.get_active() )
 
         return response_type
 

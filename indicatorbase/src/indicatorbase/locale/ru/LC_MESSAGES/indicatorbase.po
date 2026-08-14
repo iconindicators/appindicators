@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorbase 1.0.3\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-08-01 09:29+1000\n"
+"POT-Creation-Date: 2026-08-15 09:30+1000\n"
 "PO-Revision-Date: 2025-07-25 10:59+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -92,14 +92,14 @@ msgstr "Проверить наличие обновлений индикато�
 msgid "An update is available at <a href=\"{0}\">{1}</a>"
 msgstr "Доступно обновление по адресу <a href=\"{0}\">{1}</a>."
 
-#: indicatorbase.py:2775
+#: indicatorbase.py:2776
 msgid "Enabled"
 msgstr "Включен"
 
-#: indicatorbase.py:2813
+#: indicatorbase.py:2814
 msgid "Add"
 msgstr "Добавить"
 
-#: indicatorbase.py:2814
+#: indicatorbase.py:2815
 msgid "Remove"
 msgstr "Удалить"

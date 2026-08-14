@@ -2270,14 +2270,14 @@ class IndicatorLunar( IndicatorBase ):
 
         grid.attach( comets_add_new_checkbutton, 0, 4, 1, 1 )
 
-        satellites_add_new_checkbox = (
+        satellites_add_new_checkbutton = (
             self.create_checkbutton(
                 _( "Add new satellites" ),
                 tooltip_text = _( "All satellites are automatically added." ),
                 margin_top = self.INDENT_WIDGET_TOP / 2,
                 active = self.satellites_add_new ) )
 
-        grid.attach( satellites_add_new_checkbox, 0, 5, 1, 1 )
+        grid.attach( satellites_add_new_checkbutton, 0, 5, 1, 1 )
 
         sort_satellites_by_date_time_checkbutton = (
             self.create_checkbutton(
@@ -2587,7 +2587,7 @@ class IndicatorLunar( IndicatorBase ):
             "Available tags:\n\t" +
             tooltip_common )
 
-        show_satellite_notification_checkbox, satellite_notification_summary_text, satellite_notification_message_text = (
+        show_satellite_notification_checkbutton, satellite_notification_summary_text, satellite_notification_message_text = (
             self._create_notification_panel(
                 grid,
                 0,
@@ -2604,7 +2604,7 @@ class IndicatorLunar( IndicatorBase ):
                 _( "Show the notification using the current summary/message." ),
                 False ) )
 
-        show_werewolf_warning_checkbox, werewolf_notification_summary_text, werewolf_notification_message_text = (
+        show_werewolf_warning_checkbutton, werewolf_notification_summary_text, werewolf_notification_message_text = (
             self._create_notification_panel(
                 grid,
                 4,
@@ -2622,7 +2622,7 @@ class IndicatorLunar( IndicatorBase ):
                 _( "Show the notification using the current summary/message." ),
                 True ) )
 
-        show_werewolf_warning_checkbox.set_margin_top(
+        show_werewolf_warning_checkbutton.set_margin_top(
             self.INDENT_WIDGET_TOP )
 
         notebook.append_page( grid, Gtk.Label.new( _( "Notifications" ) ) )
@@ -2708,7 +2708,7 @@ class IndicatorLunar( IndicatorBase ):
         # General.
         grid = self.create_grid()
 
-        autostart_checkbox, delay_spinner, latest_version_checkbox, box = (
+        autostart_checkbutton, delay_spinner, latest_version_checkbutton, box = (
             self.create_preferences_common_widgets() )
 
         grid.attach( box, 0, 0, 1, 1 )
@@ -2814,7 +2814,7 @@ class IndicatorLunar( IndicatorBase ):
             self.satellites_sort_by_date_time = (
                 sort_satellites_by_date_time_checkbutton.get_active() )
 
-            self.satellites_add_new = satellites_add_new_checkbox.get_active()
+            self.satellites_add_new = satellites_add_new_checkbutton.get_active()
 
             # If the user changes the visibility window for satellites,
             # the previous set of transits may no longer match the new window.
@@ -2875,9 +2875,9 @@ class IndicatorLunar( IndicatorBase ):
                             satellite[ satellite_model_column_number ] )
 
             self.show_satellite_notification = (
-                show_satellite_notification_checkbox.get_active() )
+                show_satellite_notification_checkbutton.get_active() )
 
-            if not show_satellite_notification_checkbox.get_active():
+            if not show_satellite_notification_checkbutton.get_active():
                 self.satellite_previous_notifications = { }
 
             self.satellite_notification_summary = (
@@ -2894,7 +2894,7 @@ class IndicatorLunar( IndicatorBase ):
                         satellite_notification_message_text ) ) )
 
             self.show_werewolf_warning = (
-                show_werewolf_warning_checkbox.get_active() )
+                show_werewolf_warning_checkbutton.get_active() )
 
             self.werewolf_warning_summary = (
                 werewolf_notification_summary_text.get_text() )
@@ -2908,9 +2908,9 @@ class IndicatorLunar( IndicatorBase ):
             self.elevation = float( elevation_value )
 
             self.set_preferences_common_attributes(
-                autostart_checkbox.get_active(),
+                autostart_checkbutton.get_active(),
                 delay_spinner.get_value_as_int(),
-                latest_version_checkbox.get_active() )
+                latest_version_checkbutton.get_active() )
 
             break
 
@@ -3190,9 +3190,9 @@ class IndicatorLunar( IndicatorBase ):
         self,
         grid,
         grid_start_index,
-        checkbox_label,
-        checkbox_tooltip,
-        checkbox_is_active,
+        checkbutton_label,
+        checkbutton_tooltip,
+        checkbutton_is_active,
         summary_label,
         summary_text,
         summary_tooltip,
@@ -3205,9 +3205,9 @@ class IndicatorLunar( IndicatorBase ):
 
         checkbutton = (
             self.create_checkbutton(
-                checkbox_label,
-                tooltip_text = checkbox_tooltip,
-                active = checkbox_is_active ) )
+                checkbutton_label,
+                tooltip_text = checkbutton_tooltip,
+                active = checkbutton_is_active ) )
 
         grid.attach( checkbutton, 0, grid_start_index, 1, 1 )
 
@@ -3226,7 +3226,7 @@ class IndicatorLunar( IndicatorBase ):
 
         grid.attach( box, 0, grid_start_index + 1, 1, 1 )
 
-        checkbutton.connect( "toggled", self.on_radio_or_checkbox, True, box )
+        checkbutton.connect( "toggled", self.on_radio_or_check_button, True, box )
 
         message_text_view = (
             self.create_textview(
@@ -3243,7 +3243,7 @@ class IndicatorLunar( IndicatorBase ):
 
         grid.attach( box, 0, grid_start_index + 2, 1, 1 )
 
-        checkbutton.connect( "toggled", self.on_radio_or_checkbox, True, box )
+        checkbutton.connect( "toggled", self.on_radio_or_check_button, True, box )
 
         test = (
             self.create_button(
@@ -3259,7 +3259,7 @@ class IndicatorLunar( IndicatorBase ):
         test.set_halign( Gtk.Align.END )
         grid.attach( test, 0, grid_start_index + 3, 1, 1 )
 
-        checkbutton.connect( "toggled", self.on_radio_or_checkbox, True, test )
+        checkbutton.connect( "toggled", self.on_radio_or_check_button, True, test )
 
         return checkbutton, summary_text_entry, message_text_view
 

@@ -397,7 +397,7 @@ class IndicatorFortune( IndicatorBase ):
         grid.attach( radio_middle_mouse_click_show_last_fortune, 0, row, 1, 1 )
         row += 1
 
-        autostart_checkbox, delay_spinner, latest_version_checkbox, box = (
+        autostart_checkbutton, delay_spinner, latest_version_checkbutton, box = (
             self.create_preferences_common_widgets() )
 
         grid.attach( box, 0, row, 1, 1 )
@@ -443,9 +443,9 @@ class IndicatorFortune( IndicatorBase ):
                 self.notification_summary = " "
 
             self.set_preferences_common_attributes(
-                autostart_checkbox.get_active(),
+                autostart_checkbutton.get_active(),
                 delay_spinner.get_value_as_int(),
-                latest_version_checkbox.get_active() )
+                latest_version_checkbutton.get_active() )
 
         return response_type
 

@@ -356,7 +356,7 @@ class IndicatorPunycode( IndicatorBase ):
 
             row += 1
 
-        autostart_checkbox, delay_spinner, latest_version_checkbox, box = (
+        autostart_checkbutton, delay_spinner, latest_version_checkbutton, box = (
             self.create_preferences_common_widgets() )
 
         grid.attach( box, 0, row, 1, 1 )
@@ -373,9 +373,9 @@ class IndicatorPunycode( IndicatorBase ):
                 results_amount_spinner.get_value_as_int() )
 
             self.set_preferences_common_attributes(
-                autostart_checkbox.get_active(),
+                autostart_checkbutton.get_active(),
                 delay_spinner.get_value_as_int(),
-                latest_version_checkbox.get_active() )
+                latest_version_checkbutton.get_active() )
 
             self._cull_results()
 

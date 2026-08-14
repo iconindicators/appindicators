@@ -598,11 +598,11 @@ class IndicatorTide( IndicatorBase ):
 
         show_as_submenus_checkbutton.connect(
             "toggled",
-            self.on_radio_or_checkbox,
+            self.on_radio_or_check_button,
             True,
             show_as_submenus_except_first_day_checkbutton )
 
-        autostart_checkbox, delay_spinner, latest_version_checkbox, box = (
+        autostart_checkbutton, delay_spinner, latest_version_checkbutton, box = (
             self.create_preferences_common_widgets() )
 
         grid.attach( box, 0, 6, 1, 1 )
@@ -656,9 +656,9 @@ class IndicatorTide( IndicatorBase ):
                 show_as_submenus_except_first_day_checkbutton.get_active() )
 
             self.set_preferences_common_attributes(
-                autostart_checkbox.get_active(),
+                autostart_checkbutton.get_active(),
                 delay_spinner.get_value_as_int(),
-                latest_version_checkbox.get_active() )
+                latest_version_checkbutton.get_active() )
 
         return response_type
 
