@@ -92,6 +92,8 @@ Additional indicators may be appended to the above command.
 
 The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
+The argument `--no-dependencies` may be added; `pip` will install the `.whl` without upgrading dependent modules.
+
 ---
 
 ## Run an Installed Indicator
