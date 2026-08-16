@@ -40,6 +40,11 @@ if __name__ == "__main__":
         nargs = '+',
         help = "List of indicators to install (separated by spaces)." )
 
+    parser.add_argument(
+        "--no-dependencies",
+        action = "store_false",
+        help = "If present, the install will NOT update dependencies." )
+
     arguments = parser.parse_args()
 
     modules_to_install = [
@@ -60,6 +65,7 @@ if __name__ == "__main__":
         for indicator in arguments.indicators:
             command = (
                 f"python3 -m pip install --ignore-installed "
+                f"{ '' if arguments.no_dependencies else '--no-dependencies ' }"
                 f"$(ls -d { utils.RELEASE_DIRECTORY }/wheel/dist_{ indicator }/{ indicator }*.whl | head -1) && "
                 f"$(ls -d { utils.VENV_INSTALL }/lib/python3.* | head -1)/"
                 f"site-packages/{ indicator }/platform/linux/install.sh "
