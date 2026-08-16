@@ -23,6 +23,13 @@ from . import utils
 
 
 if __name__ == "__main__":
+    parser = (
+        utils.get_parser(
+            "Build the README.md for the project.",
+            arg_upgrade_venv = True ) )
+
+    arguments = parser.parse_args()
+
     command = (
         "python3 -c \"import tools.utils_readme; "
         "tools.utils_readme.build_readme_for_project()\"" )
@@ -35,6 +42,7 @@ if __name__ == "__main__":
         utils.python_run(
             command,
             utils.VENV_BUILD,
-            *modules_to_install ) )
+            *modules_to_install,
+            upgrade_venv = arguments.upgrade_venv ) )
 
     utils.print_stdout_stderr_return_code( *result )

@@ -26,7 +26,7 @@ from . import utils
 
 if __name__ == "__main__":
 
-    # List of files and directories to ignore.
+    # Ignore the following files and directories.
     ignore = [
         ".git",
         ".settings",
@@ -36,12 +36,11 @@ if __name__ == "__main__":
         "venv_run",
         "astroskyfield.py" ]
 
-    # Remove symbolic links to indicatorbase.py to avoid duplicates.
-    command_remove_symbolic_links = (
-        "for dirs in indicator*; do "
-        "if [ -L $dirs/src/$dirs/indicatorbase.py ] ; "
-        "then rm $dirs/src/$dirs/indicatorbase.py ; fi ; "
-        "done" )
+    # Ignore the indocatorbase.py symbolic links.
+    ignore_paths = [
+        f".*/{ file.relative_to( Path.cwd() ) }"
+        for file in Path.cwd().rglob( "indicatorbase.py" )
+        if file.is_file() and file.is_symlink( ) ]
 
     # Re-enable any check by commenting out the appropriate line.
     pylint_disabled_checks = (
@@ -55,7 +54,7 @@ if __name__ == "__main__":
         "--disable=too-many-instance-attributes "
         "--disable=too-many-lines "
         "--disable=too-many-locals "
-        "--disable=too-many-positional-arguments " # Does not work on Ubuntu 20.04
+        "--disable=too-many-positional-arguments "
         "--disable=too-many-public-methods "
         "--disable=too-many-statements "
         "--disable=undefined-variable "
@@ -67,6 +66,7 @@ if __name__ == "__main__":
         "python3 -m pylint "
         "--recursive=y "
         f"--ignore={ ','.join( ignore ) } "
+        f"--ignore-paths={ ','.join( ignore_paths ) } "
         "--output=pylint.txt " 
         f"{ pylint_disabled_checks } "
         f"../{ Path.cwd().parts[ -1 ] }" )
@@ -74,31 +74,15 @@ if __name__ == "__main__":
     command_sort = (
         "sort --output=pylint.txt -t ':' --key=4,4 --key=1,1 --key=2,2n pylint.txt" )
 
-    # Reinstate symbolic links to indicatorbase.py.
-    command_reinstate_symbolic_links = (
-        "for dirs in indicator*; do "
-        "if [ ! -f $dirs/src/$dirs/indicatorbase.py ]; "
-        "then ln -sr indicatorbase/src/indicatorbase/indicatorbase.py "
-        "$dirs/src/$dirs/indicatorbase.py; fi ; "
-        "done" )
-
     command = (
-        f"{ command_remove_symbolic_links } && "
         f"{ command_pylint } ; " # Must be ; not && otherwise will stop.
-        f"{ command_sort } && "
-        f"{ command_reinstate_symbolic_links }" )
-
-    modules_to_install = [
-        "pylint" ]
-
-    print( "\nIGNORING THE FOLLOWING FILES / DIRECTORIES:" )
-    newline_tab = "\n\t"
-    print( f"\t{ newline_tab.join( ignore ) }" )
+        f"{ command_sort }" )
 
     result = (
         utils.python_run(
             command,
             utils.VENV_RUN,
-            *modules_to_install ) )
+            "pylint",
+            upgrade_venv = True ) )
 
     utils.print_stdout_stderr_return_code( *result )

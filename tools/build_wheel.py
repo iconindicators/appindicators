@@ -38,7 +38,8 @@ if __name__ == "__main__":
     parser = (
         utils.get_parser(
             "Build a Python3 whl/tar.gz for one or more indicators at "
-            f"{ utils.RELEASE_DIRECTORY }." ) )
+            f"{ utils.RELEASE_DIRECTORY }.",
+            arg_upgrade_venv = True ) )
 
     parser.add_argument(
         "tag",
@@ -64,44 +65,43 @@ if __name__ == "__main__":
         "setuptools",
         "readme_renderer[md]" ]
 
-    for indicator in arguments.indicators:
-        directory_dist = (
-            Path( '.' ) /
-            utils.RELEASE_DIRECTORY /
-            "wheel" /
-            ( "dist_" + indicator ) )
+    result = (
+        utils.python_run(
+            None,
+            utils.VENV_BUILD,
+            *modules_to_install,
+            upgrade_venv = arguments.upgrade_venv ) )
 
-        if directory_dist.exists():
-            shutil.rmtree( str( directory_dist ) )
+    if utils.print_stdout_stderr_return_code( *result ):
+        for indicator in arguments.indicators:
+            directory_dist = (
+                Path( '.' ) /
+                utils.RELEASE_DIRECTORY /
+                "wheel" /
+                ( "dist_" + indicator ) )
 
-        directory_dist.mkdir( parents = True )
+            if directory_dist.exists():
+                shutil.rmtree( str( directory_dist ) )
 
-        command = (
-            "python3 -c \"import tools.utils_build; "
-            f"tools.utils_build.package_source( "
-            f"\\\"{ indicator }\\\", "
-            f"\\\"{ arguments.tag }\\\", "
-            f"\\\"{ str( directory_dist ) }\\\" )\"" )
+            directory_dist.mkdir( parents = True )
 
-        result = (
-            utils.python_run(
-                command,
-                utils.VENV_BUILD,
-                *modules_to_install ) )
+            command = (
+                "python3 -c \"import tools.utils_build; "
+                f"tools.utils_build.package_source( "
+                f"\\\"{ indicator }\\\", "
+                f"\\\"{ arguments.tag }\\\", "
+                f"\\\"{ str( directory_dist ) }\\\" )\"" )
 
-        if not utils.print_stdout_stderr_return_code( *result ):
-            break
+            result = utils.python_run( command, utils.VENV_BUILD )
+            if not utils.print_stdout_stderr_return_code( *result ):
+                break
 
-        command = (
-            "python3 -m build "
-            f"{ '--no-isolation ' if arguments.no_isolation else '' }"
-            f"--outdir { directory_dist } { directory_dist / indicator }" )
+            command = (
+                "python3 -m build "
+                f"{ '--no-isolation ' if arguments.no_isolation else '' }"
+                f"--outdir { directory_dist } { directory_dist / indicator }" )
 
-        result = (
-            utils.python_run(
-                command,
-                utils.VENV_BUILD,
-                *modules_to_install ) )
+            result = utils.python_run( command, utils.VENV_BUILD )
 
-        if not utils.print_stdout_stderr_return_code( *result ):
-            break
+            if not utils.print_stdout_stderr_return_code( *result ):
+                break

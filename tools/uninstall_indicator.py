@@ -22,8 +22,7 @@ Uninstall one or more indicators, including the .desktop, run script, icons,
 
 Remove the virtual environment if no further indicators are installed.
 
-Note that any operating system packages installed for the indicator(s) will
-still be present.
+Operating system packages installed for the indicator(s) will still be present.
 '''
 
 
@@ -56,10 +55,6 @@ if __name__ == "__main__":
             f"if [ \"$count\" -eq \"0\" ]; "
             f"then rm -f -r { utils.VENV_INSTALL }; fi" )
 
-        result = (
-            utils.python_run(
-                command,
-                utils.VENV_INSTALL ) )
-
+        result = utils.python_run( command, utils.VENV_INSTALL )
         if not utils.print_stdout_stderr_return_code( *result ):
             break

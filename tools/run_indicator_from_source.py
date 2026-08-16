@@ -31,7 +31,10 @@ from . import utils
 
 
 if __name__ == "__main__":
-    parser = utils.get_parser( "Run an indicator from within the source tree." )
+    parser = (
+        utils.get_parser(
+            "Run an indicator from within the source tree.",
+            arg_upgrade_venv = True ) )
 
     parser.add_argument(
         "indicator",
@@ -69,6 +72,7 @@ if __name__ == "__main__":
         utils.python_run(
             command,
             utils.VENV_RUN,
-            *modules_to_install ) )
+            *modules_to_install,
+            upgrade_venv = arguments.upgrade_venv ) )
 
     utils.print_stdout_stderr_return_code( *result )

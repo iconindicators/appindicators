@@ -132,51 +132,45 @@ def get_pygobject():
 def python_run(
     command,
     venv_directory,
-    *modules_to_install ):
+    *modules_to_install,
+    upgrade_venv = False ):
     '''
-    Creates the Python3 virtual environment, installs modules, runs the Python3
-    command and returns stdout, stderr and the return code as a tuple.
+    Creates the Python3 virtual environment (if doesn't already exist),
+    installs modules (if not already installed), then runs the Python3 command
+    and returns stdout, stderr and a return code as a tuple.
 
-    If the Python3 virtual environment is not present, it will be created.
+    Set the command to None if wanting to only install modules.
 
-    Modules are installed (if not present) but NEVER upgraded; ensures that
-    if PyPI is slow or non-responsive, the command is executed (reasonably)
-    quickly (when all modules are already present).
+    Modules are installed if not present, but are not upgraded.  This ensures
+    that if, for example, PyPI is slow or non-responsive, the command is
+    executed (when all modules are already present) without having to wait for
+    a timeout.
 
-    The command may be None (useful if just wanting to install modules).
+    If force the upgrade of installed modules, set upgrade_venv to True.
     '''
     venv_directory_ = venv_directory
     if "$HOME" in venv_directory_:
         venv_directory_ = (
             Path( venv_directory_.replace( "$HOME", '~' ) ).expanduser() )
 
-    stdout_ = None
-    stderr_ = None
-    return_code = 0
+    command_ = f". { venv_directory_ }/bin/activate"
+
+    if modules_to_install:
+        command_ += (
+            " && python3 -m pip install"
+            f"{ ' --upgrade' if upgrade_venv else '' } "
+            f"{ ' '.join( modules_to_install ) }" )
+
+    if command:
+        command_ = f"{ command_ } && { command }"
 
     if not Path( venv_directory_ ).is_dir():
-        command_ = f"python3 -m venv { venv_directory }"
+        command_ = f"python3 -m venv { venv_directory_ } && { command_ }"
 
-        print( f"\n\nExecuting command:\n\t{ command_ }\n\n" )
-
-        stdout_, stderr_, return_code = (
-            indicatorbase.IndicatorBase.process_run(
-                command_ ) )
-
-    if return_code == 0:
-        command_ = f". { venv_directory }/bin/activate"
-
-        if modules_to_install:
-            command_ += f" && python3 -m pip install { ' '.join( modules_to_install ) }"
-
-        if command:
-            command_ += f" && { command }"
-
-        print( f"\n\nExecuting command:\n\t{ command_ }\n\n" )
-
-        stdout_, stderr_, return_code = (
-            indicatorbase.IndicatorBase.process_run(
-                command_ ) )
+    print( f"\n\nExecuting command:\n\t{ command_ }\n\n" )
+    stdout_, stderr_, return_code = (
+        indicatorbase.IndicatorBase.process_run(
+            command_ ) )
 
     return stdout_, stderr_, return_code
 
@@ -203,22 +197,34 @@ def print_stdout_stderr_return_code(
 
 
 def get_parser(
-    description ):
+    description,
+    arg_upgrade_venv = False ):
     '''
     Create an argument parser:
-        The program name is without the .py extension.
+        The program name is the source file name without the .py extension.
         The usage includes the -m parameter for module.
-    '''
 
-    # The module (file) name, without the .py extension.
+    If arg_upgrade_venv is True, the optional argument --upgrade-venv will be
+    added to the argument parser (a boolean with default value of True).
+    If the caller subsequently calls python_run(), the value of --upgrade-venv
+    can be passed as the value for the parameter upgrade_venv.
+    '''
     module = sys.argv[ 0 ].split( '/' )[ -1 ].split( '.' )[ 0 ]
 
-    return (
+    parser = (
         argparse.ArgumentParser(
             prog = module,
             usage = f"python3 -m { module } [options]",
             description = description,
             formatter_class = argparse.ArgumentDefaultsHelpFormatter ) )
+
+    if arg_upgrade_venv:
+        parser.add_argument(
+            "--upgrade-venv",
+            action = "store_true",
+            help = "If present, the venv's modules will be upgraded." )
+
+    return parser
 
 
 def get_pyprojectbase_toml_config():

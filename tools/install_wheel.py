@@ -29,10 +29,11 @@ from . import utils
 if __name__ == "__main__":
     parser = (
         utils.get_parser(
-            f"Install a Python3 wheel for one or more indicators at "
-            f"{ utils.RELEASE_DIRECTORY }, into a Python3 virtual environment "
-            f"at { utils.VENV_INSTALL } and copy across the .desktop, run "
-            "script and icons." ) )
+            f"Install a Python3 wheel for one or more indicators from "
+            f"{ utils.RELEASE_DIRECTORY } into the Python3 virtual environment "
+            f"{ utils.VENV_INSTALL } and copy across the .desktop, run script "
+            "and icons.",
+            arg_upgrade_venv = True ) )
 
     parser.add_argument(
         "indicators",
@@ -41,22 +42,33 @@ if __name__ == "__main__":
 
     arguments = parser.parse_args()
 
-    for indicator in arguments.indicators:
-        command = (
-            f"python3 -m pip install --ignore-installed "
-            f"$(ls -d { utils.RELEASE_DIRECTORY }/wheel/dist_{ indicator }/{ indicator }*.whl | head -1) && "
-            f"$(ls -d { utils.VENV_INSTALL }/lib/python3.* | head -1)/"
-            f"site-packages/{ indicator }/platform/linux/install.sh "
-            f"{ utils.VENV_INSTALL }" )
+    modules_to_install = [
+        "build",
+        "polib",
+        utils.get_pygobject(),
+        "setuptools",
+        "readme_renderer[md]" ]
 
-        modules_to_install = [
-            utils.get_pygobject() ]
+    result = (
+        utils.python_run(
+            None,
+            utils.VENV_BUILD,
+            *modules_to_install,
+            upgrade_venv = arguments.upgrade_venv ) )
 
-        stdout_, stderr_, return_code = (
-            utils.python_run(
-                command,
-                utils.VENV_INSTALL,
-                *modules_to_install ) )
+    if utils.print_stdout_stderr_return_code( *result ):
+        for indicator in arguments.indicators:
+            command = (
+                f"python3 -m pip install --ignore-installed "
+                f"$(ls -d { utils.RELEASE_DIRECTORY }/wheel/dist_{ indicator }/{ indicator }*.whl | head -1) && "
+                f"$(ls -d { utils.VENV_INSTALL }/lib/python3.* | head -1)/"
+                f"site-packages/{ indicator }/platform/linux/install.sh "
+                f"{ utils.VENV_INSTALL }" )
 
-        if not utils.print_stdout_stderr_return_code( stdout_, stderr_, return_code ):
-            break
+            stdout_, stderr_, return_code = (
+                utils.python_run(
+                    command,
+                    utils.VENV_INSTALL ) )
+
+            if not utils.print_stdout_stderr_return_code( stdout_, stderr_, return_code ):
+                break
