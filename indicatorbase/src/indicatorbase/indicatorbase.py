@@ -3852,4 +3852,3 @@ class TruncatedFileHandler( logging.handlers.RotatingFileHandler ):
         Path( self.baseFilename ).unlink( missing_ok = True )
         self.mode = 'a'
         self.stream = self._open()
-       
