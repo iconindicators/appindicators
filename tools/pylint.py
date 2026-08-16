@@ -31,18 +31,17 @@ if __name__ == "__main__":
         ".git",
         ".settings",
         "__pycache__",
+        "astroskyfield.py",
         "release",
         "venv_build",
-        "venv_run",
-        "astroskyfield.py" ]
+        "venv_run" ]
 
-    # Ignore the indocatorbase.py symbolic links.
+    # Ignore indicatorbase.py symbolic links.
     ignore_paths = [
         f".*/{ file.relative_to( Path.cwd() ) }"
         for file in Path.cwd().rglob( "indicatorbase.py" )
-        if file.is_file() and file.is_symlink( ) ]
+        if file.is_file() and file.is_symlink() ]
 
-    # Re-enable any check by commenting out the appropriate line.
     pylint_disabled_checks = (
         "--disable=attribute-defined-outside-init "
         "--disable=fixme "
@@ -74,13 +73,9 @@ if __name__ == "__main__":
     command_sort = (
         "sort --output=pylint.txt -t ':' --key=4,4 --key=1,1 --key=2,2n pylint.txt" )
 
-    command = (
-        f"{ command_pylint } ; " # Must be ; not && otherwise will stop.
-        f"{ command_sort }" )
-
     result = (
         utils.python_run(
-            command,
+            f"{ command_pylint } ; { command_sort }", # Must be ; not && otherwise will stop.
             utils.VENV_RUN,
             "pylint",
             upgrade_venv = True ) )
