@@ -39,7 +39,9 @@ Additional indicators may be appended to the above command.
 
 The `tag` argument is the tag value (say 1.0) created at the time a release is created on `GitHub`. When building a wheel for testing/development purposes, the tag value is irrelevant. However, when building wheels for a release, the tag value must match that of the intended release.
 
-The argument `--no-isolation` may be added which will allow the build to take place without the need for internet access.
+The argument `--no-isolation` may be added; the build will take place without the need for internet access.
+
+The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
 ---
 
@@ -54,6 +56,8 @@ To run `indicatortest`:
 ```
 
 The virtual environment `venv_run` will be created. Any `Python3` modules required to run the indicator will be installed, but will not be updated on subsequent calls (allows subsequent runs without internet access).
+
+The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
 If the indicator has not previously been installed to `$HOME/.local/venv_indicators`, the icon and locale will be absent.
 
@@ -85,6 +89,8 @@ To install a `.whl` for `indicatortest` located in `release/wheel/dist_indicator
 The `.whl` will be installed into a virtual environment at `$HOME/.local/venv_indicators`.
 
 Additional indicators may be appended to the above command.
+
+The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
 ---
 
@@ -144,6 +150,7 @@ The `README.md` for the `GitHub` main landing page is created by the script `too
 ```
   python3 -m tools.build_readme
 ```
+The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
 The `README.md` must be committed after it is updated.
 
@@ -158,6 +165,8 @@ To run `Pylint` over the entire project:
 ```
 
 Produces `pylint.txt` in the project root.
+
+The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
 Several checks have been disabled; re-enable by editing the script.
 
@@ -268,6 +277,8 @@ References:
 ```
   python3 -m tools.markdown_to_html CONTRIBUTING.md
 ```
+
+The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
 Any `markdown` document may be converted to `html` using the same script.
 
