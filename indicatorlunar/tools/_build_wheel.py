@@ -97,7 +97,8 @@ def _create_ephemeris_planets():
             utils.python_run(
                 command,
                 utils.VENV_BUILD,
-                "jplephem" ) )
+                "jplephem",
+                upgrade_venv = True ) )
 
         if return_code:
             message = f"{ stderr_ } :: { return_code }"
