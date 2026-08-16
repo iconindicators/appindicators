@@ -146,7 +146,7 @@ def python_run(
     executed (when all modules are already present) without having to wait for
     a timeout.
 
-    If force the upgrade of installed modules, set upgrade_venv to True.
+    To force the upgrade of installed modules, set upgrade_venv to True.
     '''
     venv_directory_ = venv_directory
     if "$HOME" in venv_directory_:
