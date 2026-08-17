@@ -67,8 +67,9 @@ class IndicatorScriptRunner( IndicatorBase ):
     COLUMN_MODEL_BACKGROUND = 6
     COLUMN_MODEL_TERMINAL = 7
     COLUMN_MODEL_DEFAULT_HIDDEN = 8
-    COLUMN_MODEL_INTERVAL = 9
-    COLUMN_MODEL_FORCE_UPDATE = 10
+    COLUMN_MODEL_SCRIPT_HIDDEN = 9
+    COLUMN_MODEL_INTERVAL = 10
+    COLUMN_MODEL_FORCE_UPDATE = 11
 
     COLUMN_VIEW_SCRIPTS_ALL_GROUP = 0 # Group name or None.
     COLUMN_VIEW_SCRIPTS_ALL_NAME = 1 # Script name.
@@ -76,8 +77,9 @@ class IndicatorScriptRunner( IndicatorBase ):
     COLUMN_VIEW_SCRIPTS_ALL_NOTIFICATION = 3 # Tick symbol or None.
     COLUMN_VIEW_SCRIPTS_ALL_BACKGROUND = 4 # Tick symbol or None.
     COLUMN_VIEW_SCRIPTS_ALL_TERMINAL = 5 # Tick symbol or None.
-    COLUMN_VIEW_SCRIPTS_ALL_INTERVAL = 6 # Numeric amount as a string.
-    COLUMN_VIEW_SCRIPTS_ALL_FORCE_UPDATE = 7 # Tick symbol or None.
+    COLUMN_VIEW_SCRIPTS_ALL_SCRIPT_HIDDEN = 6 # Tick symbol or None.
+    COLUMN_VIEW_SCRIPTS_ALL_INTERVAL = 7 # Numeric amount as a string.
+    COLUMN_VIEW_SCRIPTS_ALL_FORCE_UPDATE = 8 # Tick symbol or None.
 
     COLUMN_VIEW_SCRIPTS_BACKGROUND_GROUP = 0 # Group name or None.
     COLUMN_VIEW_SCRIPTS_BACKGROUND_NAME = 1 # Script name.
@@ -100,6 +102,7 @@ class IndicatorScriptRunner( IndicatorBase ):
     # Non-background scripts
     JSON_TERMINAL_OPEN = 5
     JSON_DEFAULT = 6
+    JSON_HIDDEN = 7
 
 
     def __init__( self ):
@@ -146,15 +149,22 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         if self.show_scripts_in_submenus:
             scripts_by_group = (
-                self.get_scripts_by_group( self.scripts, True, False ) )
+                self.get_scripts_by_group(
+                    self.scripts,
+                    True,
+                    False,
+                    True ) )
 
             for group in sorted( scripts_by_group.keys(), key = str.lower ):
                 submenu = Gtk.Menu()
                 self.create_and_append_menuitem(
-                    menu, group ).set_submenu( submenu )
+                    menu,
+                    group ).set_submenu( submenu )
 
                 self._add_scripts_to_menu(
-                    scripts_by_group[ group ], submenu, indent = ( 1, 0 ) )
+                    scripts_by_group[ group ],
+                    submenu,
+                    indent = ( 1, 0 ) )
 
         else:
             if self.hide_groups:
@@ -166,16 +176,24 @@ class IndicatorScriptRunner( IndicatorBase ):
                 for script in sorted_scripts_by_name:
                     if isinstance( script, NonBackground ):
                         self._add_scripts_to_menu(
-                            [ script ], menu, indent = ( 0, 0 ) )
+                            [ script ],
+                            menu,
+                            indent = ( 0, 0 ) )
 
             else:
                 scripts_by_group = (
-                    self.get_scripts_by_group( self.scripts, True, False ) )
+                    self.get_scripts_by_group(
+                        self.scripts,
+                        True,
+                        False,
+                        True ) )
 
                 for group in sorted( scripts_by_group.keys(), key = str.lower ):
                     self.create_and_append_menuitem( menu, group )
                     self._add_scripts_to_menu(
-                        scripts_by_group[ group ], menu, indent = ( 1, 1 ) )
+                        scripts_by_group[ group ],
+                        menu,
+                        indent = ( 1, 1 ) )
 
 
     def _add_scripts_to_menu(
@@ -429,6 +447,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                     _( "Notification" ),
                     _( "Background" ),
                     _( "Terminal" ),
+                    _( "Hidden" ),
                     _( "Interval" ),
                     _( "Force Update" ) ),
                 (
@@ -459,6 +478,10 @@ class IndicatorScriptRunner( IndicatorBase ):
                     (
                         Gtk.CellRendererText(),
                         "text",
+                        IndicatorScriptRunner.COLUMN_MODEL_SCRIPT_HIDDEN ),
+                    (
+                        Gtk.CellRendererText(),
+                        "text",
                         IndicatorScriptRunner.COLUMN_MODEL_INTERVAL ),
                     (
                         Gtk.CellRendererText(),
@@ -477,6 +500,9 @@ class IndicatorScriptRunner( IndicatorBase ):
                     (
                         0.5,
                         IndicatorScriptRunner.COLUMN_VIEW_SCRIPTS_ALL_TERMINAL ),
+                    (
+                        0.5,
+                        IndicatorScriptRunner.COLUMN_VIEW_SCRIPTS_ALL_SCRIPT_HIDDEN ),
                     (
                         0.5,
                         IndicatorScriptRunner.COLUMN_VIEW_SCRIPTS_ALL_INTERVAL ),
@@ -596,7 +622,7 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         radio_show_scripts_indented.connect(
             "toggled",
-            self.on_radio_or_checkbox,
+            self.on_radio_or_check_button,
             True,
             hide_groups_checkbutton )
 
@@ -694,7 +720,7 @@ class IndicatorScriptRunner( IndicatorBase ):
         # General settings.
         grid = self.create_grid()
 
-        autostart_checkbox, delay_spinner, latest_version_checkbox, box = (
+        autostart_checkbutton, delay_spinner, latest_version_checkbutton, box = (
             self.create_preferences_common_widgets() )
 
         grid.attach( box, 0, 0, 1, 1 )
@@ -765,7 +791,10 @@ class IndicatorScriptRunner( IndicatorBase ):
                                 self.SYMBOL_TICK,
                                 row[ IndicatorScriptRunner.COLUMN_MODEL_DEFAULT_HIDDEN ]
                                 ==
-                                "True" ) )
+                                "True",
+                                row[ IndicatorScriptRunner.COLUMN_MODEL_SCRIPT_HIDDEN ]
+                                ==
+                                self.SYMBOL_TICK ) )
 
                     self.scripts.append( script )
                     iter_scripts = treestore.iter_next( iter_scripts )
@@ -779,9 +808,9 @@ class IndicatorScriptRunner( IndicatorBase ):
             self.indicator_text_separator = indicator_text_separator_entry.get_text()
 
             self.set_preferences_common_attributes(
-                autostart_checkbox.get_active(),
+                autostart_checkbutton.get_active(),
                 delay_spinner.get_value_as_int(),
-                latest_version_checkbox.get_active() )
+                latest_version_checkbutton.get_active() )
 
             # Reset all background scripts; could/should try and determine which
             # script changed and only reset those...just brute force reset all!
@@ -804,10 +833,10 @@ class IndicatorScriptRunner( IndicatorBase ):
         #   script command
         #   script default
         # which are not displayed, but used programmatically.
-        treestore = Gtk.TreeStore( str, str, str, str, str, str, str, str, str, str, str )
+        treestore = Gtk.TreeStore( str, str, str, str, str, str, str, str, str, str, str, str )
         scripts_by_group = self.get_scripts_by_group( scripts )
         for group, scripts_ in scripts_by_group.items():
-            row = [ group, group, None, None, None, None, None, None, None, None, None ]
+            row = [ group, group, None, None, None, None, None, None, None, None, None, None ]
             parent = treestore.append( None, row )
             for script in scripts_:
                 row = [
@@ -828,6 +857,11 @@ class IndicatorScriptRunner( IndicatorBase ):
                     ),
                     None if isinstance( script, Background )
                     else str( script.get_default() ),
+                    self.SYMBOL_DASH if isinstance( script, Background )
+                    else (
+                        self.SYMBOL_TICK if script.get_hidden()
+                        else None
+                    ),
                     str( script.get_interval_in_minutes() )
                     if isinstance( script, Background )
                     else self.SYMBOL_DASH,
@@ -1072,7 +1106,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                     group_entry.grab_focus()
                     continue
 
-                row = [ group_, group_, None, None, None, None, None, None, None, None, None ]
+                row = [ group_, group_, None, None, None, None, None, None, None, None, None, None ]
                 parent = model.append( None, row )
                 iter_scripts = model.iter_children( iter_group )
                 while iter_scripts:
@@ -1113,7 +1147,9 @@ class IndicatorScriptRunner( IndicatorBase ):
         row = 0
         if not do_the_copy:
             grid.attach(
-                Gtk.Label.new( _( "A script with the same group/name already exists;\nchoose a new group and/or name for the restored script:" ) ),
+                Gtk.Label.new( _(
+                    "A script with the same group/name already exists;\n"
+                    "choose a new group and/or name for the restored script:" ) ),
                 0, row, 1, 1 )
 
             row += 1
@@ -1177,7 +1213,7 @@ class IndicatorScriptRunner( IndicatorBase ):
 
                 if do_the_copy:
                     if group_ not in groups:
-                        row = [ group_, group_, None, None, None, None, None, None, None, None, None ]
+                        row = [ group_, group_, None, None, None, None, None, None, None, None, None, None ]
                         parent = model.append( None, row )
 
                     else:
@@ -1455,7 +1491,7 @@ class IndicatorScriptRunner( IndicatorBase ):
 
             if group is not None:
                 if group not in groups:
-                    row = [ group, group, None, None, None, None, None, None, None, None, None ]
+                    row = [ group, group, None, None, None, None, None, None, None, None, None, None ]
                     parent = treeview.get_model().append( None, row )
 
                 else:
@@ -1481,6 +1517,9 @@ class IndicatorScriptRunner( IndicatorBase ):
                     model.get_value(
                         iter_,
                         IndicatorScriptRunner.COLUMN_MODEL_DEFAULT_HIDDEN ),
+                    model.get_value(
+                        iter_,
+                        IndicatorScriptRunner.COLUMN_MODEL_SCRIPT_HIDDEN ),
                     model.get_value(
                         iter_,
                         IndicatorScriptRunner.COLUMN_MODEL_INTERVAL ),
@@ -1808,6 +1847,29 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         active = False
         if not add:
+            if not is_background:
+                hidden = (
+                    model.get_value(
+                        iter_script,
+                        IndicatorScriptRunner.COLUMN_MODEL_SCRIPT_HIDDEN ) )
+
+                active = hidden == self.SYMBOL_TICK
+
+        hidden_checkbutton = (
+            self.create_checkbutton(
+                _( "Hide script" ),
+                tooltip_text = _(
+                    "Do not display the script in the menu.\n\n" +
+                    "A script which is hidden cannot be\n" +
+                    "simultaneously set to default." ),
+                sensitive = not is_background,
+                margin_left = self.INDENT_WIDGET_LEFT,
+                active = active ) )
+
+        grid.attach( hidden_checkbutton, 0, 18, 1, 1 )
+
+        active = False
+        if not add:
             if is_background:
                 active = False
 
@@ -1826,15 +1888,28 @@ class IndicatorScriptRunner( IndicatorBase ):
                     "One script may be set as default\n" +
                     "which is run on a middle mouse\n" +
                     "click of the indicator icon.\n\n" +
-                    "Not supported on all desktops." ),
+                    "Not supported on all desktops.\n" +
+                    "A script set to default cannot\n"
+                    "be simultaneously set to hidden." ),
                 sensitive = not is_background,
                 margin_left = self.INDENT_WIDGET_LEFT,
                 active = active ) )
 
-        grid.attach( default_script_checkbutton, 0, 18, 1, 1 )
+        grid.attach( default_script_checkbutton, 0, 19, 1, 1 )
+
+        # Cannot have a script hidden and also default.
+        hidden_checkbutton.connect(
+            "toggled",
+            self.on_checkbutton_toggled,
+            default_script_checkbutton )
+
+        default_script_checkbutton.connect(
+            "toggled",
+            self.on_checkbutton_toggled,
+            hidden_checkbutton )
 
         grid.attach(
-            Gtk.Separator.new( Gtk.Orientation.VERTICAL ), 1, 16, 1, 3 )
+            Gtk.Separator.new( Gtk.Orientation.VERTICAL ), 1, 16, 1, 4 )
 
         script_background_radio = (
             self.create_radiobutton(
@@ -1903,31 +1978,33 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         script_non_background_radio.connect(
             "toggled",
-            self.on_radio_or_checkbox,
+            self.on_radio_or_check_button,
             True,
             terminal_checkbutton,
-            default_script_checkbutton )
+            default_script_checkbutton,
+            hidden_checkbutton )
 
         script_non_background_radio.connect(
             "toggled",
-            self.on_radio_or_checkbox,
+            self.on_radio_or_check_button,
             False,
             label_and_interval_spinner_box,
             force_update_checkbutton )
 
         script_background_radio.connect(
             "toggled",
-            self.on_radio_or_checkbox,
+            self.on_radio_or_check_button,
             True,
             label_and_interval_spinner_box,
             force_update_checkbutton )
 
         script_background_radio.connect(
             "toggled",
-            self.on_radio_or_checkbox,
+            self.on_radio_or_check_button,
             False,
             terminal_checkbutton,
-            default_script_checkbutton )
+            default_script_checkbutton,
+            hidden_checkbutton )
 
         dialog = (
             self.create_dialog(
@@ -2035,7 +2112,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                     model.foreach( remove_default )
 
                 if group_ not in groups:
-                    row = [ group_, group_, None, None, None, None, None, None, None, None, None ]
+                    row = [ group_, group_, None, None, None, None, None, None, None, None, None, None ]
                     parent = model.append( None, row )
 
                 else:
@@ -2059,6 +2136,11 @@ class IndicatorScriptRunner( IndicatorBase ):
                     ),
                     self.SYMBOL_DASH if script_background_radio.get_active()
                     else str( default_script_checkbutton.get_active() ),
+                    self.SYMBOL_DASH if script_background_radio.get_active()
+                    else (
+                        self.SYMBOL_TICK if hidden_checkbutton.get_active()
+                        else None
+                    ),
                     str( interval_spinner.get_value_as_int() )
                     if script_background_radio.get_active()
                     else self.SYMBOL_DASH,
@@ -2073,6 +2155,20 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         dialog.destroy()
         return iter_select, old_tag_new_tag_pairs
+
+
+    def on_checkbutton_toggled(
+        self,
+        checkbutton_source,
+        checkbutton_other ):
+        '''
+        Cannot have a non-background script which is default and hidden,
+        because a default script requires a menuitem.
+
+        If the default checkbutton is checked, uncheck the hidden checkbutton
+        and vice versa.
+        '''
+        checkbutton_other.set_active( not checkbutton_source.get_active() )
 
 
     def _get_iter_to_group(
@@ -2132,22 +2228,21 @@ class IndicatorScriptRunner( IndicatorBase ):
         self,
         scripts,
         non_background = True,
-        background = True ):
+        background = True,
+        exclude_hidden = False ):
         '''
         Returns a dictionary of all scripts, keyed by group.
         '''
         scripts_by_group = { }
         for script in scripts:
-            script_is_non_background_and_want_non_background = (
-                non_background and isinstance( script, NonBackground ) )
+            want_script = False
+            if isinstance( script, NonBackground ) and non_background:
+                want_script = True
+                if script.get_hidden() and exclude_hidden:
+                    want_script = False
 
-            script_is_background_and_want_background = (
-                background and isinstance( script, Background ) )
-
-            want_script = (
-                script_is_non_background_and_want_non_background
-                or
-                script_is_background_and_want_background )
+            elif isinstance( script, Background ) and background:
+                want_script = True
 
             if want_script:
                 if script.get_group() not in scripts_by_group:
@@ -2231,7 +2326,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                 "Network",
                 "Ping Google",
                 "ping -c 3 www.google.com",
-                False, False, False, False ) )
+                False, False, False, False, False ) )
 
         notify_send = "notify-send -i " + self.get_icon_name() + " "
         example_scripts.append(
@@ -2241,7 +2336,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                 notify_send +
                 "\"Public IP address:\" " +
                 "\"$( wget https://ipinfo.io/ip -qO - )\"",
-                False, False, False, False ) )
+                False, False, False, False, False ) )
 
         example_scripts.append(
             NonBackground(
@@ -2250,7 +2345,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                 "if wget -qO /dev/null http://google.com > /dev/null; " +
                 "then " + notify_send + "\"Internet is UP\"; " +
                 "else " + notify_send + "\"Internet is DOWN\"; fi",
-                False, False, False, True ) )
+                False, False, False, True, False ) )
 
         usage_ram = "$( free | grep Mem | awk \'\\'' { printf \"%.0f\", $3/$2*100 } \'\\'' )"
         usage_hdd = "$( df -h | grep sda2 | awk \'\\'' { print $5 } \'\\'' )"
@@ -2261,7 +2356,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                 notify_send +
                 "\"System Usage:\" " +
                 f"\"RAM { usage_ram }%   HDD (sda2) { usage_hdd }\"",
-                False, False, False, False ) )
+                False, False, False, False, False ) )
 
         example_scripts.append(
             NonBackground(
@@ -2271,7 +2366,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                 "sudo apt-get -y dist-upgrade && " +
                 "sudo apt-get autoclean && " +
                 "sudo apt-get -y autoremove",
-                True, True, True, False ) )
+                True, True, True, False, False ) )
 
         # Example background scripts.
         example_scripts.append(
@@ -2314,6 +2409,19 @@ class IndicatorScriptRunner( IndicatorBase ):
         return example_scripts
 
 
+    def _upgrade_1_0_29(
+        self,
+        scripts_non_background ):
+        '''
+        The 'hidden' property was added to non-background scripts in version
+        1.0.29, so upgrade earlier versions.
+        '''
+        for script in scripts_non_background:
+            script.append( False )
+
+        self.request_save_config( 1 )
+
+
     def load_config(
         self,
         config ):
@@ -2343,6 +2451,12 @@ class IndicatorScriptRunner( IndicatorBase ):
         scripts_non_background = (
             config.get( self.CONFIG_SCRIPTS_NON_BACKGROUND, [ ] ) )
 
+        version_from_config = (
+            self.versiontuple( self.get_version_from_config( config ) ) )
+
+        if version_from_config < self.versiontuple( "1.0.29" ):
+            self._upgrade_1_0_29( scripts_non_background )
+
         for script in scripts_non_background:
             skript = (
                 NonBackground(
@@ -2352,7 +2466,8 @@ class IndicatorScriptRunner( IndicatorBase ):
                     bool( script[ IndicatorScriptRunner.JSON_PLAY_SOUND ] ),
                     bool( script[ IndicatorScriptRunner.JSON_SHOW_NOTIFICATION ] ),
                     bool( script[ IndicatorScriptRunner.JSON_TERMINAL_OPEN ] ),
-                    bool( script[ IndicatorScriptRunner.JSON_DEFAULT ] ) ) )
+                    bool( script[ IndicatorScriptRunner.JSON_DEFAULT ] ),
+                    bool( script[ IndicatorScriptRunner.JSON_HIDDEN ] ) ) )
 
             self.scripts.append( skript )
 
@@ -2383,7 +2498,10 @@ class IndicatorScriptRunner( IndicatorBase ):
             self.scripts = self._get_sample_scripts()
 
             self.indicator_text = (
-                " [Network::Internet Down][System::Usage RAM][System::Usage HDD (sda2)][System::Battery Level Warning]" )
+                " [Network::Internet Down]"
+                "[System::Usage RAM]"
+                "[System::Usage HDD (sda2)]"
+                "[System::Battery Level Warning]" )
 
             self.request_save_config( 1 )
 
@@ -2415,7 +2533,8 @@ class IndicatorScriptRunner( IndicatorBase ):
                     script.get_play_sound(),
                     script.get_show_notification(),
                     script.get_terminal_open(),
-                    script.get_default() ] )
+                    script.get_default(),
+                    script.get_hidden() ] )
 
         return {
             IndicatorScriptRunner.CONFIG_HIDE_GROUPS:

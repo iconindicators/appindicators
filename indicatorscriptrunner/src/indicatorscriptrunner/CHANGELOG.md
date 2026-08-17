@@ -1,5 +1,10 @@
 # Indicator Script Runner changelog
 
+## v1.0.29 (2026-08-14)
+
+- Non-background scripts may be marked as hidden which will hide the script from the menu.
+
+
 ## v1.0.28 (2026-06-18)
 
 - Added a Restore button to Preferences allowing a user to select any of the sample scripts and restore back into the user's scripts.

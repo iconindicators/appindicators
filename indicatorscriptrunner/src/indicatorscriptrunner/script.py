@@ -238,7 +238,8 @@ class NonBackground( Info ):
         play_sound,
         show_notification,
         terminal_open,
-        default ):
+        default,
+        hidden ):
         '''
         Group to which a script belongs.
         Name of script.
@@ -248,12 +249,14 @@ class NonBackground( Info ):
         True leaves the terminal open on completion of script/command execution.
         True if the script is the default; only one non-background script can
         be default.
+        True if the script should be hidden from the menu.
         '''
         super().__init__(
             group, name, command, play_sound, show_notification )
 
         self.terminal_open = terminal_open
         self.default = default
+        self.hidden = hidden
 
 
     def get_terminal_open( self ):
@@ -271,6 +274,13 @@ class NonBackground( Info ):
         return self.default
 
 
+    def get_hidden( self ):
+        '''
+        Returns True if this script is hidden; False otherwise.
+        '''
+        return self.hidden
+
+
     def __eq__(
         self,
         other ):
@@ -282,7 +292,9 @@ class NonBackground( Info ):
             and
             self.get_terminal_open() == other.get_terminal_open()
             and
-            self.get_default() == other.get_default() )
+            self.get_default() == other.get_default()
+            and
+            self.get_hidden() == other.get_hidden() )
 
 
     def __str__( self ):
@@ -291,7 +303,9 @@ class NonBackground( Info ):
             +
             str( self.terminal_open ) + " | "
             +
-            str( self.default ) )
+            str( self.default ) + " | "
+            +
+            str( self.hidden ) )
 
 
     def __repr__( self ):
