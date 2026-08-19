@@ -2354,7 +2354,7 @@ class IndicatorLunar( IndicatorBase ):
                 _(
                     "Check a planet to display in the menu.\n\n" +
                     "Click the header of the first column\n" +
-                    "to toggle all checkboxes." ),
+                    "to toggle all checkbuttons." ),
                 natural_body_model_column_hide_show,
                 natural_body_model_column_translated_name,
                 natural_body_view_column_hide_show ) )
@@ -2376,7 +2376,7 @@ class IndicatorLunar( IndicatorBase ):
             _(
                 "Check a minor planet to display in the menu.\n\n" +
                 "Click the header of the first column\n" +
-                "to toggle all checkboxes." )
+                "to toggle all checkbuttons." )
                 if minor_planet_data_available else _(
                 "Minor planet data is unavailable;\n" +
                 "the source could not be reached,\n" +
@@ -2407,7 +2407,7 @@ class IndicatorLunar( IndicatorBase ):
                 _(
                     "Check a comet to display in the menu.\n\n" +
                     "Click the header of the first column\n" +
-                    "to toggle all checkboxes." )
+                    "to toggle all checkbuttons." )
                     if self.comet_orbital_element_data else _(
                     "Comet data is unavailable; the source\n" +
                     "could not be reached, or no data was\n" +
@@ -2436,7 +2436,7 @@ class IndicatorLunar( IndicatorBase ):
                 _(
                     "Check a star to display in the menu.\n\n" +
                     "Click the header of the first column\n" +
-                    "to toggle all checkboxes." ),
+                    "to toggle all checkbuttons." ),
                 natural_body_model_column_hide_show,
                 natural_body_model_column_translated_name,
                 natural_body_view_column_hide_show ) )
@@ -2483,7 +2483,7 @@ class IndicatorLunar( IndicatorBase ):
                   _( "International Designator" ) ),
                 (
                     (
-                        self.create_cell_renderer_toggle_for_checkbox_within_treeview(
+                        self.create_cell_renderer_toggle_for_checkbutton_within_treeview(
                             satellite_store,
                             satellite_model_column_hide_show ),
                         "active",
@@ -2515,7 +2515,7 @@ class IndicatorLunar( IndicatorBase ):
                 tooltip_text = _(
                     "Check a satellite to display in the menu.\n\n" +
                     "Click the header of the first column\n" +
-                    "to toggle all checkboxes." )
+                    "to toggle all checkbuttons." )
                     if self.satellite_general_perturbation_data else _(
                     "Satellite data is unavailable;\n" +
                     "the source could not be reached,\n" +
@@ -3141,7 +3141,7 @@ class IndicatorLunar( IndicatorBase ):
                     title, ),
                 (
                     (
-                        self.create_cell_renderer_toggle_for_checkbox_within_treeview(
+                        self.create_cell_renderer_toggle_for_checkbutton_within_treeview(
                             treemodel,
                             natural_body_model_column_hide_show ),
                         "active",

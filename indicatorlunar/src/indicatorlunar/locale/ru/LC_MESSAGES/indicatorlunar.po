@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorlunar 1.0.104\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-07-29 17:00+1000\n"
+"POT-Creation-Date: 2026-08-20 08:39+1000\n"
 "PO-Revision-Date: 2025-07-25 15:40+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -1440,11 +1440,12 @@ msgid "Menu"
 msgstr "Меню"
 
 #: indicatorlunar.py:2355
+#, fuzzy
 msgid ""
 "Check a planet to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 "Отметьте планеты, отображаемые в меню.\n"
 "\n"
@@ -1452,11 +1453,12 @@ msgstr ""
 "включит все отметки."
 
 #: indicatorlunar.py:2377
+#, fuzzy
 msgid ""
 "Check a minor planet to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 "Отметьте малые планеты, отображаемые в меню.\n"
 "\n"
@@ -1476,11 +1478,12 @@ msgstr ""
 "превышает заданную."
 
 #: indicatorlunar.py:2408
+#, fuzzy
 msgid ""
 "Check a comet to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 "Отметьте кометы, отображаемые в меню.\n"
 "\n"
@@ -1500,11 +1503,12 @@ msgstr ""
 "всех объектов превышает заданную."
 
 #: indicatorlunar.py:2437
+#, fuzzy
 msgid ""
 "Check a star to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 "Отметьте звёзды, отображаемые в меню.\n"
 "\n"
@@ -1528,11 +1532,12 @@ msgid "International Designator"
 msgstr "Международное обозначение"
 
 #: indicatorlunar.py:2516
+#, fuzzy
 msgid ""
 "Check a satellite to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 "Отметьте спутники, отображаемые в меню.\n"
 "\n"

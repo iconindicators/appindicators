@@ -734,7 +734,7 @@ class IndicatorVirtualBox( IndicatorBase ):
         groups_exist = self._add_items_to_store( treestore, None, items )
 
         renderer_autostart = (
-            self.create_cell_renderer_toggle_for_checkbox_within_treeview(
+            self.create_cell_renderer_toggle_for_checkbutton_within_treeview(
                 treestore,
                 IndicatorVirtualBox.COLUMN_AUTOSTART ) )
 

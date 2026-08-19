@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorlunar 1.0.104\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-07-29 17:00+1000\n"
+"POT-Creation-Date: 2026-08-20 08:39+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1404,7 +1404,7 @@ msgid ""
 "Check a planet to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 
 #: indicatorlunar.py:2377
@@ -1412,7 +1412,7 @@ msgid ""
 "Check a minor planet to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 
 #: indicatorlunar.py:2381
@@ -1428,7 +1428,7 @@ msgid ""
 "Check a comet to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 
 #: indicatorlunar.py:2412
@@ -1444,7 +1444,7 @@ msgid ""
 "Check a star to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 
 #: indicatorlunar.py:2452
@@ -1468,7 +1468,7 @@ msgid ""
 "Check a satellite to display in the menu.\n"
 "\n"
 "Click the header of the first column\n"
-"to toggle all checkboxes."
+"to toggle all checkbuttons."
 msgstr ""
 
 #: indicatorlunar.py:2520
