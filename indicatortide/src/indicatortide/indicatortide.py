@@ -429,6 +429,7 @@ class IndicatorTide( IndicatorBase ):
         notebook = Gtk.Notebook()
         notebook.set_margin_bottom( self.INDENT_WIDGET_TOP )
 
+        # Countries and tide gauges.
         tide_gauge_name_entry = (
             self.create_entry(
                 TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ self.tide_gauge_name ],
@@ -473,14 +474,6 @@ class IndicatorTide( IndicatorBase ):
                     webview,
                     tide_gauge_name_entry ) ) )
 
-        countries_and_map = (
-            self.create_box(
-                (
-                    ( scrolledwindow_countries, True ),
-                    ( webview, True ) ),
-                    orientation = Gtk.Orientation.HORIZONTAL,
-                    homogeneous = True ) )
-
         tide_gauge = (
             self.create_box(
                 (
@@ -489,16 +482,13 @@ class IndicatorTide( IndicatorBase ):
                 orientation = Gtk.Orientation.HORIZONTAL,
                 homogeneous = False ) )
 
-        box = (
-            self.create_box(
-                (
-                    ( countries_and_map, True ),
-                    ( tide_gauge, False ) ),
-                margin_bottom = 10,
-                orientation = Gtk.Orientation.VERTICAL,
-                homogeneous = False ) )
+        grid = self.create_grid()
+        grid.set_column_homogeneous( True )
+        grid.attach( scrolledwindow_countries, 0, 0, 1, 1 )
+        grid.attach( webview, 1, 0, 2, 1 )
+        grid.attach( tide_gauge, 0, 1, 3, 1 )
 
-        notebook.append_page( box, Gtk.Label.new( _( "Tide Gauges" ) ) )
+        notebook.append_page( grid, Gtk.Label.new( _( "Tide Gauges" ) ) )
 
         # General options.
         grid = self.create_grid()
@@ -725,7 +715,7 @@ class IndicatorTide( IndicatorBase ):
             folium.Map(
                 location = [ latitude, longitude ],
                 zoom_start = 11,
-                tiles = "cartodb positron" ) )
+                tiles = "OpenStreetMap" ) )
 
         country_code = TIDE_GAUGE_NAME_TO_COUNTRY_CODE[ tide_gauge_name ]
         for tide_gauge_name_ in COUNTRY_CODE_TO_TIDE_GAUGE_NAMES[ country_code ]:

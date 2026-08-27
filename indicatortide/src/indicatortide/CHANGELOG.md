@@ -6,6 +6,7 @@
 - Changes to preferences:
   - Choosing a tide gauge is now done via the map.
   - All tide gauges for a given country are displayed on the map.
+  - Map uses OpenStreetMap (other providers now require an API key).
   - Improved readability of a tide gauge marker tooltip.
 
 
