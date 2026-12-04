@@ -1897,15 +1897,14 @@ class IndicatorScriptRunner( IndicatorBase ):
 
         grid.attach( default_script_checkbutton, 0, 19, 1, 1 )
 
-        # Cannot have a script hidden and also default.
         hidden_checkbutton.connect(
             "toggled",
-            self.on_checkbutton_toggled,
+            self.on_checkbuttons_hidden_and_default_toggled,
             default_script_checkbutton )
 
         default_script_checkbutton.connect(
             "toggled",
-            self.on_checkbutton_toggled,
+            self.on_checkbuttons_hidden_and_default_toggled,
             hidden_checkbutton )
 
         grid.attach(
@@ -2157,18 +2156,19 @@ class IndicatorScriptRunner( IndicatorBase ):
         return iter_select, old_tag_new_tag_pairs
 
 
-    def on_checkbutton_toggled(
+    def on_checkbuttons_hidden_and_default_toggled(
         self,
         checkbutton_source,
         checkbutton_other ):
         '''
-        Cannot have a non-background script which is default and hidden,
+        A non-background script cannot simultaneously be default and hidden,
         because a default script requires a menuitem.
 
         If the default checkbutton is checked, uncheck the hidden checkbutton
         and vice versa.
         '''
-        checkbutton_other.set_active( not checkbutton_source.get_active() )
+        if checkbutton_source.get_active():
+            checkbutton_other.set_active( False )
 
 
     def _get_iter_to_group(
