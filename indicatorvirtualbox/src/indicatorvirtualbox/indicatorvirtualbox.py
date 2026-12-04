@@ -44,6 +44,14 @@ class IndicatorVirtualBox( IndicatorBase ):
     # Used in the .desktop file.
     INDICATOR_CATEGORIES = "Categories=Utility"
 
+    COMMAND_ACTIVATE_WINDOW_BY_TITLE = (
+        "gdbus call --session "
+        "--dest org.gnome.Shell "
+        "--object-path /de/lucaswerkmeister/ActivateWindowByTitle "
+        "--method de.lucaswerkmeister.ActivateWindowByTitle.activateByPrefix" )
+    COMMAND_WLRCTL_TOPLEVEL_FOCUS = "wlrctl toplevel focus"
+    COMMAND_WLRCTL_TOPLEVEL_LIST = "wlrctl toplevel list"
+
     CONFIG_DELAY_BETWEEN_AUTO_START_IN_SECONDS = "delayBetweenAutoStartInSeconds"
     CONFIG_REFRESH_INTERVAL_IN_MINUTES = "refreshIntervalInMinutes"
     CONFIG_SHOW_SUBMENU = "showSubmenu"
@@ -380,7 +388,10 @@ class IndicatorVirtualBox( IndicatorBase ):
 
         elif self.is_session_type_wayland():
             if self.is_desktop_budgie():
-                all_windows = self.process_run( "wlrctl toplevel list" )[ 0 ]
+                all_windows = (
+                    self.process_run(
+                        IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_LIST )[ 0 ] )
+
                 for window in all_windows.splitlines():
                     window_information = window.split( ": " )
                     window_match = (
@@ -397,17 +408,15 @@ class IndicatorVirtualBox( IndicatorBase ):
                         # Therefore, show every match; hopefully in most cases
                         # there will only be one match.
                         self.process_run(
-                            f"wlrctl toplevel focus title:'{ window_information[ 1 ] }'" )
+                            f"{ IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_FOCUS }"
+                            f" title:'{ window_information[ 1 ] }'" )
 
                         found = True
 
             elif self.get_gnome_shell_version() > -1.0:
                 command = (
-                    "gdbus call --session "
-                    "--dest org.gnome.Shell "
-                    "--object-path /de/lucaswerkmeister/ActivateWindowByTitle "
-                    "--method de.lucaswerkmeister.ActivateWindowByTitle.activateByPrefix "
-                    f"'{ virtual_machine_name } '" )
+                    f"{ IndicatorVirtualBox.COMMAND_ACTIVATE_WINDOW_BY_TITLE }"
+                    f" '{ virtual_machine_name } '" )
 
                 # The additional space after the virtual machine name ensures
                 # that when looking for 'ABC', 'ABCD' is not included.  However,
@@ -553,33 +562,35 @@ class IndicatorVirtualBox( IndicatorBase ):
                 # It is possible to run multiple instances of the VirtualBox
                 # manager via the main application menu; only need to detect if
                 # an instance is running and if so, activate.
+                command = (
+                    f"{ IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_LIST }"
+                    " | grep 'VirtualBox Manager'" )
+
                 is_running = (
                     self.process_run(
-                        "wlrctl toplevel list | grep 'VirtualBox Manager'",
+                        command,
                         ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
 
                 if is_running:
-                    self.process_run( "wlrctl toplevel focus 'VirtualBox Manager'" )
+                    self.process_run( 
+                        f"{ IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_FOCUS }"
+                        " 'VirtualBox Manager'" )
 
                 else:
                     start_virtualbox_manager()
 
             elif self.get_gnome_shell_version() > -1.0:
                 command = (
-                    "gdbus call --session "
-                    "--dest org.gnome.Shell "
-                    "--object-path /de/lucaswerkmeister/ActivateWindowByTitle "
-                    "--method de.lucaswerkmeister.ActivateWindowByTitle.activateByPrefix" )
+                    f"{ IndicatorVirtualBox.COMMAND_ACTIVATE_WINDOW_BY_TITLE }"
+                    f" '{ virtual_box_manager_title_7 }'" )
 
-                result = (
-                    self.process_run(
-                        f"{ command } '{ virtual_box_manager_title_7 }'" )[ 0 ] )
-
+                result = self.process_run( command )[ 0 ]
                 if "false" in result:
-                    result = (
-                        self.process_run(
-                            f"{ command } '{ virtual_box_manager_title_6 }'" )[ 0 ] )
+                    command = (
+                        f"{ IndicatorVirtualBox.COMMAND_ACTIVATE_WINDOW_BY_TITLE }"
+                        f" '{ virtual_box_manager_title_6 }'" )
 
+                    result = self.process_run( command )[ 0 ]
                     if "false" in result:
                         start_virtualbox_manager()
 
