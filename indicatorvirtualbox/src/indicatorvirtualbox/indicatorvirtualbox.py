@@ -56,6 +56,7 @@ class IndicatorVirtualBox( IndicatorBase ):
     CONFIG_REFRESH_INTERVAL_IN_MINUTES = "refreshIntervalInMinutes"
     CONFIG_SHOW_SUBMENU = "showSubmenu"
     CONFIG_SORT_GROUPS_AND_VIRTUAL_MACHINES_EQUALLY = "sortGroupsAndVirtualMachinesEqually"
+    CONFIG_SUBMENUS_TO_SKIP = "submenusToSkip"
     CONFIG_VIRTUAL_MACHINE_PREFERENCES = "virtualMachinePreferences"
 
     VIRTUAL_MACHINE_STARTUP_COMMAND_DEFAULT = "VBoxManage startvm %VM%"
@@ -207,7 +208,7 @@ class IndicatorVirtualBox( IndicatorBase ):
                 space + group.get_name(),
                 indent = indent ) )
 
-        if self.show_submenu:
+        if self.show_submenu and indent[ 0 ] >= self.submenus_to_skip:
             menu = Gtk.Menu()
             menuitem.set_submenu( menu )
 
@@ -822,9 +823,17 @@ class IndicatorVirtualBox( IndicatorBase ):
                     "followed by virtual machines." ),
                 active = self.sort_groups_and_virtual_machines_equally ) )
 
+        row = 0
+
         if groups_exist:
             grid.attach(
-                sort_groups_and_virtual_machines_equally_checkbutton, 0, 0, 1, 1 )
+                sort_groups_and_virtual_machines_equally_checkbutton,
+                0,
+                row,
+                1,
+                1 )
+
+            row += 1
 
         show_as_submenus_checkbutton = (
             self.create_checkbutton(
@@ -835,7 +844,28 @@ class IndicatorVirtualBox( IndicatorBase ):
                 active = self.show_submenu ) )
 
         if groups_exist:
-            grid.attach( show_as_submenus_checkbutton, 0, 1, 1, 1 )
+            grid.attach( show_as_submenus_checkbutton, 0, row, 1, 1 )
+            row += 1
+
+        spinner_submenus_to_skip = (
+            self.create_spinbutton(
+                self.submenus_to_skip,
+                0,
+                100,
+                page_increment = 5,
+                tooltip_text = _( "Skip the first number of submenu levels." ),
+                sensitive = show_as_submenus_checkbutton.get_active(),
+                margin_left = self.INDENT_WIDGET_LEFT ) )
+
+        if groups_exist:
+            grid.attach( spinner_submenus_to_skip, 0, row, 1, 1 )
+            row += 1
+
+        show_as_submenus_checkbutton.connect(
+            "toggled",
+            self.on_radio_or_check_button,
+            True,
+            spinner_submenus_to_skip )
 
         spinner_refresh_interval = (
             self.create_spinbutton(
@@ -853,7 +883,9 @@ class IndicatorVirtualBox( IndicatorBase ):
                     ( Gtk.Label.new( _( "Refresh interval (minutes)" ) ), False ),
                     ( spinner_refresh_interval, False ) ),
                 margin_top = self.INDENT_WIDGET_TOP ),
-            0, 2, 1, 1 )
+            0, row, 1, 1 )
+
+        row += 1
 
         spinner_delay = (
             self.create_spinbutton(
@@ -871,12 +903,14 @@ class IndicatorVirtualBox( IndicatorBase ):
                     ( Gtk.Label.new( _( "Startup delay (seconds)" ) ), False ),
                     ( spinner_delay, False ) ),
                 margin_top = self.INDENT_WIDGET_TOP ),
-            0, 3, 1, 1 )
+            0, row, 1, 1 )
+
+        row += 1
 
         autostart_checkbutton, delay_spinner, latest_version_checkbutton, box = (
             self.create_preferences_common_widgets() )
 
-        grid.attach( box, 0, 4, 1, 1 )
+        grid.attach( box, 0, row, 1, 1 )
 
         notebook.append_page( grid, Gtk.Label.new( _( "General" ) ) )
 
@@ -892,6 +926,9 @@ class IndicatorVirtualBox( IndicatorBase ):
 
             self.sort_groups_and_virtual_machines_equally = (
                 sort_groups_and_virtual_machines_equally_checkbutton.get_active() )
+
+            self.submenus_to_skip = (
+                spinner_submenus_to_skip.get_value_as_int() )
 
             self.refresh_interval_in_minutes = (
                 spinner_refresh_interval.get_value_as_int() )
@@ -1046,6 +1083,11 @@ class IndicatorVirtualBox( IndicatorBase ):
                 IndicatorVirtualBox.CONFIG_SORT_GROUPS_AND_VIRTUAL_MACHINES_EQUALLY,
                 True ) )
 
+        self.submenus_to_skip = (
+            config.get(
+                IndicatorVirtualBox.CONFIG_SUBMENUS_TO_SKIP,
+                1 ) )
+
         # Store information about virtual machines.
         #   Key is virtual machine UUID
         #   Value is [ autostart (bool), start command (str) ]
@@ -1071,6 +1113,9 @@ class IndicatorVirtualBox( IndicatorBase ):
 
             IndicatorVirtualBox.CONFIG_SORT_GROUPS_AND_VIRTUAL_MACHINES_EQUALLY:
                 self.sort_groups_and_virtual_machines_equally,
+
+            IndicatorVirtualBox.CONFIG_SUBMENUS_TO_SKIP:
+                self.submenus_to_skip,
 
             IndicatorVirtualBox.CONFIG_VIRTUAL_MACHINE_PREFERENCES:
                 self.virtual_machine_preferences

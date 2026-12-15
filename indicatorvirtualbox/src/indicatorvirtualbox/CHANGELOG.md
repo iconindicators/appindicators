@@ -22,6 +22,8 @@
 
 - Scrolling the mouse wheel over the icon will bring to front each running virtual machine.
 
+- Added a preference for when groups exist and using submenus that the first number of specified submenus instead be flat. 
+
 
 ## v1.0.78 (2026-06-18)
 
