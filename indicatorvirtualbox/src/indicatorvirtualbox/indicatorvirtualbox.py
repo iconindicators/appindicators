@@ -853,12 +853,19 @@ class IndicatorVirtualBox( IndicatorBase ):
                 0,
                 100,
                 page_increment = 5,
-                tooltip_text = _( "Skip the first number of submenu levels." ),
-                sensitive = show_as_submenus_checkbutton.get_active(),
-                margin_left = self.INDENT_WIDGET_LEFT ) )
+                tooltip_text = _(
+                    "Show the first number of submenus as indented," ),
+                sensitive = show_as_submenus_checkbutton.get_active() ) )
 
         if groups_exist:
-            grid.attach( spinner_submenus_to_skip, 0, row, 1, 1 )
+            grid.attach(
+                self.create_box(
+                    (
+                        ( Gtk.Label.new( _( "Number of indented menus" ) ), False ),
+                        ( spinner_submenus_to_skip, False ) ),
+                    margin_left = self.INDENT_WIDGET_LEFT ),
+                0, row, 1, 1 )
+
             row += 1
 
         show_as_submenus_checkbutton.connect(
