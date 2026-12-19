@@ -196,7 +196,6 @@ class IndicatorStardate( IndicatorBase ):
                 _( "Pad INTEGER" ),
                 tooltip_text = _(
                     "Pad the INTEGER part of the stardate 'classic' "
-                    +
                     "with leading zeros." ),
                 sensitive = show_classic_checkbutton.get_active(),
                 margin_left = self.INDENT_WIDGET_LEFT,
