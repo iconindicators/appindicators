@@ -362,16 +362,28 @@ def _update_locale_source(
     return message
 
 
+def _get_directory_indicator_locale(
+    indicator,
+    directory_release ):
+    '''
+    Return the path to the indicator's locale folder in the release.
+    '''
+    return (
+        Path( '.' ) / directory_release / indicator / "src" / indicator / "locale" )
+
+
 def _build_locale_for_release(
-    directory_release,
-    indicator ):
+    indicator,
+    directory_release ):
     '''
     Merge indicatorbase .pot with indicator .pot.
     For each locale, merge indicatorbase .po to indicator .po.
     For each .po, create the .mo.
     '''
     directory_indicator_locale = (
-        Path( '.' ) / directory_release / indicator / "src" / indicator / "locale" )
+        _get_directory_indicator_locale(
+            indicator,
+            directory_release ) )
 
     directory_indicator_base_locale = (
         Path( '.' ) / "indicatorbase" / "src" / "indicatorbase" / "locale" )
@@ -639,6 +651,18 @@ def _create_manifest_dot_in(
 
     manifest_text = ''.join( content ).replace( "{indicator}", indicator )
 
+    directory_indicator_locale = (
+        _get_directory_indicator_locale(
+            indicator,
+            directory_out ) )
+
+    if len( list( Path( directory_indicator_locale ).rglob( "*.po" ) ) ) == 0:
+        manifest_text = (
+            '\n'.join(
+                line
+                for line in manifest_text.splitlines()
+                if "po" not in line and "mo" not in line ) )
+
     indicator_manifest_in = (
         Path( '.' ) / indicator / "MANIFESTspecific.in" )
 
@@ -675,8 +699,8 @@ def _get_version_in_changelog_markdown(
 
 
 def _create_dot_desktop(
-    directory_platform_linux,
     indicator,
+    directory_platform_linux,
     name,
     names_from_po_files,
     comments,
@@ -737,8 +761,8 @@ def _create_dot_desktop(
 
 
 def _create_scripts_for_linux(
-    directory_platform_linux,
-    indicator ):
+    indicator,
+    directory_platform_linux ):
 
     indicatorbase_platform_linux_path = (
         Path( '.' ) /
@@ -779,8 +803,8 @@ def _create_scripts_for_linux(
 
 
 def _create_symbolic_icons(
-    directory_wheel,
-    indicator ):
+    indicator,
+    directory_wheel ):
 
     regular_expressions = [ r"fill:#", r"stroke:#" ]
 
@@ -814,9 +838,9 @@ def _create_symbolic_icons(
 
 
 def _package_source(
-    directory_dist,
     indicator,
-    tag ):
+    tag,
+    directory_dist ):
 
     message = ""
 
@@ -850,10 +874,7 @@ def _package_source(
         out_path.mkdir( parents = True, exist_ok = True )
         message = indicator_build_wheel.build( out_path )
 
-    # Start putting together the source and metafiles for the wheel build...
     if not message:
-        # Combine indicatorbase pyprojectbase.toml and the indicator's
-        # pyprojectspecific.toml into the final pyproject.toml.
         pyproject_toml, version_indicator_base = (
             _create_pyproject_dot_toml( indicator, directory_dist ) )
 
@@ -876,6 +897,7 @@ def _package_source(
 
     if not message:
         authors_emails = utils.get_pyproject_toml_authors( config )
+
         start_year = (
             indicatorbase.IndicatorBase.get_year_in_changelog_markdown(
                 changelog_markdown ) )
@@ -889,7 +911,6 @@ def _package_source(
                 version_indicator_base ) )
 
     if not message:
-        # Copy the entire indicator project.
         shutil.copytree( indicator, directory_indicator, dirs_exist_ok = True )
 
         shutil.copy(
@@ -901,12 +922,9 @@ def _package_source(
             Path( '.' ) / directory_indicator / "README.md",
             Path( '.' ) / directory_indicator / "src" / indicator )
 
-        # Combine indicatorbase MANIFESTin.toml and the indicator's
-        # MANIFESTspecific.in into the final MANIFEST.in.
         _create_manifest_dot_in( indicator, directory_dist )
 
-    if not message:
-        message = _build_locale_for_release( directory_dist, indicator )
+        message = _build_locale_for_release( indicator, directory_dist )
 
     if not message:
         name_human_readable, categories, comments, message = (
@@ -945,8 +963,8 @@ def _package_source(
         directory_platform_linux.mkdir( parents = True )
 
         _create_dot_desktop(
-            directory_platform_linux,
             indicator,
+            directory_platform_linux,
             name_human_readable,
             names_from_po_files,
             comments,
@@ -954,12 +972,12 @@ def _package_source(
             categories )
 
         _create_scripts_for_linux(
-            directory_platform_linux,
-            indicator )
+            indicator,
+            directory_platform_linux )
 
         _create_symbolic_icons(
-            directory_dist,
-            indicator )
+            indicator,
+            directory_dist )
 
     return message
 
@@ -981,7 +999,7 @@ def package_source(
         message = _check_for_t_o_d_o_s( indicator )
 
     if not message:
-        message = _package_source( Path( directory_dist ), indicator, tag )
+        message = _package_source( indicator, tag, Path( directory_dist ) )
 
     sys.stderr.write( message )
 
