@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorscriptrunner 1.0.29\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-08-15 10:10+1000\n"
+"POT-Creation-Date: 2026-12-19 08:12+1100\n"
 "PO-Revision-Date: 2025-07-28 15:23+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -125,7 +125,7 @@ msgid "Notification"
 msgstr "Уведомление"
 
 #: indicatorscriptrunner.py:448 indicatorscriptrunner.py:1423
-#: indicatorscriptrunner.py:1917
+#: indicatorscriptrunner.py:1916
 msgid "Background"
 msgstr "Фоновый"
 
@@ -138,7 +138,7 @@ msgid "Hidden"
 msgstr ""
 
 #: indicatorscriptrunner.py:451 indicatorscriptrunner.py:669
-#: indicatorscriptrunner.py:1945
+#: indicatorscriptrunner.py:1944
 msgid "Interval"
 msgstr "Интервал"
 
@@ -279,7 +279,7 @@ msgid "Copy Group"
 msgstr "Копировать группу"
 
 #: indicatorscriptrunner.py:1096 indicatorscriptrunner.py:1192
-#: indicatorscriptrunner.py:1609 indicatorscriptrunner.py:2023
+#: indicatorscriptrunner.py:1609 indicatorscriptrunner.py:2022
 msgid "The group cannot be empty."
 msgstr "Группа не может быть пустой."
 
@@ -297,7 +297,7 @@ msgid ""
 "choose a new group and/or name for the restored script:"
 msgstr ""
 
-#: indicatorscriptrunner.py:1201 indicatorscriptrunner.py:2031
+#: indicatorscriptrunner.py:1201 indicatorscriptrunner.py:2030
 msgid "The name cannot be empty."
 msgstr "Название не может быть пустым."
 
@@ -438,7 +438,7 @@ msgstr ""
 "\n"
 "Поддерживается не во всех средах рабочего стола."
 
-#: indicatorscriptrunner.py:1919
+#: indicatorscriptrunner.py:1918
 msgid ""
 "A background script, added to the icon text,\n"
 "will be run at the interval specified.\n"
@@ -460,15 +460,15 @@ msgstr ""
 "находящийся в домашней папке пользователя,\n"
 "а метка сценария останется в тексте значка."
 
-#: indicatorscriptrunner.py:1940
+#: indicatorscriptrunner.py:1939
 msgid "Interval, in minutes, between runs."
 msgstr "Интервал между запусками в минутах."
 
-#: indicatorscriptrunner.py:1964
+#: indicatorscriptrunner.py:1963
 msgid "Force update"
 msgstr "Обновлять принудительно"
 
-#: indicatorscriptrunner.py:1966
+#: indicatorscriptrunner.py:1965
 msgid ""
 "Useful for a script which generally returns\n"
 "an empty string, but on occasion returns\n"
@@ -488,19 +488,19 @@ msgstr ""
 "если сценарий вернул непустое сообщение, то он\n"
 "будет запущен при следующем запуске ЛЮБОГО сценария."
 
-#: indicatorscriptrunner.py:2012
+#: indicatorscriptrunner.py:2011
 msgid "Add Script"
 msgstr "Добавить сценарий"
 
-#: indicatorscriptrunner.py:2012
+#: indicatorscriptrunner.py:2011
 msgid "Edit Script"
 msgstr "Редактировать сценарий"
 
-#: indicatorscriptrunner.py:2039
+#: indicatorscriptrunner.py:2038
 msgid "The command cannot be empty."
 msgstr "Команда не может быть пустой."
 
-#: indicatorscriptrunner.py:2046
+#: indicatorscriptrunner.py:2045
 msgid "A script of the same group and name already exists."
 msgstr "Сценарий с таким названием и группой уже существует."
 

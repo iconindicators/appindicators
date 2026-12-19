@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorvirtualbox 1.0.79\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-07-09 17:20+1000\n"
+"POT-Creation-Date: 2026-12-19 12:17+1100\n"
 "PO-Revision-Date: 2025-07-28 16:37+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -22,11 +22,11 @@ msgstr ""
 msgid "Indicator VirtualBox™"
 msgstr "Индикатор VirtualBox"
 
-#: indicatorvirtualbox.py:65
+#: indicatorvirtualbox.py:74
 msgid "VirtualBox™ is not installed"
 msgstr "VirtualBox не установлен"
 
-#: indicatorvirtualbox.py:71
+#: indicatorvirtualbox.py:80
 msgid ""
 "Shows VirtualBox™ virtual machines\n"
 "and allows them to be started."
@@ -34,11 +34,11 @@ msgstr ""
 "Показывает виртуальные машины VirtualBox\n"
 "и позволяет запускать их."
 
-#: indicatorvirtualbox.py:138
+#: indicatorvirtualbox.py:147
 msgid "Launch VirtualBox™ Manager"
 msgstr "Запустить Менеджер VirtualBox"
 
-#: indicatorvirtualbox.py:339
+#: indicatorvirtualbox.py:348
 msgid ""
 "The virtual machine could not be found - perhaps it has been renamed or "
 "deleted.  The list of virtual machines has been refreshed - please try again."
@@ -46,11 +46,11 @@ msgstr ""
 "Виртуальная машина не найдена: возможно, она была переименована или удалена. "
 "Список виртуальных машин был обновлён -- пожалуйста, повторите попытку."
 
-#: indicatorvirtualbox.py:344
+#: indicatorvirtualbox.py:353
 msgid "Error"
 msgstr "Ошибка"
 
-#: indicatorvirtualbox.py:425
+#: indicatorvirtualbox.py:435
 #, python-brace-format
 msgid ""
 "Unable to find the window for the virtual machine '{0}' - perhaps it is "
@@ -59,11 +59,11 @@ msgstr ""
 "Не удалось найти окно виртуальной машины '{0}': вероятно, она запущена в "
 "автономном режиме."
 
-#: indicatorvirtualbox.py:429
+#: indicatorvirtualbox.py:439
 msgid "Warning"
 msgstr "Предупреждение"
 
-#: indicatorvirtualbox.py:751
+#: indicatorvirtualbox.py:763
 msgid ""
 "Click on a virtual machine's start command to edit.\n"
 "\n"
@@ -87,31 +87,31 @@ msgstr ""
 "Пустая команда запуска сбрасывает\n"
 "команду в начальное значение."
 
-#: indicatorvirtualbox.py:759
+#: indicatorvirtualbox.py:771
 msgid "No virtual machines found."
 msgstr "Виртуальные машины не найдены."
 
-#: indicatorvirtualbox.py:768
+#: indicatorvirtualbox.py:780
 msgid "Groups / Virtual Machines"
 msgstr "Группы / Виртуальные машины"
 
-#: indicatorvirtualbox.py:769
+#: indicatorvirtualbox.py:781
 msgid "Autostart"
 msgstr "Автозапуск"
 
-#: indicatorvirtualbox.py:770
+#: indicatorvirtualbox.py:782
 msgid "Start Command"
 msgstr "Команда запуска"
 
-#: indicatorvirtualbox.py:799
+#: indicatorvirtualbox.py:811
 msgid "Virtual Machines"
 msgstr "Виртуальные машины"
 
-#: indicatorvirtualbox.py:806
+#: indicatorvirtualbox.py:818
 msgid "Sort groups and virtual machines equally"
 msgstr "Сортировать группы и виртуальные машины одинаково"
 
-#: indicatorvirtualbox.py:808
+#: indicatorvirtualbox.py:820
 msgid ""
 "If checked, groups and virtual machines\n"
 "are sorted without distinction.\n"
@@ -125,11 +125,11 @@ msgstr ""
 "Иначе группы будут размещены в начале,\n"
 "а следом -- виртуальные машины."
 
-#: indicatorvirtualbox.py:820
+#: indicatorvirtualbox.py:840
 msgid "Show groups as submenus"
 msgstr "Показывать подменю для групп"
 
-#: indicatorvirtualbox.py:822
+#: indicatorvirtualbox.py:842
 msgid ""
 "If checked, groups are shown using submenus.\n"
 "\n"
@@ -140,7 +140,15 @@ msgstr ""
 "\n"
 "Иначе группы отображаются в виде списка с отступом."
 
-#: indicatorvirtualbox.py:836
+#: indicatorvirtualbox.py:857
+msgid "Show the first number of submenus as indented,"
+msgstr ""
+
+#: indicatorvirtualbox.py:864
+msgid "Number of indented menus"
+msgstr ""
+
+#: indicatorvirtualbox.py:884
 msgid ""
 "How often the list of virtual machines\n"
 "and their running status are updated."
@@ -148,11 +156,11 @@ msgstr ""
 "Насколько часто обновляется список\n"
 "виртуальных машин и их статус."
 
-#: indicatorvirtualbox.py:842
+#: indicatorvirtualbox.py:890
 msgid "Refresh interval (minutes)"
 msgstr "Интервал обновления (в минутах)"
 
-#: indicatorvirtualbox.py:854
+#: indicatorvirtualbox.py:904
 msgid ""
 "Amount of time to wait from automatically\n"
 "starting one virtual machine to the next."
@@ -160,15 +168,15 @@ msgstr ""
 "Интервал времени до автоматического запуска следующей\n"
 "виртуальной машины после запуска предыдущей."
 
-#: indicatorvirtualbox.py:860
+#: indicatorvirtualbox.py:910
 msgid "Startup delay (seconds)"
 msgstr "Задержка запуска (в секундах)"
 
-#: indicatorvirtualbox.py:870
+#: indicatorvirtualbox.py:922
 msgid "General"
 msgstr "Общие"
 
-#: indicatorvirtualbox.py:976
+#: indicatorvirtualbox.py:1031
 msgid ""
 "The start command must contain\n"
 "\t%VM%\n"

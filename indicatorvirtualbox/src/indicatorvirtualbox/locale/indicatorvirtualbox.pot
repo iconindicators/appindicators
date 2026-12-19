@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorvirtualbox 1.0.79\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-07-09 17:20+1000\n"
+"POT-Creation-Date: 2026-12-19 12:17+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,42 +19,42 @@ msgstr ""
 msgid "Indicator VirtualBox™"
 msgstr ""
 
-#: indicatorvirtualbox.py:65
+#: indicatorvirtualbox.py:74
 msgid "VirtualBox™ is not installed"
 msgstr ""
 
-#: indicatorvirtualbox.py:71
+#: indicatorvirtualbox.py:80
 msgid ""
 "Shows VirtualBox™ virtual machines\n"
 "and allows them to be started."
 msgstr ""
 
-#: indicatorvirtualbox.py:138
+#: indicatorvirtualbox.py:147
 msgid "Launch VirtualBox™ Manager"
 msgstr ""
 
-#: indicatorvirtualbox.py:339
+#: indicatorvirtualbox.py:348
 msgid ""
 "The virtual machine could not be found - perhaps it has been renamed or "
 "deleted.  The list of virtual machines has been refreshed - please try again."
 msgstr ""
 
-#: indicatorvirtualbox.py:344
+#: indicatorvirtualbox.py:353
 msgid "Error"
 msgstr ""
 
-#: indicatorvirtualbox.py:425
+#: indicatorvirtualbox.py:435
 #, python-brace-format
 msgid ""
 "Unable to find the window for the virtual machine '{0}' - perhaps it is "
 "running as headless."
 msgstr ""
 
-#: indicatorvirtualbox.py:429
+#: indicatorvirtualbox.py:439
 msgid "Warning"
 msgstr ""
 
-#: indicatorvirtualbox.py:751
+#: indicatorvirtualbox.py:763
 msgid ""
 "Click on a virtual machine's start command to edit.\n"
 "\n"
@@ -67,31 +67,31 @@ msgid ""
 "An empty start command resets to default."
 msgstr ""
 
-#: indicatorvirtualbox.py:759
+#: indicatorvirtualbox.py:771
 msgid "No virtual machines found."
 msgstr ""
 
-#: indicatorvirtualbox.py:768
+#: indicatorvirtualbox.py:780
 msgid "Groups / Virtual Machines"
 msgstr ""
 
-#: indicatorvirtualbox.py:769
+#: indicatorvirtualbox.py:781
 msgid "Autostart"
 msgstr ""
 
-#: indicatorvirtualbox.py:770
+#: indicatorvirtualbox.py:782
 msgid "Start Command"
 msgstr ""
 
-#: indicatorvirtualbox.py:799
+#: indicatorvirtualbox.py:811
 msgid "Virtual Machines"
 msgstr ""
 
-#: indicatorvirtualbox.py:806
+#: indicatorvirtualbox.py:818
 msgid "Sort groups and virtual machines equally"
 msgstr ""
 
-#: indicatorvirtualbox.py:808
+#: indicatorvirtualbox.py:820
 msgid ""
 "If checked, groups and virtual machines\n"
 "are sorted without distinction.\n"
@@ -100,42 +100,50 @@ msgid ""
 "followed by virtual machines."
 msgstr ""
 
-#: indicatorvirtualbox.py:820
+#: indicatorvirtualbox.py:840
 msgid "Show groups as submenus"
 msgstr ""
 
-#: indicatorvirtualbox.py:822
+#: indicatorvirtualbox.py:842
 msgid ""
 "If checked, groups are shown using submenus.\n"
 "\n"
 "Otherwise, groups are shown as an indented list."
 msgstr ""
 
-#: indicatorvirtualbox.py:836
+#: indicatorvirtualbox.py:857
+msgid "Show the first number of submenus as indented,"
+msgstr ""
+
+#: indicatorvirtualbox.py:864
+msgid "Number of indented menus"
+msgstr ""
+
+#: indicatorvirtualbox.py:884
 msgid ""
 "How often the list of virtual machines\n"
 "and their running status are updated."
 msgstr ""
 
-#: indicatorvirtualbox.py:842
+#: indicatorvirtualbox.py:890
 msgid "Refresh interval (minutes)"
 msgstr ""
 
-#: indicatorvirtualbox.py:854
+#: indicatorvirtualbox.py:904
 msgid ""
 "Amount of time to wait from automatically\n"
 "starting one virtual machine to the next."
 msgstr ""
 
-#: indicatorvirtualbox.py:860
+#: indicatorvirtualbox.py:910
 msgid "Startup delay (seconds)"
 msgstr ""
 
-#: indicatorvirtualbox.py:870
+#: indicatorvirtualbox.py:922
 msgid "General"
 msgstr ""
 
-#: indicatorvirtualbox.py:976
+#: indicatorvirtualbox.py:1031
 msgid ""
 "The start command must contain\n"
 "\t%VM%\n"
