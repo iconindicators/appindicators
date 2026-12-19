@@ -8,6 +8,7 @@
   - All tide gauges for a given country are displayed on the map.
   - Map uses OpenStreetMap (other providers now require an API key).
   - Improved readability of a tide gauge marker tooltip.
+- Fixed deprecation warnings [https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace](https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace)
 
 
 ## v1.0.33 (2026-06-18)

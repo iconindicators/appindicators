@@ -307,15 +307,15 @@ class IndicatorTide( IndicatorBase ):
         dataframe[ "amplitude" ] = dataframe[ "amplitude" ].astype( float )
         dataframe[ "phase" ] = dataframe[ "phase" ].astype( float )
 
-        dataframe.set_index( "con", inplace = True )
+        dataframe = dataframe.set_index( "con" )
 
-        dataframe.rename(
-            index = {
-                "3L2": "L2'",
-                "3N2": "N2'" },
-            inplace = True )
+        dataframe = (
+            dataframe.rename(
+                index = {
+                    "3L2": "L2'",
+                    "3N2": "N2'" } ) )
 
-        dataframe.reset_index( inplace = True )
+        dataframe = dataframe.reset_index()
         dataframe.index.rename( "constNum", inplace = True )
 
         dataframe[ "constituent" ] = (

@@ -10,31 +10,6 @@ Note that installing on 32 bit requires additional operating system packages; re
 Installation / Updating
 -----------------------
 
-<details><summary><b>Debian 12</b></summary>
-
-1. Install operating system packages:
-
-    ```
-    sudo apt-get -y install gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository1.0-dev python3-pip python3-venv
-    ```
-
-1. Create a `Python3` virtual environment at `$HOME/.local/venv_indicators` and install `indicatortide`, including icons, .desktop and run script:
-    ```
-    indicator=indicatortide && \
-    venv=$HOME/.local/venv_indicators && \
-    if [ ! -d ${venv} ]; then python3 -m venv ${venv}; fi && \
-    . ${venv}/bin/activate && \
-    python3 -m pip install --upgrade PyGObject\<=3.50.0 https://github.com/iconindicators/appindicators/releases/download/1.4/indicatortide-1.0.34-py3-none-any.whl && \
-    deactivate && \
-    . $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/install.sh ${venv}
-    ```
-1. For the `appindicator` extension to take effect, log out / in (or restart) and in a terminal run:
-    ```
-    gnome-extensions enable ubuntu-appindicators@ubuntu.com
-    ```
-
-</details>
-
 <details><summary><b>Debian 13</b></summary>
 
 1. Install operating system packages:
@@ -60,7 +35,7 @@ Installation / Updating
 
 </details>
 
-<details><summary><b>Fedora 43 | Fedora 44</b></summary>
+<details><summary><b>Fedora 44</b></summary>
 
 1. Install operating system packages:
 
@@ -248,34 +223,6 @@ Limitations
 Uninstall
 ---------
 
-<details><summary><b>Debian 12</b></summary>
-
-1. Uninstall operating system packages:
-
-    ```
-    sudo apt-get -y remove gir1.2-ayatanaappindicator3-0.1 gnome-shell-extension-appindicator libcairo2-dev libgirepository1.0-dev python3-pip python3-venv
-    ```
-
-1. Uninstall the indicator from the `Python3` virtual environment, including icons, .desktop and run script:
-    ```
-    indicator=indicatortide && \
-    venv=$HOME/.local/venv_indicators && \
-    $(ls -d ${venv}/lib/python3.* | head -1)/site-packages/${indicator}/platform/linux/uninstall.sh && \
-    . ${venv}/bin/activate && \
-    python3 -m pip uninstall --yes ${indicator} && \
-    count=$(python3 -m pip --disable-pip-version-check list | grep -o "indicator" | wc -l) && \
-    deactivate && \
-    if [ "$count" -eq "0" ]; then rm -f -r ${venv}; fi 
-    ```
-
-    The configuration directory `$HOME/.config/indicatortide` will not be deleted.
-
-    The cache directory `$HOME/.cache/indicatortide` will be deleted.
-
-    If no other indicators remain installed, the virtual environment will be deleted.
-
-</details>
-
 <details><summary><b>Debian 13</b></summary>
 
 1. Uninstall operating system packages:
@@ -304,7 +251,7 @@ Uninstall
 
 </details>
 
-<details><summary><b>Fedora 43 | Fedora 44</b></summary>
+<details><summary><b>Fedora 44</b></summary>
 
 1. Uninstall operating system packages:
 
