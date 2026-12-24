@@ -33,15 +33,15 @@ To build a wheel for `indicatortest`, at the root of the source tree:
   python3 -m tools.build_wheel tag indicatortest
 ```
 
-which creates a virtual environment `venv_build`, updates locale files `.pot` / `.po` and creates a `.whl` / `.tar.gz` for `indicatortest` in `release/wheel/dist_indicatortest`. Any `Python3` modules required for the build will be installed, but will not be updated on subsequent calls (allows subsequent builds to run without internet access).
+which creates a virtual environment `venv_build`, updates locale files `.pot` / `.po` and creates a `.whl` / `.tar.gz` for `indicatortest` in `release/wheel/dist_indicatortest`. Any `Python3` modules required for the build will be installed.
 
 Additional indicators may be appended to the above command.
 
 The `tag` argument is the tag value (say 1.0) created at the time a release is created on `GitHub`. When building a wheel for testing/development purposes, the tag value is irrelevant. However, when building wheels for a release, the tag value must match that of the intended release.
 
-The argument `--no-isolation` may be added; the build will take place without the need for internet access.
-
 The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
+
+The argument `--no-isolation` may be added; the build will take place without internet access; the argument `--upgrade-venv` will be set to `False`. Useful if the indicator has previously been built (the build `venv` has all required modules) and a new build is required but there is no/slow internet access.
 
 ---
 
@@ -55,7 +55,7 @@ To run `indicatortest`:
   python3 -m tools.run_indicator_from_source indicatortest
 ```
 
-The virtual environment `venv_run` will be created. Any `Python3` modules required to run the indicator will be installed, but will not be updated on subsequent calls (allows subsequent runs without internet access).
+The virtual environment `venv_run` will be created and any `Python3` modules required to run the indicator will be installed.
 
 The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
@@ -92,7 +92,7 @@ Additional indicators may be appended to the above command.
 
 The argument `--upgrade-venv` may be added; `pip` will upgrade all modules to the latest version.
 
-The argument `--no-dependencies` may be added; `pip` will install the `.whl` without upgrading dependent modules.
+The argument `--no-deps` may be added; `pip` will install the `.whl` without installing dependent modules; the argument `--upgrade-venv` will be set to `False`. Useful if the indicator has previously been installed (with dependent modules) and a new install is required but there is no/slow internet access.
 
 ---
 
@@ -147,7 +147,7 @@ Any time an indicator's `README.md` is updated, that `README.md` must be committ
 
 **Prerequisite:** ALL indicators' `.whl` / `.tar.gz` must be built with the corresponding release `tag` from `GitHub`.
 
-The `README.md` for the `GitHub` main landing page is created by the script `tools/utils_readme.py`:
+To create/update the `README.md` for the `GitHub` main landing page:
 
 ```
   python3 -m tools.build_readme
