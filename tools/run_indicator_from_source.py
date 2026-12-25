@@ -31,10 +31,9 @@ from . import utils
 
 
 if __name__ == "__main__":
-    parser = (
-        utils.get_parser(
-            "Run an indicator from within the source tree.",
-            arg_upgrade_venv = True ) )
+    parser = utils.get_parser( "Run an indicator from within the source tree." )
+
+    utils.add_argument_upgrade_venv_to_parser( parser )
 
     parser.add_argument(
         "indicator",
