@@ -48,9 +48,7 @@ _URL_GNOME_EXTENSION = (
 
 class OperatingSystem( Enum ):
     ''' Supported operating systems. '''
-    DEBIAN_12 = auto()
     DEBIAN_13 = auto()
-    FEDORA_43 = auto()
     FEDORA_44 = auto()
     KUBUNTU_2404 = auto()
     KUBUNTU_2604 = auto()
@@ -73,7 +71,6 @@ class OperatingSystem( Enum ):
 
 
 OPERATING_SYSTEMS_DEBIAN_BASED = {
-    OperatingSystem.DEBIAN_12,
     OperatingSystem.DEBIAN_13,
     OperatingSystem.KUBUNTU_2404,
     OperatingSystem.KUBUNTU_2604,
@@ -94,7 +91,6 @@ OPERATING_SYSTEMS_DEBIAN_BASED = {
 
 
 OPERATING_SYSTEMS_FEDORA_BASED = {
-    OperatingSystem.FEDORA_43,
     OperatingSystem.FEDORA_44 }
 
 
@@ -109,6 +105,7 @@ OPERATING_SYSTEMS_OPENSUSE_BASED = {
 class IndicatorName( Enum ):
     ''' Indicators. '''
     INDICATORFORTUNE = auto()
+    INDICATORGITHUBSTATISTICS = auto()
     INDICATORLUNAR = auto()
     INDICATORONTHISDAY = auto()
     INDICATORPPADOWNLOADSTATISTICS = auto()
@@ -458,7 +455,6 @@ def _get_python_virtual_environment_install(
     if (
         _is_operating_system(
             operating_system,
-            OperatingSystem.DEBIAN_12,
             OperatingSystem.KUBUNTU_2404,
             OperatingSystem.LINUX_MINT_CINNAMON_21,
             OperatingSystem.LINUX_MINT_CINNAMON_22,
@@ -527,7 +523,6 @@ def _get_extension_install(
     if (
         _is_operating_system(
             operating_system,
-            OperatingSystem.DEBIAN_12,
             OperatingSystem.DEBIAN_13 ) ):
 
         extension = (
@@ -540,7 +535,6 @@ def _get_extension_install(
     if (
         _is_operating_system(
             operating_system,
-            OperatingSystem.FEDORA_43,
             OperatingSystem.FEDORA_44,
             OperatingSystem.OPENSUSE_TUMBLEWEED ) ):
 
@@ -560,7 +554,6 @@ def _get_extension_uninstall(
     if (
         _is_operating_system(
             operating_system,
-            OperatingSystem.FEDORA_43,
             OperatingSystem.FEDORA_44,
             OperatingSystem.OPENSUSE_TUMBLEWEED ) ):
 
@@ -581,9 +574,7 @@ def _get_additional_install(
     operating_system_needs_extension_activate_window_by_title = (
         _is_operating_system(
             operating_system,
-            OperatingSystem.DEBIAN_12,
             OperatingSystem.DEBIAN_13,
-            OperatingSystem.FEDORA_43,
             OperatingSystem.FEDORA_44,
             OperatingSystem.LUBUNTU_2604,
             OperatingSystem.OPENSUSE_TUMBLEWEED,
@@ -618,9 +609,7 @@ def _get_additional_uninstall(
     operating_system_needs_extension_activate_window_by_title = (
         _is_operating_system(
             operating_system,
-            OperatingSystem.DEBIAN_12,
             OperatingSystem.DEBIAN_13,
-            OperatingSystem.FEDORA_43,
             OperatingSystem.FEDORA_44,
             OperatingSystem.LUBUNTU_2604,
             OperatingSystem.OPENSUSE_TUMBLEWEED,
@@ -631,16 +620,15 @@ def _get_additional_uninstall(
     indicator_needs_extension_activate_window_by_title = (
         _is_indicator( indicator, IndicatorName.INDICATORTEST ) )
 
-            
     if (
         operating_system_needs_extension_activate_window_by_title
         and
         indicator_needs_extension_activate_window_by_title ):
 
-            additional = (
-                "The `GNOME Shell` `Activate Window By Title` extension may "
-                f"be turned [off]({ _URL_GNOME_EXTENSION }) if no longer in use"
-                " by other indicators.\n\n" )
+        additional = (
+            "The `GNOME Shell` `Activate Window By Title` extension may "
+            f"be turned [off]({ _URL_GNOME_EXTENSION }) if no longer in use"
+            " by other indicators.\n\n" )
 
     return additional
 
@@ -711,14 +699,12 @@ def _get_operating_system_packages_debian(
     if (
         _is_operating_system(
             operating_system,
-            OperatingSystem.DEBIAN_12,
             OperatingSystem.DEBIAN_13 ) ):
         packages.append( "gnome-shell-extension-appindicator" )
 
     needs_calendar = (
         _is_operating_system(
             operating_system,
-            OperatingSystem.DEBIAN_12,
             OperatingSystem.DEBIAN_13,
             OperatingSystem.KUBUNTU_2404,
             OperatingSystem.KUBUNTU_2604,
@@ -745,7 +731,6 @@ def _get_operating_system_packages_debian(
     needs_pulseaudio = (
         _is_operating_system(
             operating_system,
-            OperatingSystem.DEBIAN_12,
             OperatingSystem.KUBUNTU_2404,
             OperatingSystem.LINUX_MINT_CINNAMON_21,
             OperatingSystem.LINUX_MINT_CINNAMON_22,
@@ -775,7 +760,6 @@ def _get_operating_system_packages_debian(
     needs_wmctrl = (
         _is_operating_system(
             operating_system,
-            OperatingSystem.DEBIAN_12,
             OperatingSystem.DEBIAN_13,
             OperatingSystem.KUBUNTU_2404,
             OperatingSystem.LINUX_MINT_CINNAMON_21,
