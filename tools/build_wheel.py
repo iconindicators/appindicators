@@ -38,8 +38,9 @@ if __name__ == "__main__":
     parser = (
         utils.get_parser(
             "Build a Python3 whl/tar.gz for one or more indicators at "
-            f"{ utils.RELEASE_DIRECTORY }.",
-            arg_upgrade_venv = True ) )
+            f"{ utils.RELEASE_DIRECTORY }." ) )
+
+    utils.add_argument_upgrade_venv_to_parser( parser )
 
     parser.add_argument(
         "tag",
@@ -54,23 +55,28 @@ if __name__ == "__main__":
     parser.add_argument(
         "--no-isolation",
         action = "store_true",
-        help = "If present, the build process will NOT require internet access." )
+        help =
+            "If present, the build will NOT require internet access "
+            "and will set --upgrade-venv to False." )
 
     arguments = parser.parse_args()
 
     modules_to_install = [
         "build",
         "polib",
-        utils.get_pygobject(),
-        "setuptools",
-        "readme_renderer[md]" ]
+        utils.get_pygobject(), # Required as functions from indicatorbase are called.
+        "setuptools" ] # Required when --no-isolation is in play.
 
     result = (
         utils.python_run(
             None,
             utils.VENV_BUILD,
             *modules_to_install,
-            upgrade_venv = arguments.upgrade_venv ) )
+            upgrade_venv =
+                False
+                if arguments.no_isolation
+                else
+                arguments.upgrade_venv ) )
 
     if utils.print_stdout_stderr_return_code( *result ):
         for indicator in arguments.indicators:
@@ -102,6 +108,5 @@ if __name__ == "__main__":
                 f"--outdir { directory_dist } { directory_dist / indicator }" )
 
             result = utils.python_run( command, utils.VENV_BUILD )
-
             if not utils.print_stdout_stderr_return_code( *result ):
                 break
