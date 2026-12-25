@@ -25,10 +25,9 @@ from . import utils
 
 
 if __name__ == "__main__":
-    parser = (
-        utils.get_parser(
-            "Convert a file in markdown to html.",
-            arg_upgrade_venv = True ) )
+    parser = utils.get_parser( "Convert a file in markdown to html." )
+
+    utils.add_argument_upgrade_venv_to_parser( parser )
 
     parser.add_argument(
         "markdown",
@@ -42,11 +41,14 @@ if __name__ == "__main__":
 
         command = f"python3 -m readme_renderer { f_in } -o { f_out }"
 
+        modules_to_install = [
+            "readme_renderer[md]" ]
+
         result = (
             utils.python_run(
                 command,
                 utils.VENV_BUILD,
-                "readme_renderer[md]",
+                *modules_to_install,
                 upgrade_venv = arguments.upgrade_venv ) )
 
         if utils.print_stdout_stderr_return_code( *result ):
