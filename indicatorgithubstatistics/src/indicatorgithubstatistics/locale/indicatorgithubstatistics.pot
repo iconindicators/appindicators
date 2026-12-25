@@ -1,0 +1,224 @@
+# Portable Object Template for indicatorgithubstatistics.
+# Copyright (C) 2026-2026 Bernard Giannetti.
+# This file is distributed under the same license as the indicatorgithubstatistics package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+msgid ""
+msgstr ""
+"Project-Id-Version: indicatorgithubstatistics 1.0.0\n"
+"Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
+"POT-Creation-Date: 2026-12-19 12:18+1100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: indicatorgithubstatistics.py:52
+msgid "Indicator GitHub™ Statistics"
+msgstr ""
+
+#: indicatorgithubstatistics.py:68
+#, python-brace-format
+msgid "(connections exceeded; retry at {0})"
+msgstr ""
+
+#: indicatorgithubstatistics.py:69
+msgid "(assets filtered)"
+msgstr ""
+
+#: indicatorgithubstatistics.py:70
+#, python-brace-format
+msgid "(GitHub error; retry at {0})"
+msgstr ""
+
+#: indicatorgithubstatistics.py:71
+#, python-brace-format
+msgid "(network error; retry at {0})"
+msgstr ""
+
+#: indicatorgithubstatistics.py:72
+msgid "(no assets)"
+msgstr ""
+
+#: indicatorgithubstatistics.py:73
+msgid "(no releases)"
+msgstr ""
+
+#: indicatorgithubstatistics.py:74
+msgid "(unknown organisation/user)"
+msgstr ""
+
+#: indicatorgithubstatistics.py:75
+msgid "(unknown repository)"
+msgstr ""
+
+#: indicatorgithubstatistics.py:96
+msgid "Displays statistics of GitHub™ repositories."
+msgstr ""
+
+#: indicatorgithubstatistics.py:425
+msgid "Forks"
+msgstr ""
+
+#: indicatorgithubstatistics.py:426
+msgid "Stars"
+msgstr ""
+
+#: indicatorgithubstatistics.py:427
+msgid "Subscribers"
+msgstr ""
+
+#: indicatorgithubstatistics.py:454
+msgid "Assets"
+msgstr ""
+
+#: indicatorgithubstatistics.py:883
+msgid "Double click to edit a repository."
+msgstr ""
+
+#: indicatorgithubstatistics.py:884
+msgid "Remove the selected repository."
+msgstr ""
+
+#: indicatorgithubstatistics.py:890 indicatorgithubstatistics.py:1267
+msgid "Organisation / User"
+msgstr ""
+
+#: indicatorgithubstatistics.py:891 indicatorgithubstatistics.py:1298
+msgid "Repository"
+msgstr ""
+
+#: indicatorgithubstatistics.py:892 indicatorgithubstatistics.py:1329
+msgid "Filter"
+msgstr ""
+
+#: indicatorgithubstatistics.py:916
+msgid "Add"
+msgstr ""
+
+#: indicatorgithubstatistics.py:917
+msgid "Remove"
+msgstr ""
+
+#: indicatorgithubstatistics.py:919
+msgid "Add a new repository."
+msgstr ""
+
+#: indicatorgithubstatistics.py:943
+msgid "Repositories"
+msgstr ""
+
+#: indicatorgithubstatistics.py:950
+msgid "Show organisations/users flat"
+msgstr ""
+
+#: indicatorgithubstatistics.py:952
+msgid ""
+"If checked, each organisation/user\n"
+"is shown in a flat layout.\n"
+"\n"
+"Otherwise, show in a submenu."
+msgstr ""
+
+#: indicatorgithubstatistics.py:961
+msgid "Show repositories flat"
+msgstr ""
+
+#: indicatorgithubstatistics.py:963
+msgid ""
+"If checked, each repository is\n"
+"shown in a flat layout.\n"
+"\n"
+"Otherwise, show in a submenu."
+msgstr ""
+
+#: indicatorgithubstatistics.py:972
+msgid "Combine organisation/user with repository"
+msgstr ""
+
+#: indicatorgithubstatistics.py:974
+msgid ""
+"If checked, the menu items for the\n"
+"organisation/user and repository will\n"
+"be combined.\n"
+"\n"
+"Only applies when both organisation/user\n"
+"and repository are shown as flat or both\n"
+"are not shown as flat."
+msgstr ""
+
+#: indicatorgithubstatistics.py:1004
+msgid "Hide on zero"
+msgstr ""
+
+#: indicatorgithubstatistics.py:1006
+msgid ""
+"If checked, hide any asset, fork,\n"
+"star or subscriber with a zero count.\n"
+"\n"
+"If every item in a repository has\n"
+"a zero count, hide the repository,\n"
+"unless there is an error message.\n"
+"\n"
+"If unchecked, show all results."
+msgstr ""
+
+#: indicatorgithubstatistics.py:1021
+msgid "General"
+msgstr ""
+
+#: indicatorgithubstatistics.py:1035
+#, python-brace-format
+msgid "Cannot have more than {0} repositories; you have {1}."
+msgstr ""
+
+#: indicatorgithubstatistics.py:1211
+msgid "Remove the selected repository?"
+msgstr ""
+
+#: indicatorgithubstatistics.py:1345
+msgid ""
+"Each line of plain text is compared\n"
+"against the name of each asset.\n"
+"\n"
+"If an asset's name ends with any filter,\n"
+"that package will be included in the\n"
+"download statistics."
+msgstr ""
+
+#: indicatorgithubstatistics.py:1358
+msgid "Edit Repository"
+msgstr ""
+
+#: indicatorgithubstatistics.py:1360
+msgid "Add Repository"
+msgstr ""
+
+#: indicatorgithubstatistics.py:1380
+msgid "Organisation / user cannot be empty."
+msgstr ""
+
+#: indicatorgithubstatistics.py:1385
+msgid "Repository cannot be empty."
+msgstr ""
+
+#: indicatorgithubstatistics.py:1405
+msgid "Organisation / user and repository already in use!"
+msgstr ""
+
+#: indicatorgithubstatistics.py:1421
+msgid "Filter text may not contain duplicates."
+msgstr ""
+
+#: indicatorgithubstatistics.py:1433
+msgid "Filter text may not contain spaces."
+msgstr ""
+
+#: indicatorgithubstatistics.py:1502
+msgid ""
+"No repositories are present.\n"
+"\n"
+"Restore the sample repositories?"
+msgstr ""

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   id="svg26"
+   version="1.1"
+   height="22"
+   width="22"
+   viewBox="0 0 22 22"
+   sodipodi:docname="indicatorgithubstatistics.svg"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="32"
+     inkscape:cx="8.421875"
+     inkscape:cy="11.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg26" />
+  <metadata
+     id="metadata32">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs30" />
+  <path
+     style="font-weight:bold;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans Bold';fill:#6496dc;stroke-width:1.1"
+     d="m 5.3534258,5.6959299 h 4.9808002 v 6.5120031 q -0.9856002,0.3344 -2.0592002,0.528 -1.056,0.1936 -2.4112,0.1936 -2.816,0 -4.3296,-1.6544 -1.51360005,-1.6544029 -1.51360005,-4.8224034 0,-1.9712001 0.75680004,-3.4143998 0.77440001,-1.4432001 2.23520001,-2.23519974 1.4608,-0.79199998 3.5728,-0.79199998 1.0032,0 1.9712,0.2112 0.968,0.21119998 1.7600002,0.56319998 L 9.4366258,2.9151301 q -0.5808,-0.2991999 -1.32,-0.4927999 -0.7392,-0.1936 -1.5488,-0.1936 -1.1616,0 -2.024,0.5280001 -0.8448,0.5279997 -1.32,1.4959995 -0.4576,0.9504 -0.4576,2.2528 0,1.2320002 0.3344,2.1824006 0.3344,0.9504 1.056,1.4960026 0.7216,0.528 1.8832,0.528 0.5632,0 0.9504,-0.0528 0.4048,-0.0528 0.7392,-0.1232 V 7.9135301 h -2.376 z"
+     id="text1"
+     aria-label="G" />
+  <path
+     style="font-weight:bold;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans Bold';fill:#6496dc;stroke-width:1.1"
+     d="m 21.993785,21.99473 h -2.6576 v -5.4208 h -4.9808 v 5.4208 h -2.6576 V 9.4283301 h 2.6576 V 14.35633 h 4.9808 v -4.928 h 2.6576 z"
+     id="text1-9"
+     aria-label="H" />
+</svg>
