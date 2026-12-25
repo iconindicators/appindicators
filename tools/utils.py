@@ -129,6 +129,41 @@ def get_pygobject():
     return pygobject
 
 
+def add_argument_upgrade_venv_to_parser(
+    parser ):
+    '''
+    Adds the optional argument
+
+        --upgrade-venv
+
+    to the parser.
+
+    If the caller subsequently calls python_run(), the value of --upgrade-venv
+    can be passed as the value for the parameter upgrade_venv.
+    '''
+    parser.add_argument(
+        "--upgrade-venv",
+        action = "store_true",
+        help = "If present, the venv's modules will be upgraded." )
+
+
+def get_parser(
+    description ):
+    '''
+    Create an argument parser:
+        The program name is the source file name without the .py extension.
+        The usage includes the -m parameter for module.
+    '''
+    module = sys.argv[ 0 ].split( '/' )[ -1 ].split( '.' )[ 0 ]
+
+    return (
+        argparse.ArgumentParser(
+            prog = module,
+            usage = f"python3 -m { module } [options]",
+            description = description,
+            formatter_class = argparse.ArgumentDefaultsHelpFormatter ) )
+
+
 def python_run(
     command,
     venv_directory,
@@ -141,12 +176,8 @@ def python_run(
 
     Set the command to None if wanting to only install modules.
 
-    Modules are installed if not present, but are not upgraded.  This ensures
-    that if, for example, PyPI is slow or non-responsive, the command is
-    executed (when all modules are already present) without having to wait for
-    a timeout.
-
-    To force the upgrade of installed modules, set upgrade_venv to True.
+    Modules are installed if not present, but are not upgraded.  To force the
+    upgrade of installed modules, set upgrade_venv to True.
     '''
     venv_directory_ = venv_directory
     if "$HOME" in venv_directory_:
@@ -159,7 +190,7 @@ def python_run(
         command_ += (
             " && python3 -m pip install"
             f"{ ' --upgrade' if upgrade_venv else '' } "
-            f"{ ' '.join( modules_to_install ) }" )
+            f"{ 'pip ' + ' '.join( modules_to_install ) }" )
 
     if command:
         command_ = f"{ command_ } && { command }"
@@ -194,37 +225,6 @@ def print_stdout_stderr_return_code(
         print( f"\n\nReturn code: { return_code }" )
 
     return return_code == 0
-
-
-def get_parser(
-    description,
-    arg_upgrade_venv = False ):
-    '''
-    Create an argument parser:
-        The program name is the source file name without the .py extension.
-        The usage includes the -m parameter for module.
-
-    If arg_upgrade_venv is True, the optional argument --upgrade-venv will be
-    added to the argument parser (a boolean with default value of True).
-    If the caller subsequently calls python_run(), the value of --upgrade-venv
-    can be passed as the value for the parameter upgrade_venv.
-    '''
-    module = sys.argv[ 0 ].split( '/' )[ -1 ].split( '.' )[ 0 ]
-
-    parser = (
-        argparse.ArgumentParser(
-            prog = module,
-            usage = f"python3 -m { module } [options]",
-            description = description,
-            formatter_class = argparse.ArgumentDefaultsHelpFormatter ) )
-
-    if arg_upgrade_venv:
-        parser.add_argument(
-            "--upgrade-venv",
-            action = "store_true",
-            help = "If present, the venv's modules will be upgraded." )
-
-    return parser
 
 
 def get_pyprojectbase_toml_config():
