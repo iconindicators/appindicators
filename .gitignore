@@ -1,11 +1,13 @@
-.gitignore
+.settings/
+__pycache__
+release/
+
 .project
 .pydevproject
-.settings
-
-__pycache__
 
 indicatorfortune/src/indicatorfortune/indicatorbase.py
+
+indicatorgithubstatistics/src/indicatorgithubstatistics/indicatorbase.py
 
 indicatorlunar/src/indicatorlunar/indicatorbase.py
 indicatorlunar/src/indicatorlunar/planets.bsp
@@ -33,4 +35,3 @@ indicatortide/tools/GESLA4_ALL.csv
 
 indicatorvirtualbox/src/indicatorvirtualbox/indicatorbase.py
 
-release
