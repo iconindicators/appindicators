@@ -71,13 +71,28 @@ if __name__ == "__main__":
         f"../{ Path.cwd().parts[ -1 ] }" )
 
     command_sort = (
-        "sort --output=pylint.txt -t ':' --key=4,4 --key=1,1 --key=2,2n pylint.txt" )
+        "sort "
+        "--output=pylint.txt "
+        "-t ':' "
+        "--key=4,4 --key=1,1 --key=2,2n "
+        "pylint.txt" )
+
+    command = f"{ command_pylint } ; { command_sort }" # Must be ; not && otherwise will stop.
+
+    parser = utils.get_parser( "Run pylint over the source tree." )
+
+    utils.add_argument_upgrade_venv_to_parser( parser )
+
+    arguments = parser.parse_args()
+
+    modules_to_install = [
+        "pylint" ]
 
     result = (
         utils.python_run(
-            f"{ command_pylint } ; { command_sort }", # Must be ; not && otherwise will stop.
-            utils.VENV_RUN,
-            "pylint",
-            upgrade_venv = True ) )
+            command,
+            utils.VENV_BUILD,
+            *modules_to_install,
+            upgrade_venv = arguments.upgrade_venv ) )
 
     utils.print_stdout_stderr_return_code( *result )
