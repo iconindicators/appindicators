@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatortide 1.0.34\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-12-19 13:46+1100\n"
+"POT-Creation-Date: 2026-12-20 06:13+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13667,27 +13667,27 @@ msgstr ""
 msgid "LOW"
 msgstr ""
 
-#: indicatortide.py:443
+#: indicatortide.py:436
 msgid "Select a tide gauge from the map."
 msgstr ""
 
-#: indicatortide.py:473
+#: indicatortide.py:466
 msgid "Country"
 msgstr ""
 
-#: indicatortide.py:487
+#: indicatortide.py:480
 msgid "Tide gauge:"
 msgstr ""
 
-#: indicatortide.py:498
+#: indicatortide.py:491
 msgid "Tide Gauges"
 msgstr ""
 
-#: indicatortide.py:506
+#: indicatortide.py:499
 msgid "Date format"
 msgstr ""
 
-#: indicatortide.py:512
+#: indicatortide.py:505
 msgid ""
 "Formatting options for the date:\n"
 "\n"
@@ -13696,11 +13696,11 @@ msgid ""
 "Leave empty to reset back to default."
 msgstr ""
 
-#: indicatortide.py:523
+#: indicatortide.py:516
 msgid "Time format"
 msgstr ""
 
-#: indicatortide.py:529
+#: indicatortide.py:522
 msgid ""
 "Formatting options for the time:\n"
 "\n"
@@ -13709,21 +13709,21 @@ msgid ""
 "Leave empty to reset back to default."
 msgstr ""
 
-#: indicatortide.py:541
+#: indicatortide.py:534
 msgid "Tide reading format"
 msgstr ""
 
-#: indicatortide.py:550
+#: indicatortide.py:543
 msgid ""
 "Each tide reading is specified using:\n"
 "\n"
 msgstr ""
 
-#: indicatortide.py:565
+#: indicatortide.py:558
 msgid "Show tide readings in metres"
 msgstr ""
 
-#: indicatortide.py:567
+#: indicatortide.py:560
 msgid ""
 "Show tide readings in metres;\n"
 "otherwise in feet.\n"
@@ -13733,32 +13733,32 @@ msgid ""
 "gauge's datum."
 msgstr ""
 
-#: indicatortide.py:579
+#: indicatortide.py:572
 msgid "Show as submenus"
 msgstr ""
 
-#: indicatortide.py:580
+#: indicatortide.py:573
 msgid "Show each day's tides in a submenu."
 msgstr ""
 
-#: indicatortide.py:588
+#: indicatortide.py:581
 msgid "Except first day"
 msgstr ""
 
-#: indicatortide.py:589
+#: indicatortide.py:582
 msgid "Show the first day's tide in full."
 msgstr ""
 
-#: indicatortide.py:607
+#: indicatortide.py:600
 msgid "General"
 msgstr ""
 
-#: indicatortide.py:735
+#: indicatortide.py:728
 #, python-brace-format
 msgid "Latitude {0}"
 msgstr ""
 
-#: indicatortide.py:736
+#: indicatortide.py:729
 #, python-brace-format
 msgid "Longitude {0}"
 msgstr ""
