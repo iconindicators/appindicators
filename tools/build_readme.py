@@ -23,10 +23,9 @@ from . import utils
 
 
 if __name__ == "__main__":
-    parser = (
-        utils.get_parser(
-            "Build the README.md for the project.",
-            arg_upgrade_venv = True ) )
+    parser = utils.get_parser( "Build the README.md for the project." )
+
+    utils.add_argument_upgrade_venv_to_parser( parser )
 
     arguments = parser.parse_args()
 
@@ -35,8 +34,7 @@ if __name__ == "__main__":
         "tools.utils_readme.build_readme_for_project()\"" )
 
     modules_to_install = [
-        utils.get_pygobject(),
-        "readme_renderer[md]" ]
+        utils.get_pygobject() ] # Required as functions from indicatorbase are called.
 
     result = (
         utils.python_run(
