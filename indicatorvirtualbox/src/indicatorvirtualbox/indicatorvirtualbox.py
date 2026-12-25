@@ -573,7 +573,7 @@ class IndicatorVirtualBox( IndicatorBase ):
                         ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
 
                 if is_running:
-                    self.process_run( 
+                    self.process_run(
                         f"{ IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_FOCUS }"
                         " 'VirtualBox Manager'" )
 
