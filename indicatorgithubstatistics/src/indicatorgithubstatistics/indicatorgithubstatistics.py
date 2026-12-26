@@ -969,8 +969,8 @@ class IndicatorGitHubStatistics( IndicatorBase ):
                     "organisation/user and repository will\n" +
                     "be combined.\n\n" +
                     "Only applies when both organisation/user\n" +
-                    "and repository are shown as flat or both\n" +
-                    "are not shown as flat." ),
+                    "and repository are shown as flat or\n" +
+                    "not shown as flat." ),
                 sensitive =
                     self._both_show_checkbuttons_have_same_active_value(
                         show_organisations_users_flat_checkbutton,
