@@ -264,15 +264,15 @@ class IndicatorTest( IndicatorBase ):
 
         self.create_and_append_menuitem(
             submenu,
-            _( "Menu item with a bullet" ),
-            indent = ( 2, 0 ),
-            text_before_indent = self.SYMBOL_BULLET )
-
-        self.create_and_append_menuitem(
-            submenu,
             _( "Menu item with a space" ),
             indent = ( 2, 0 ),
             text_before_indent = self.SYMBOL_EN_SPACE )
+
+        self.create_and_append_menuitem(
+            submenu,
+            _( "Menu item with a bullet" ),
+            indent = ( 2, 0 ),
+            text_before_indent = self.SYMBOL_BULLET )
 
         self.create_and_append_menuitem(
             menu,
