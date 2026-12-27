@@ -315,7 +315,8 @@ class IndicatorBase( ABC ):
 
 
     @staticmethod
-    def versiontuple( version_x_y_z ):
+    def versiontuple(
+        version_x_y_z ):
         '''
         Version numbers for all indicators are well behaved,
         following a numerical format of x.y.z and always increasing.
@@ -3732,7 +3733,12 @@ class IndicatorBase( ABC ):
         If an exception occurs, a log entry will be made.
         '''
 
-        def log( command, stdout_, stderr_, return_code ):
+        def log(
+            command,
+            stdout_,
+            stderr_,
+            return_code ):
+
             if IndicatorBase._LOGGING_INITIALISED:
                 logging.error( f"Error running: { command }" )
                 if stdout_:

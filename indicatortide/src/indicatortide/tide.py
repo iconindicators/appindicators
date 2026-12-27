@@ -22,7 +22,12 @@
 class Reading():
     ''' Information for a single tidal event. '''
 
-    def __init__( self, date, time, is_high, level ):
+    def __init__(
+        self,
+        date,
+        time,
+        is_high,
+        level ):
         '''
         date: Date of reading, as a string, YYYY-MM-DD.
         time: Time of reading, as a string, HH:MM.

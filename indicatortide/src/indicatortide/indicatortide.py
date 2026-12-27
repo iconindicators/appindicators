@@ -110,7 +110,9 @@ class IndicatorTide( IndicatorBase ):
                 comment = "#" ) )
 
 
-    def update( self, menu ):
+    def update(
+        self,
+        menu ):
         '''
         Refresh the indicator.
         '''
@@ -129,7 +131,11 @@ class IndicatorTide( IndicatorBase ):
         return ( just_after_midnight - today ).total_seconds()
 
 
-    def _build_menu( self, menu, tidal_readings ):
+    def _build_menu(
+        self,
+        menu,
+        tidal_readings ):
+
         self.create_and_append_menuitem(
             menu,
             TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ self.tide_gauge_name ] )
@@ -153,7 +159,12 @@ class IndicatorTide( IndicatorBase ):
             self._create_menu_flat( tidal_readings, menu, indent )
 
 
-    def _create_menu_flat( self, tidal_readings, menu, indent ):
+    def _create_menu_flat(
+        self,
+        tidal_readings,
+        menu,
+        indent ):
+
         today_date = ""
         for reading in tidal_readings:
             if today_date != reading.get_date():
@@ -187,7 +198,12 @@ class IndicatorTide( IndicatorBase ):
                 shown_today = True
 
 
-    def _create_menu_sub( self, tidal_readings, menu, indent ):
+    def _create_menu_sub(
+        self,
+        tidal_readings,
+        menu,
+        indent ):
+
         today_date = ""
         shown_today = False
         submenu = None # Only declared here to keep the compiler happy.
@@ -267,7 +283,10 @@ class IndicatorTide( IndicatorBase ):
         return reading_date_as_date.strftime( self.date_format )
 
 
-    def _split_tidal_readings_after_first_date( self, tidal_readings ):
+    def _split_tidal_readings_after_first_date(
+        self,
+        tidal_readings ):
+
         first_date_deadings = [ ]
         after_first_date_readings = [ ]
         for tidal_reading in tidal_readings:
@@ -823,7 +842,9 @@ class IndicatorTide( IndicatorBase ):
                 ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
 
         try:
-            def distance( latitude_longitude_1, latitude_longitude_2 ):
+            def distance(
+                latitude_longitude_1,
+                latitude_longitude_2 ):
                 '''
                 Compute the distance between two locations using the Haversine
                 formula:
@@ -866,7 +887,9 @@ class IndicatorTide( IndicatorBase ):
         return tide_gauge_name
 
 
-    def load_config( self, config ):
+    def load_config(
+        self,
+        config ):
         '''
         Load configuration.
         '''
