@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatortest 1.0.21\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-07-05 15:24+1000\n"
+"POT-Creation-Date: 2026-12-27 18:50+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -96,11 +96,11 @@ msgid "Radio menu item"
 msgstr ""
 
 #: indicatortest.py:267
-msgid "Menu item with a bullet"
+msgid "Menu item with a space"
 msgstr ""
 
 #: indicatortest.py:273
-msgid "Menu item with a space"
+msgid "Menu item with a bullet"
 msgstr ""
 
 #: indicatortest.py:279

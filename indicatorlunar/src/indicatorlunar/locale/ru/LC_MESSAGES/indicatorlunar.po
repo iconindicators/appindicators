@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorlunar 1.0.104\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-08-20 08:39+1000\n"
+"POT-Creation-Date: 2026-12-27 21:42+1100\n"
 "PO-Revision-Date: 2025-07-25 15:40+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -1066,23 +1066,23 @@ msgstr "ВРЕМЯ ВОСХОДА"
 msgid "SET TIME"
 msgstr "ВРЕМЯ ЗАХОДА"
 
-#: eclipse.py:507
+#: eclipse.py:505
 msgid "Annular"
 msgstr "Кольцеобразное"
 
-#: eclipse.py:510
+#: eclipse.py:508
 msgid "Hybrid (Annular/Total)"
 msgstr "Кольцеобразно-полное"
 
-#: eclipse.py:513
+#: eclipse.py:511
 msgid "Partial"
 msgstr "Частное"
 
-#: eclipse.py:516
+#: eclipse.py:514
 msgid "Penumbral"
 msgstr "Полутеневое"
 
-#: eclipse.py:519
+#: eclipse.py:517
 msgid "Total"
 msgstr "Полное"
 
