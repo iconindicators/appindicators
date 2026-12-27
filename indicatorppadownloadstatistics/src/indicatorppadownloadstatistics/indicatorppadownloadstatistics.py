@@ -848,51 +848,6 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
         dialog.destroy()
 
 
-    def _upgrade_1_0_81(
-        self,
-        ppas,
-        filters ):
-        '''
-        In version 1.0.81, PPAs changed from
-            user | name | series | architecture
-        to
-            user | name | filter
-        and filters which had the format
-            user | name | series | architecture | filter text
-        no longer exist.
-        '''
-        for ppa in ppas:
-            user = ppa[ IndicatorPPADownloadStatistics.COLUMN_USER ]
-            name = ppa[ IndicatorPPADownloadStatistics.COLUMN_NAME ]
-
-            no_duplicate_found = True
-            for ppa_ in self.ppas:
-                if ppa_.get_name() == name and ppa_.get_user() == user:
-                    no_duplicate_found = False
-                    break
-
-            if no_duplicate_found:
-                self.ppas.append( PPA( user, name ) )
-
-        for filter_ in filters:
-            user = filter_[ 0 ] # Indices of old format.
-            name = filter_[ 1 ]
-            filter_text = filter_[ 4 ]
-
-            for ppa in self.ppas:
-                if ppa.get_name() == name and ppa.get_user() == user:
-                    if ppa.is_filter_empty():
-                        ppa.set_filters( filter_text )
-
-                    else:
-                        ppa.set_filters(
-                            list( set( filter_text + ppa.get_filters() ) ) )
-
-                    break
-
-        self.request_save_config( 1 )
-
-
     def load_config(
         self,
         config ):
@@ -921,22 +876,15 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
 
         ppas = config.get( IndicatorPPADownloadStatistics.CONFIG_PPAS, [ ] )
 
-        version_from_config = (
-            self.versiontuple( self.get_version_from_config( config ) ) )
-
         self.ppas = [ ]
-        if version_from_config < self.versiontuple( "1.0.81" ):
-            self._upgrade_1_0_81( ppas, config.get( "filters", [ ] ) )
+        for ppa in ppas:
+            self.ppas.append(
+                PPA(
+                    ppa[ IndicatorPPADownloadStatistics.COLUMN_USER ],
+                    ppa[ IndicatorPPADownloadStatistics.COLUMN_NAME ] ) )
 
-        else:
-            for ppa in ppas:
-                self.ppas.append(
-                    PPA(
-                        ppa[ IndicatorPPADownloadStatistics.COLUMN_USER ],
-                        ppa[ IndicatorPPADownloadStatistics.COLUMN_NAME ] ) )
-
-                self.ppas[ -1 ].set_filters(
-                    ppa[ IndicatorPPADownloadStatistics.COLUMN_FILTER_TEXT ] )
+            self.ppas[ -1 ].set_filters(
+                ppa[ IndicatorPPADownloadStatistics.COLUMN_FILTER_TEXT ] )
 
         response = Gtk.ResponseType.NO
         if len( self.ppas ) == 0:
