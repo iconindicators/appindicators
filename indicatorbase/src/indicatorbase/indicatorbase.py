@@ -254,6 +254,7 @@ class IndicatorBase( ABC ):
         logging.basicConfig(
             format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
             level = logging.DEBUG,
+            force = True, # Ensure this config takes precedence (rather than pyTMD).
             handlers = [
                 TruncatedFileHandler(
                     Path.home() / ( self.indicator_name + ".log" ) ) ] )
