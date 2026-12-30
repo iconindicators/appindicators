@@ -298,7 +298,7 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
         self_links = [ ]
         next_collection_link = "next_collection_link"
         while True:
-            json = self.get_json( url )
+            json = self.get_json( url, logger = self.get_logging() )
             if json is None:
                 ppa.set_status( PPA.Status.ERROR_NETWORK )
                 break
@@ -366,7 +366,7 @@ class IndicatorPPADownloadStatistics( IndicatorBase ):
             error = ppa.has_status_error( ignore_other = True )
 
         if not error:
-            download_count = self.get_json( url )
+            download_count = self.get_json( url, logger = self.get_logging() )
             if download_count is None:
                 with lock:
                     ppa.set_status( PPA.Status.ERROR_NETWORK )

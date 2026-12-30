@@ -839,7 +839,8 @@ class IndicatorTide( IndicatorBase ):
         result = (
             self.process_run(
                 "curl -s https://ipinfo.io | grep loc",
-                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                ignore_stderr_and_non_zero_return_code = True,
+                logger = self.get_logging() )[ 0 ] )
 
         try:
             def distance(

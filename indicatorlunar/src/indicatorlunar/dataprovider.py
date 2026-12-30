@@ -35,9 +35,12 @@ class DataProvider( ABC ):
     @abstractmethod
     def download(
         filename,
+        logger,
         *args ):
         '''
         Download data and save to file.
+
+        Logger may be None.
 
         Return True on success; false otherwise with optional log.
         '''

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorfortune 1.0.47\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-06-18 15:35+1000\n"
+"POT-Creation-Date: 2026-12-30 23:20+1100\n"
 "PO-Revision-Date: 2025-07-25 12:39+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -54,27 +54,27 @@ msgstr "История"
 msgid "WARNING. . ."
 msgstr "ПРЕДУПРЕЖДЕНИЕ. . ."
 
-#: indicatorfortune.py:154
+#: indicatorfortune.py:158
 msgid "Ensure enabled fortunes contain data!"
 msgstr "Убедитесь, что включённые файлы изречений содержат данные!"
 
-#: indicatorfortune.py:175
+#: indicatorfortune.py:179
 msgid "No enabled fortunes have a valid location!"
 msgstr "Неверно заданы пути у включённых файлов изречений!"
 
-#: indicatorfortune.py:178
+#: indicatorfortune.py:182
 msgid "No fortunes are enabled!"
 msgstr "Ни один из файлов изречений не включён!"
 
-#: indicatorfortune.py:241
+#: indicatorfortune.py:245
 msgid "Fortune History for Session"
 msgstr "История изречений"
 
-#: indicatorfortune.py:278
+#: indicatorfortune.py:282
 msgid "Fortune"
 msgstr "Файл изречений"
 
-#: indicatorfortune.py:280
+#: indicatorfortune.py:284
 msgid ""
 "Double click to edit a fortune.\n"
 "\n"
@@ -87,55 +87,55 @@ msgstr ""
 "Файлы изречений, которые не могут быть\n"
 "найдены, отображаются курсивом."
 
-#: indicatorfortune.py:283
+#: indicatorfortune.py:287
 msgid "Choose a fortune .dat file"
 msgstr "Выберите файл .dat с изречениями"
 
-#: indicatorfortune.py:284
+#: indicatorfortune.py:288
 msgid "This fortune already exists!"
 msgstr "Этот файл изречений уже существует!"
 
-#: indicatorfortune.py:285
+#: indicatorfortune.py:289
 msgid "This is a system fortune and cannot be modified."
 msgstr "Системный файл с изречениями не может быть изменён."
 
-#: indicatorfortune.py:286
+#: indicatorfortune.py:290
 msgid "Add a new fortune."
 msgstr "Добавить новый файл изречений."
 
-#: indicatorfortune.py:287
+#: indicatorfortune.py:291
 msgid "Remove the selected fortune."
 msgstr "Удалить выбранный файл изречений."
 
-#: indicatorfortune.py:288
+#: indicatorfortune.py:292
 msgid "This is a system fortune and cannot be removed."
 msgstr "Системный файл с изречениями не может быть удалён."
 
-#: indicatorfortune.py:289
+#: indicatorfortune.py:293
 msgid "Remove the selected fortune?"
 msgstr "Удалить выбранный файл изречений?"
 
-#: indicatorfortune.py:292
+#: indicatorfortune.py:296
 msgid "Fortunes"
 msgstr "Файлы изречений"
 
-#: indicatorfortune.py:302
+#: indicatorfortune.py:306
 msgid "How often a fortune is displayed."
 msgstr "Насколько часто показываются изречения."
 
-#: indicatorfortune.py:304
+#: indicatorfortune.py:308
 msgid "Refresh interval (minutes)"
 msgstr "Интервал обновления (в минутах)"
 
-#: indicatorfortune.py:315
+#: indicatorfortune.py:319
 msgid "The summary text for the notification."
 msgstr "Текст заголовка всплывающего сообщения."
 
-#: indicatorfortune.py:320
+#: indicatorfortune.py:324
 msgid "Notification summary"
 msgstr "Заголовок сообщения"
 
-#: indicatorfortune.py:331
+#: indicatorfortune.py:335
 msgid ""
 "If the fortune exceeds the limit,\n"
 "a new fortune is created.\n"
@@ -153,26 +153,26 @@ msgstr ""
 "будут пропущены, что вызовет чрезмерное\n"
 "обращение к программе 'fortune'."
 
-#: indicatorfortune.py:341
+#: indicatorfortune.py:345
 msgid "Message character limit"
 msgstr "Лимит количества символов"
 
-#: indicatorfortune.py:346
+#: indicatorfortune.py:350
 msgid "Middle mouse click of the icon"
 msgstr "Щелчок средней кнопкой мыши по значку"
 
-#: indicatorfortune.py:362
+#: indicatorfortune.py:366
 msgid "Show a new fortune"
 msgstr "Показать новое изречение"
 
-#: indicatorfortune.py:377
+#: indicatorfortune.py:381
 msgid "Copy current fortune to clipboard"
 msgstr "Скопировать последнее изречение в буфер"
 
-#: indicatorfortune.py:393
+#: indicatorfortune.py:397
 msgid "Show current fortune"
 msgstr "Показать последнее изречение"
 
-#: indicatorfortune.py:405
+#: indicatorfortune.py:409
 msgid "General"
 msgstr "Общие"

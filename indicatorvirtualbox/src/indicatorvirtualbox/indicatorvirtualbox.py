@@ -341,7 +341,8 @@ class IndicatorVirtualBox( IndicatorBase ):
         virtual_machines = (
             self.process_run(
                 command,
-                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                ignore_stderr_and_non_zero_return_code = True,
+                logger = self.get_logging() )[ 0 ] )
 
         if uuid not in virtual_machines:
             message = _(
@@ -355,7 +356,8 @@ class IndicatorVirtualBox( IndicatorBase ):
         else:
             self.process_run(
                 self.get_start_command( uuid ).replace( "%VM%", uuid ) + " &",
-                capture_output = False )
+                capture_output = False,
+                logger = self.get_logging() )
 
 
     def bring_window_to_front(
@@ -372,7 +374,11 @@ class IndicatorVirtualBox( IndicatorBase ):
         '''
         found = False
         if self.is_session_type_x11():
-            all_windows = self.process_run( "wmctrl -l" )[ 0 ]
+            all_windows = (
+                self.process_run(
+                    "wmctrl -l",
+                    logger = self.get_logging() )[ 0 ] )
+
             for window in all_windows.splitlines():
                 window_information = window.split( maxsplit = 3 )
                 window_name = window_information[ 3 ]
@@ -384,14 +390,18 @@ class IndicatorVirtualBox( IndicatorBase ):
                     #
                     # Therefore, show every match; hopefully in most cases
                     # there will only be one match.
-                    self.process_run( f"wmctrl -i -a { window_information[ 0 ] }" )
+                    self.process_run(
+                        f"wmctrl -i -a { window_information[ 0 ] }",
+                        logger = self.get_logging() )
+
                     found = True
 
         elif self.is_session_type_wayland():
             if self.is_desktop_budgie():
                 all_windows = (
                     self.process_run(
-                        IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_LIST )[ 0 ] )
+                        IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_LIST,
+                        logger = self.get_logging() )[ 0 ] )
 
                 for window in all_windows.splitlines():
                     window_information = window.split( ": " )
@@ -410,7 +420,8 @@ class IndicatorVirtualBox( IndicatorBase ):
                         # there will only be one match.
                         self.process_run(
                             f"{ IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_FOCUS }"
-                            f" title:'{ window_information[ 1 ] }'" )
+                            f" title:'{ window_information[ 1 ] }'",
+                            logger = self.get_logging() )
 
                         found = True
 
@@ -427,7 +438,12 @@ class IndicatorVirtualBox( IndicatorBase ):
                 # Unfortunately the extension will only activate the first
                 # match; hopefully there will not be many cases in which virtual
                 # machines have identical or partially matching names.
-                if "true" in self.process_run( command )[ 0 ]:
+                result = (
+                    self.process_run(
+                        command,
+                        logger = self.get_logging() )[ 0 ] )
+
+                if "true" in result:
                     found = True
 
         if not found:
@@ -512,8 +528,11 @@ class IndicatorVirtualBox( IndicatorBase ):
 
         def start_virtualbox_manager():
             self.process_run(
-                self.process_run( "which VirtualBox" )[ 0 ] + " &",
-                capture_output = False )
+                self.process_run(
+                    "which VirtualBox",
+                    logger = self.get_logging() )[ 0 ] + " &",
+                capture_output = False,
+                logger = self.get_logging() )
 
 
         # The text of the title of the Oracle VirtualBox manager is version and
@@ -540,7 +559,8 @@ class IndicatorVirtualBox( IndicatorBase ):
             all_windows = (
                 self.process_run(
                     "wmctrl -l",
-                    ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                    ignore_stderr_and_non_zero_return_code = True,
+                    logger = self.get_logging() )[ 0 ] )
 
             for window in all_windows.splitlines():
                 information = window.split( maxsplit = 3 )
@@ -551,7 +571,10 @@ class IndicatorVirtualBox( IndicatorBase ):
                     title.startswith( virtual_box_manager_title_6 ) )
 
                 if found:
-                    self.process_run( f"wmctrl -ia { information[ 0 ] }" )
+                    self.process_run(
+                        f"wmctrl -ia { information[ 0 ] }",
+                        logger = self.get_logging() )
+
                     activated = True
                     break
 
@@ -570,12 +593,14 @@ class IndicatorVirtualBox( IndicatorBase ):
                 is_running = (
                     self.process_run(
                         command,
-                        ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                        ignore_stderr_and_non_zero_return_code = True,
+                        logger = self.get_logging() )[ 0 ] )
 
                 if is_running:
                     self.process_run(
                         f"{ IndicatorVirtualBox.COMMAND_WLRCTL_TOPLEVEL_FOCUS }"
-                        " 'VirtualBox Manager'" )
+                        " 'VirtualBox Manager'",
+                        logger = self.get_logging() )
 
                 else:
                     start_virtualbox_manager()
@@ -585,13 +610,21 @@ class IndicatorVirtualBox( IndicatorBase ):
                     f"{ IndicatorVirtualBox.COMMAND_ACTIVATE_WINDOW_BY_TITLE }"
                     f" '{ virtual_box_manager_title_7 }'" )
 
-                result = self.process_run( command )[ 0 ]
+                result = (
+                    self.process_run(
+                        command,
+                        logger = self.get_logging() )[ 0 ] )
+
                 if "false" in result:
                     command = (
                         f"{ IndicatorVirtualBox.COMMAND_ACTIVATE_WINDOW_BY_TITLE }"
                         f" '{ virtual_box_manager_title_6 }'" )
 
-                    result = self.process_run( command )[ 0 ]
+                    result = (
+                        self.process_run(
+                            command,
+                            logger = self.get_logging() )[ 0 ] )
+
                     if "false" in result:
                         start_virtualbox_manager()
 
@@ -602,7 +635,11 @@ class IndicatorVirtualBox( IndicatorBase ):
         corresponding running virtual machine UUIDs.
         '''
         command = "VBoxManage list runningvms"
-        running_vms = self.process_run( command )[ 0 ]
+        running_vms = (
+            self.process_run(
+                command,
+                logger = self.get_logging() )[ 0 ] )
+
         names = [ ]
         uuids = [ ]
         for line in running_vms.splitlines():
@@ -626,7 +663,8 @@ class IndicatorVirtualBox( IndicatorBase ):
         virtual_machines_running = (
             self.process_run(
                 "VBoxManage list runningvms | grep " + uuid,
-                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                ignore_stderr_and_non_zero_return_code = True,
+                logger = self.get_logging() )[ 0 ] )
 
         return uuid in virtual_machines_running
 
@@ -665,7 +703,12 @@ class IndicatorVirtualBox( IndicatorBase ):
 
         top_group = Group( "" )
         command = "VBoxManage list vms --long"
-        for line in self.process_run( command )[ 0 ].splitlines():
+        result = (
+            self.process_run(
+                command,
+                logger = self.get_logging() )[ 0 ].splitlines() )
+
+        for line in result:
             if line.startswith( "Name:" ):
                 name = line.split( "Name:" )[ 1 ].strip()
 
@@ -688,7 +731,8 @@ class IndicatorVirtualBox( IndicatorBase ):
         which_vboxmanage = (
             self.process_run(
                 "which VBoxManage",
-                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                ignore_stderr_and_non_zero_return_code = True,
+                logger = self.get_logging() )[ 0 ] )
 
         return which_vboxmanage.find( "VBoxManage" ) > -1
 

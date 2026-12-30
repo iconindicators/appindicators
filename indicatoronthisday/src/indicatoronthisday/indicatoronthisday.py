@@ -268,7 +268,8 @@ class IndicatorOnThisDay( IndicatorBase ):
             " -A 366" )
 
         events_sorted_by_date = [ ]
-        for line in self.process_run( command )[ 0 ].splitlines():
+        result = self.process_run( command, logger = self.get_logging() )[ 0 ]
+        for line in result.splitlines():
             if line.startswith( '\t' ): # Continuation of the previous event.
                 date_ = events_sorted_by_date[ -1 ].get_date()
 

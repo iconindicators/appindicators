@@ -36,11 +36,14 @@ class DataProviderApparentMagnitude( DataProvider ):
     @staticmethod
     def download(
         filename,
+        logger,
         is_comet,
         apparent_magnitude_maximum ):
         '''
         Download apparent magnitude data for comets and minor planets and save
         to the given filename.
+
+        Logger may be None.
         '''
         if is_comet:
             # COBS does not provide apparent magnitude data.
@@ -51,7 +54,9 @@ class DataProviderApparentMagnitude( DataProvider ):
         else:
             downloaded = (
                 DataProviderApparentMagnitude._download_from_lowell(
-                    filename, apparent_magnitude_maximum ) )
+                    filename,
+                    logger,
+                    apparent_magnitude_maximum ) )
 
         return downloaded
 
@@ -59,6 +64,7 @@ class DataProviderApparentMagnitude( DataProvider ):
     @staticmethod
     def _download_from_lowell(
         filename,
+        logger,
         apparent_magnitude_maximum ):
         '''
         Download apparent magnitude data for minor planets from Lowell Minor
@@ -108,7 +114,7 @@ class DataProviderApparentMagnitude( DataProvider ):
             "query": query,
             "variables": variables }
 
-        json = IndicatorBase.get_json( url, data = data )
+        json = IndicatorBase.get_json( url, data = data, logger = logger )
         downloaded = False
         if json:
             downloaded = True

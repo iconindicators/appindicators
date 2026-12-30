@@ -487,6 +487,7 @@ class IndicatorLunar( IndicatorBase ):
                 download_successful = (
                     download_data_function(
                         download_data_filename,
+                        self.get_logging(),
                         *download_data_additional_arguments ) )
 
                 if download_successful:
@@ -1286,7 +1287,11 @@ class IndicatorLunar( IndicatorBase ):
 
         def comet_on_click_function(
             menuitem ):
-            json = self.get_json( menuitem.get_name() )
+            json = (
+                self.get_json(
+                    menuitem.get_name(),
+                    logger = self.get_logging() ) )
+
             if json:
                 webbrowser.open(
                     f"{ IndicatorLunar.SEARCH_URL_COMET_ID }"

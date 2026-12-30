@@ -36,9 +36,14 @@ class DataProviderOrbitalElement( DataProvider ):
     @staticmethod
     def download(
         filename,
+        logger,
         orbital_element_data_type,
         apparent_magnitude_maximum ):
-        ''' Download orbital element data and save to the given filename. '''
+        '''
+        Download orbital element data and save to the given filename.
+
+        Logger may be None.
+        '''
         is_comet = (
             orbital_element_data_type in {
                 OrbitalElement.DataType.SKYFIELD_COMET,
@@ -62,6 +67,7 @@ class DataProviderOrbitalElement( DataProvider ):
         return (
             getattr( DataProviderOrbitalElement, download_function )(
                 filename,
+                logger,
                 orbital_element_data_type,
                 apparent_magnitude_maximum ) )
 
@@ -69,6 +75,7 @@ class DataProviderOrbitalElement( DataProvider ):
     @staticmethod
     def _download_from_lowell_minor_planet_services(
         filename,
+        logger,
         orbital_element_data_type,
         apparent_magnitude_maximum ):
         '''
@@ -125,7 +132,7 @@ class DataProviderOrbitalElement( DataProvider ):
             "query": query,
             "variables": variables }
 
-        json = IndicatorBase.get_json( url, data = data )
+        json = IndicatorBase.get_json( url, data = data, logger = logger )
         downloaded = False
         if json:
             downloaded = True
@@ -360,6 +367,7 @@ class DataProviderOrbitalElement( DataProvider ):
     @staticmethod
     def _download_from_comet_observation_database(
         filename,
+        logger,
         orbital_element_data_type,
         apparent_magnitude_maximum ):
         '''
@@ -379,7 +387,7 @@ class DataProviderOrbitalElement( DataProvider ):
         else:
             url += "&format=ephem"
 
-        return IndicatorBase.download( url, filename )
+        return IndicatorBase.download( url, filename, logger )
 
 
     @staticmethod

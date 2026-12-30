@@ -34,13 +34,16 @@ class DataProviderGeneralPerturbation( DataProvider ):
 
     @staticmethod
     def download(
-        filename ):
+        filename,
+        logger ):
         '''
         Download general perturbation data from Celestrak and save to the
         given filename.
+
+        Logger may be None.
         '''
         url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=xml"
-        return IndicatorBase.download( url, filename )
+        return IndicatorBase.download( url, filename, logger )
 
 
     @staticmethod

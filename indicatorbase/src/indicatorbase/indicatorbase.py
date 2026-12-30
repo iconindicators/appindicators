@@ -158,8 +158,6 @@ class IndicatorBase( ABC ):
         'indicatorstardate',
         'indicatortest' )
 
-    _LOGGING_INITIALISED = False # Only available for indicators; not for tools.
-
     _TERMINALS_AND_EXECUTION_FLAGS = [ [ "gnome-terminal", "--" ] ]
     _TERMINALS_AND_EXECUTION_FLAGS.extend( [
         [ "konsole", "-e" ],
@@ -251,18 +249,12 @@ class IndicatorBase( ABC ):
         self.creditz = creditz
         self.debug = debug
 
-        logging.basicConfig(
-            format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-            level = logging.DEBUG,
-            force = True, # Ensure this config takes precedence (rather than pyTMD).
-            handlers = [
-                TruncatedFileHandler(
-                    Path.home() / ( self.indicator_name + ".log" ) ) ] )
-
-        IndicatorBase._LOGGING_INITIALISED = True
+        self.initialise_logging()
 
         self.current_desktop = (
-            self.process_run( "echo $XDG_CURRENT_DESKTOP" )[ 0 ] )
+            self.process_run(
+                "echo $XDG_CURRENT_DESKTOP",
+                logger = self.get_logging() )[ 0 ] )
 
         # Initialised when required.
         self.play_sound_complete_command = None
@@ -382,7 +374,11 @@ class IndicatorBase( ABC ):
 
 
     def _check_for_newer_version( self ):
-        data_json = self.get_json( self.get_project_url_releases_api() )
+        data_json = (
+            self.get_json(
+                self.get_project_url_releases_api(),
+                logger = self.get_logging() ) )
+
         version_github = ""
         if data_json:
             for item in data_json:
@@ -413,12 +409,15 @@ class IndicatorBase( ABC ):
     @staticmethod
     def get_json(
         url,
-        data = None ):
+        data = None,
+        logger = None ):
         '''
         Download JSON from a URL.
 
         If data is not None, the data is serialised to a JSON object and POSTed
         to the URL.
+
+        Optional logger may be passed in.
 
         On success, returns the JSON.
 
@@ -442,9 +441,9 @@ class IndicatorBase( ABC ):
                 json_ = json.loads( f.read().decode( "utf-8" ) )
 
         except ( HTTPError, URLError, TimeoutError ) as e:
-            if IndicatorBase._LOGGING_INITIALISED:
-                logging.error( f"Error downloading from { url }" )
-                logging.exception( e )
+            if logger is not None:
+                logger.error( f"Error downloading from { url }" )
+                logger.exception( e )
 
             json_ = None
 
@@ -454,8 +453,13 @@ class IndicatorBase( ABC ):
     @staticmethod
     def download(
         url,
-        filename ):
-        ''' Download the contents of the given URL and save to file. '''
+        filename,
+        logger = None ):
+        '''
+        Download the contents of the given URL and save to file.
+
+        Optional logger may be passed in.
+        '''
         try:
             with urlopen( url, timeout = IndicatorBase.TIMEOUT_IN_SECONDS ) as f_in:
                 IndicatorBase.write_text_file( filename, f_in.read().decode() )
@@ -463,9 +467,9 @@ class IndicatorBase( ABC ):
             downloaded = True
 
         except ( HTTPError, URLError, TimeoutError ) as e:
-            if IndicatorBase._LOGGING_INITIALISED:
-                logging.error( f"Error downloading from { url }" )
-                logging.exception( e )
+            if logger is not None:
+                logger.error( f"Error downloading from { url }" )
+                logger.exception( e )
 
             downloaded = False
 
@@ -753,6 +757,21 @@ class IndicatorBase( ABC ):
             self.write_text_file(
                 self._get_desktop_file_in_home_config_autostart(),
                 output )
+
+
+    def initialise_logging( self ):
+        logger = logging.getLogger( self.indicator_name )
+        logger.setLevel( logging.DEBUG )
+
+        handler = (
+            TruncatedFileHandler(
+                Path.home() / ( self.indicator_name + ".log" ) ) )
+
+        handler.setFormatter(
+            logging.Formatter(
+                "%(asctime)s - %(name)s - %(levelname)s - %(message)s" ) )
+
+        logger.addHandler( handler )
 
 
     def _initialise_system_bus_listeners( self ):
@@ -1234,7 +1253,9 @@ class IndicatorBase( ABC ):
         ''' Get the session type as required. '''
         if self.session_type is None:
             self.session_type = (
-                self.process_run( "echo $XDG_SESSION_TYPE" )[ 0 ] )
+                self.process_run(
+                    "echo $XDG_SESSION_TYPE",
+                    logger = self.get_logging() )[ 0 ] )
 
         return self.session_type
 
@@ -1284,13 +1305,15 @@ class IndicatorBase( ABC ):
         files = (
             self.process_run(
                 "ls $HOME/.local/share/gnome-shell/extensions",
-                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                ignore_stderr_and_non_zero_return_code = True,
+                logger = self.get_logging() )[ 0 ] )
 
         if extension not in files:
             files = (
                 self.process_run(
                     "ls /usr/share/gnome-shell/extensions",
-                    ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                    ignore_stderr_and_non_zero_return_code = True,
+                    logger = self.get_logging() )[ 0 ] )
 
             if extension not in files:
                 installed = False
@@ -1512,7 +1535,7 @@ class IndicatorBase( ABC ):
             #   https://github.com/bugaevc/wl-clipboard/pull/110
             #   https://github.com/bugaevc/wl-clipboard/pull/154
             command += "2>/dev/null"
-            self.process_run( command )
+            self.process_run( command, logger = self.get_logging() )
 
         else:
             selection = Gdk.SELECTION_CLIPBOARD
@@ -1529,7 +1552,10 @@ class IndicatorBase( ABC ):
         '''
         text_in_clipboard = None
         if self.is_session_type_wayland():
-            text_in_clipboard = self.process_run( "wl-paste" )[ 0 ]
+            text_in_clipboard = (
+                self.process_run(
+                    "wl-paste",
+                    logger = self.get_logging() )[ 0 ] )
 
         else:
             text_in_clipboard = (
@@ -1566,7 +1592,9 @@ class IndicatorBase( ABC ):
             #   wl-paste --primary
             # will throw an exception and is logged.
             stdout_, stderr_, return_code = (
-                self.process_run( "wl-paste --primary" ) )
+                self.process_run(
+                    "wl-paste --primary",
+                    logger = self.get_logging() ) )
 
             if stderr_ or return_code != 0:
                 text = None
@@ -1614,13 +1642,15 @@ class IndicatorBase( ABC ):
         result = (
             self.process_run(
                 "which gnome-shell",
-                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                ignore_stderr_and_non_zero_return_code = True,
+                logger = self.get_logging() )[ 0 ] )
 
         if len( result ) > 0:
             result = (
                 self.process_run(
                     "gnome-shell --version",
-                    ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                    ignore_stderr_and_non_zero_return_code = True,
+                    logger = self.get_logging() )[ 0 ] )
 
             try:
                 version = float( result.split()[ -1 ] )
@@ -1692,13 +1722,15 @@ class IndicatorBase( ABC ):
             command = (
                 self.process_run(
                     "which paplay",
-                    ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                    ignore_stderr_and_non_zero_return_code = True,
+                    logger = self.get_logging() )[ 0 ] )
 
             if len( command ) == 0:
                 command = (
                     self.process_run(
                         "which pw-play",
-                        ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                        ignore_stderr_and_non_zero_return_code = True,
+                        logger = self.get_logging() )[ 0 ] )
 
                 if len( command ) == 0:
                     command = None
@@ -1709,7 +1741,8 @@ class IndicatorBase( ABC ):
             file_ = (
                 self.process_run(
                     f"ls { complete_oga }",
-                    ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                    ignore_stderr_and_non_zero_return_code = True,
+                    logger = self.get_logging() )[ 0 ] )
 
             if len( file_ ) == 0:
                 file_ = None
@@ -3124,10 +3157,9 @@ class IndicatorBase( ABC ):
         return y
 
 
-    @staticmethod
-    def get_logging():
+    def get_logging( self ):
         ''' Return a handle to the logger. '''
-        return logging
+        return logging.getLogger( self.indicator_name )
 
 
     @staticmethod
@@ -3710,7 +3742,8 @@ class IndicatorBase( ABC ):
     def process_run(
         command,
         ignore_stderr_and_non_zero_return_code = False,
-        capture_output = True ):
+        capture_output = True,
+        logger = None ):
         '''
         Executes the command, returning the tuple:
             stdout
@@ -3732,24 +3765,27 @@ class IndicatorBase( ABC ):
         On False, stdout and stderr will be set to None and returned to the
         user along with the return code.
         If an exception occurs, a log entry will be made.
+
+        Optional logger may be passed in.
         '''
 
         def log(
             command,
             stdout_,
             stderr_,
-            return_code ):
+            return_code,
+            logger ):
 
-            if IndicatorBase._LOGGING_INITIALISED:
-                logging.error( f"Error running: { command }" )
+            if logger is not None:
+                logger.error( f"Error running: { command }" )
                 if stdout_:
-                    logging.error( f"stdout: { stdout_ }" )
+                    logger.error( f"stdout: { stdout_ }" )
 
                 if stderr_:
-                    logging.error( f"stderr: { stderr_ }" )
+                    logger.error( f"stderr: { stderr_ }" )
 
                 if return_code != 0:
-                    logging.error( f"Return code: { return_code }" )
+                    logger.error( f"Return code: { return_code }" )
 
 
         try:
@@ -3772,7 +3808,7 @@ class IndicatorBase( ABC ):
 
                 if not ignore_stderr_and_non_zero_return_code:
                     if stderr_ or return_code != 0:
-                        log( command, stdout_, stderr_, return_code )
+                        log( command, stdout_, stderr_, return_code, logger )
 
             else:
                 stdout_ = None
@@ -3783,7 +3819,7 @@ class IndicatorBase( ABC ):
             stdout_ = e.stdout.decode().strip()
             stderr_ = e.stderr.decode().strip()
             return_code = e.returncode
-            log( command, stdout_, stderr_, return_code )
+            log( command, stdout_, stderr_, return_code, logger )
 
         return stdout_, stderr_, return_code
 
@@ -3798,7 +3834,8 @@ class IndicatorBase( ABC ):
         timezone = (
             self.process_run(
                 command_timedatectl,
-                ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                ignore_stderr_and_non_zero_return_code = True,
+                logger = self.get_logging() )[ 0 ] )
 
         if timezone.startswith( "Timezone=" ):
             timezone = timezone.split( '=' )[ 1 ]
@@ -3808,7 +3845,8 @@ class IndicatorBase( ABC ):
             timezone = (
                 self.process_run(
                     command_cat,
-                    ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                    ignore_stderr_and_non_zero_return_code = True,
+                    logger = self.get_logging() )[ 0 ] )
 
         if len( timezone ) == 0:
             self.get_logging().warning(

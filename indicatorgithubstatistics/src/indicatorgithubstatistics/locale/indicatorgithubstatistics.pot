@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorgithubstatistics 1.0.0\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-12-27 18:50+1100\n"
+"POT-Creation-Date: 2026-12-30 23:20+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,47 +74,47 @@ msgstr ""
 msgid "Assets"
 msgstr ""
 
-#: indicatorgithubstatistics.py:877
+#: indicatorgithubstatistics.py:878
 msgid "Double click to edit a repository."
 msgstr ""
 
-#: indicatorgithubstatistics.py:878
+#: indicatorgithubstatistics.py:879
 msgid "Remove the selected repository."
 msgstr ""
 
-#: indicatorgithubstatistics.py:884 indicatorgithubstatistics.py:1261
+#: indicatorgithubstatistics.py:885 indicatorgithubstatistics.py:1262
 msgid "Organisation / User"
 msgstr ""
 
-#: indicatorgithubstatistics.py:885 indicatorgithubstatistics.py:1292
+#: indicatorgithubstatistics.py:886 indicatorgithubstatistics.py:1293
 msgid "Repository"
 msgstr ""
 
-#: indicatorgithubstatistics.py:886 indicatorgithubstatistics.py:1323
+#: indicatorgithubstatistics.py:887 indicatorgithubstatistics.py:1324
 msgid "Filter"
 msgstr ""
 
-#: indicatorgithubstatistics.py:910
+#: indicatorgithubstatistics.py:911
 msgid "Add"
 msgstr ""
 
-#: indicatorgithubstatistics.py:911
+#: indicatorgithubstatistics.py:912
 msgid "Remove"
 msgstr ""
 
-#: indicatorgithubstatistics.py:913
+#: indicatorgithubstatistics.py:914
 msgid "Add a new repository."
 msgstr ""
 
-#: indicatorgithubstatistics.py:937
+#: indicatorgithubstatistics.py:938
 msgid "Repositories"
 msgstr ""
 
-#: indicatorgithubstatistics.py:944
+#: indicatorgithubstatistics.py:945
 msgid "Show organisations/users flat"
 msgstr ""
 
-#: indicatorgithubstatistics.py:946
+#: indicatorgithubstatistics.py:947
 msgid ""
 "If checked, each organisation/user\n"
 "is shown in a flat layout.\n"
@@ -122,11 +122,11 @@ msgid ""
 "Otherwise, show in a submenu."
 msgstr ""
 
-#: indicatorgithubstatistics.py:955
+#: indicatorgithubstatistics.py:956
 msgid "Show repositories flat"
 msgstr ""
 
-#: indicatorgithubstatistics.py:957
+#: indicatorgithubstatistics.py:958
 msgid ""
 "If checked, each repository is\n"
 "shown in a flat layout.\n"
@@ -134,11 +134,11 @@ msgid ""
 "Otherwise, show in a submenu."
 msgstr ""
 
-#: indicatorgithubstatistics.py:966
+#: indicatorgithubstatistics.py:967
 msgid "Combine organisation/user with repository"
 msgstr ""
 
-#: indicatorgithubstatistics.py:968
+#: indicatorgithubstatistics.py:969
 msgid ""
 "If checked, the menu items for the\n"
 "organisation/user and repository will\n"
@@ -149,11 +149,11 @@ msgid ""
 "not shown as flat."
 msgstr ""
 
-#: indicatorgithubstatistics.py:998
+#: indicatorgithubstatistics.py:999
 msgid "Hide on zero"
 msgstr ""
 
-#: indicatorgithubstatistics.py:1000
+#: indicatorgithubstatistics.py:1001
 msgid ""
 "If checked, hide any asset, fork,\n"
 "star or subscriber with a zero count.\n"
@@ -165,20 +165,20 @@ msgid ""
 "If unchecked, show all results."
 msgstr ""
 
-#: indicatorgithubstatistics.py:1015
+#: indicatorgithubstatistics.py:1016
 msgid "General"
 msgstr ""
 
-#: indicatorgithubstatistics.py:1029
+#: indicatorgithubstatistics.py:1030
 #, python-brace-format
 msgid "Cannot have more than {0} repositories; you have {1}."
 msgstr ""
 
-#: indicatorgithubstatistics.py:1205
+#: indicatorgithubstatistics.py:1206
 msgid "Remove the selected repository?"
 msgstr ""
 
-#: indicatorgithubstatistics.py:1339
+#: indicatorgithubstatistics.py:1340
 msgid ""
 "Each line of plain text is compared\n"
 "against the name of each asset.\n"
@@ -188,35 +188,35 @@ msgid ""
 "download statistics."
 msgstr ""
 
-#: indicatorgithubstatistics.py:1352
+#: indicatorgithubstatistics.py:1353
 msgid "Edit Repository"
 msgstr ""
 
-#: indicatorgithubstatistics.py:1354
+#: indicatorgithubstatistics.py:1355
 msgid "Add Repository"
 msgstr ""
 
-#: indicatorgithubstatistics.py:1374
+#: indicatorgithubstatistics.py:1375
 msgid "Organisation / user cannot be empty."
 msgstr ""
 
-#: indicatorgithubstatistics.py:1379
+#: indicatorgithubstatistics.py:1380
 msgid "Repository cannot be empty."
 msgstr ""
 
-#: indicatorgithubstatistics.py:1399
+#: indicatorgithubstatistics.py:1400
 msgid "Organisation / user and repository already in use!"
 msgstr ""
 
-#: indicatorgithubstatistics.py:1415
+#: indicatorgithubstatistics.py:1416
 msgid "Filter text may not contain duplicates."
 msgstr ""
 
-#: indicatorgithubstatistics.py:1427
+#: indicatorgithubstatistics.py:1428
 msgid "Filter text may not contain spaces."
 msgstr ""
 
-#: indicatorgithubstatistics.py:1496
+#: indicatorgithubstatistics.py:1497
 msgid ""
 "No repositories are present.\n"
 "\n"

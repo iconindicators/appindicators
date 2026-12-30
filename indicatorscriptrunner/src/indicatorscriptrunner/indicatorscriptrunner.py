@@ -273,7 +273,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                 self.get_logging().debug(
                     script.get_group() + " | " + script.get_name() + ": " + command )
 
-            self.process_run( command + " &" )
+            self.process_run( command + " &", logger = self.get_logging() )
 
 
     def _update_background_scripts(
@@ -318,7 +318,8 @@ class IndicatorScriptRunner( IndicatorBase ):
                 if script.get_play_sound() and command_result:
                     if self.get_play_sound_complete_command():
                         self.process_run(
-                            self.get_play_sound_complete_command() )
+                            self.get_play_sound_complete_command(),
+                            logger = self.get_logging() )
 
                 if script.get_show_notification() and command_result:
                     command = (
@@ -327,7 +328,7 @@ class IndicatorScriptRunner( IndicatorBase ):
                         " \"" + script.get_name().replace( '-', '\\-' ) + "\"" +
                         " \"" + command_result.replace( '-', '\\-' ) + "\"" )
 
-                    self.process_run( command )
+                    self.process_run( command, logger = self.get_logging() )
 
 
     def _update_background_script(
@@ -343,7 +344,11 @@ class IndicatorScriptRunner( IndicatorBase ):
                 ": " +
                 script.get_command() )
 
-        command_result = self.process_run( script.get_command() )[ 0 ]
+        command_result = (
+            self.process_run(
+                script.get_command(),
+                logger = self.get_logging() )[ 0 ] )
+
         key = self._create_key( script.get_group(), script.get_name() )
         self.background_script_results[ key ] = command_result
         self.background_script_next_update_time[ key ] = (

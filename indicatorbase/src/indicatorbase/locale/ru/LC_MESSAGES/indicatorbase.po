@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorbase 1.0.3\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-12-27 21:42+1100\n"
+"POT-Creation-Date: 2026-12-30 23:20+1100\n"
 "PO-Revision-Date: 2025-07-25 10:59+0300\n"
 "Last-Translator: Oleg Moiseichuk <berroll@mail.ru>\n"
 "Language-Team: Russian\n"
@@ -18,88 +18,88 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: indicatorbase.py:292
+#: indicatorbase.py:285
 msgid "Initialising..."
 msgstr "Инициализация..."
 
-#: indicatorbase.py:408
+#: indicatorbase.py:405
 #, python-brace-format
 msgid "New version of {0} available..."
 msgstr "Доступна новая версия {0} ..."
 
-#: indicatorbase.py:409
+#: indicatorbase.py:406
 msgid "Refer to the Preferences for details."
 msgstr "Подробности содержатся в пункте Параметры."
 
-#: indicatorbase.py:1023 indicatorbase.py:1418
+#: indicatorbase.py:1043 indicatorbase.py:1442
 msgid "Preferences"
 msgstr "Параметры"
 
-#: indicatorbase.py:1023
+#: indicatorbase.py:1043
 msgid "About"
 msgstr "О программе"
 
-#: indicatorbase.py:1023
+#: indicatorbase.py:1043
 msgid "Quit"
 msgstr "Выход"
 
-#: indicatorbase.py:1345
+#: indicatorbase.py:1369
 msgid "translator-credits"
 msgstr "Олег Мойсейчук"
 
-#: indicatorbase.py:1351
+#: indicatorbase.py:1375
 msgid "Credits"
 msgstr "Благодарность"
 
-#: indicatorbase.py:1356 indicatorbase.py:1365
+#: indicatorbase.py:1380 indicatorbase.py:1389
 msgid "View the"
 msgstr "Просмотреть"
 
-#: indicatorbase.py:1357
+#: indicatorbase.py:1381
 msgid "changelog"
 msgstr "список изменений"
 
-#: indicatorbase.py:1358 indicatorbase.py:1367
+#: indicatorbase.py:1382 indicatorbase.py:1391
 msgid "text file."
 msgstr "."
 
-#: indicatorbase.py:1366
+#: indicatorbase.py:1390
 msgid "error log"
 msgstr "журнал ошибок"
 
-#: indicatorbase.py:1909
+#: indicatorbase.py:1943
 msgid "Autostart"
 msgstr "Автозапуск"
 
-#: indicatorbase.py:1910
+#: indicatorbase.py:1944
 msgid "Run the indicator automatically."
 msgstr "Запускать индикатор автоматически."
 
-#: indicatorbase.py:1918
+#: indicatorbase.py:1952
 msgid "Start up delay (seconds)."
 msgstr "Задержка автозапуска (секунд)."
 
-#: indicatorbase.py:1936
+#: indicatorbase.py:1970
 msgid "Check Latest Version"
 msgstr "Проверить наличие обновлений"
 
-#: indicatorbase.py:1938
+#: indicatorbase.py:1972
 msgid "Check for the latest version of the indicator on start up."
 msgstr "Проверить наличие обновлений индикатора во время запуска."
 
-#: indicatorbase.py:1952
+#: indicatorbase.py:1986
 #, fuzzy, python-brace-format
 msgid "An update is available at <a href=\"{0}\">{1}</a>"
 msgstr "Доступно обновление по адресу <a href=\"{0}\">{1}</a>."
 
-#: indicatorbase.py:2777
+#: indicatorbase.py:2811
 msgid "Enabled"
 msgstr "Включен"
 
-#: indicatorbase.py:2815
+#: indicatorbase.py:2849
 msgid "Add"
 msgstr "Добавить"
 
-#: indicatorbase.py:2816
+#: indicatorbase.py:2850
 msgid "Remove"
 msgstr "Удалить"

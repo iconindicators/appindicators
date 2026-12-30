@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicatorfortune 1.0.47\n"
 "Report-Msgid-Bugs-To: <thebernmeister@hotmail.com>\n"
-"POT-Creation-Date: 2026-06-18 15:35+1000\n"
+"POT-Creation-Date: 2026-12-30 23:20+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,27 +49,27 @@ msgstr ""
 msgid "WARNING. . ."
 msgstr ""
 
-#: indicatorfortune.py:154
+#: indicatorfortune.py:158
 msgid "Ensure enabled fortunes contain data!"
 msgstr ""
 
-#: indicatorfortune.py:175
+#: indicatorfortune.py:179
 msgid "No enabled fortunes have a valid location!"
 msgstr ""
 
-#: indicatorfortune.py:178
+#: indicatorfortune.py:182
 msgid "No fortunes are enabled!"
 msgstr ""
 
-#: indicatorfortune.py:241
+#: indicatorfortune.py:245
 msgid "Fortune History for Session"
 msgstr ""
 
-#: indicatorfortune.py:278
+#: indicatorfortune.py:282
 msgid "Fortune"
 msgstr ""
 
-#: indicatorfortune.py:280
+#: indicatorfortune.py:284
 msgid ""
 "Double click to edit a fortune.\n"
 "\n"
@@ -77,55 +77,55 @@ msgid ""
 "are shown in italics."
 msgstr ""
 
-#: indicatorfortune.py:283
+#: indicatorfortune.py:287
 msgid "Choose a fortune .dat file"
 msgstr ""
 
-#: indicatorfortune.py:284
+#: indicatorfortune.py:288
 msgid "This fortune already exists!"
 msgstr ""
 
-#: indicatorfortune.py:285
+#: indicatorfortune.py:289
 msgid "This is a system fortune and cannot be modified."
 msgstr ""
 
-#: indicatorfortune.py:286
+#: indicatorfortune.py:290
 msgid "Add a new fortune."
 msgstr ""
 
-#: indicatorfortune.py:287
+#: indicatorfortune.py:291
 msgid "Remove the selected fortune."
 msgstr ""
 
-#: indicatorfortune.py:288
+#: indicatorfortune.py:292
 msgid "This is a system fortune and cannot be removed."
 msgstr ""
 
-#: indicatorfortune.py:289
+#: indicatorfortune.py:293
 msgid "Remove the selected fortune?"
 msgstr ""
 
-#: indicatorfortune.py:292
+#: indicatorfortune.py:296
 msgid "Fortunes"
 msgstr ""
 
-#: indicatorfortune.py:302
+#: indicatorfortune.py:306
 msgid "How often a fortune is displayed."
 msgstr ""
 
-#: indicatorfortune.py:304
+#: indicatorfortune.py:308
 msgid "Refresh interval (minutes)"
 msgstr ""
 
-#: indicatorfortune.py:315
+#: indicatorfortune.py:319
 msgid "The summary text for the notification."
 msgstr ""
 
-#: indicatorfortune.py:320
+#: indicatorfortune.py:324
 msgid "Notification summary"
 msgstr ""
 
-#: indicatorfortune.py:331
+#: indicatorfortune.py:335
 msgid ""
 "If the fortune exceeds the limit,\n"
 "a new fortune is created.\n"
@@ -136,26 +136,26 @@ msgid ""
 "'fortune' program."
 msgstr ""
 
-#: indicatorfortune.py:341
+#: indicatorfortune.py:345
 msgid "Message character limit"
 msgstr ""
 
-#: indicatorfortune.py:346
+#: indicatorfortune.py:350
 msgid "Middle mouse click of the icon"
 msgstr ""
 
-#: indicatorfortune.py:362
+#: indicatorfortune.py:366
 msgid "Show a new fortune"
 msgstr ""
 
-#: indicatorfortune.py:377
+#: indicatorfortune.py:381
 msgid "Copy current fortune to clipboard"
 msgstr ""
 
-#: indicatorfortune.py:393
+#: indicatorfortune.py:397
 msgid "Show current fortune"
 msgstr ""
 
-#: indicatorfortune.py:405
+#: indicatorfortune.py:409
 msgid "General"
 msgstr ""

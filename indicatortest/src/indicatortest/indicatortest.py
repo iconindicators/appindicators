@@ -193,14 +193,22 @@ class IndicatorTest( IndicatorBase ):
 
         command = "gsettings get org.gnome.desktop.interface "
 
-        result = self.process_run( command + "icon-theme" )[ 0 ]
+        result = (
+            self.process_run(
+                command + "icon-theme",
+                logger = self.get_logging() )[ 0 ] )
+
         result = result.replace( '"', '' ).replace( '\'', '' )
         self.create_and_append_menuitem(
             submenu,
             command + "icon-theme:  " + result,
             indent = ( 2, 0 ) )
 
-        result = self.process_run( command + "gtk-theme" )[ 0 ]
+        result = (
+            self.process_run(
+                command + "gtk-theme",
+                logger = self.get_logging() )[ 0 ] )
+
         result = result.replace( '"', '' ).replace( '\'', '' )
         self.create_and_append_menuitem(
             submenu,
@@ -462,7 +470,8 @@ class IndicatorTest( IndicatorBase ):
                     firefox = (
                         self.process_run(
                             "which firefox",
-                            ignore_stderr_and_non_zero_return_code = True )[ 0 ] )
+                            ignore_stderr_and_non_zero_return_code = True,
+                            logger = self.get_logging() )[ 0 ] )
 
                     if firefox:
                         command = (
@@ -472,7 +481,12 @@ class IndicatorTest( IndicatorBase ):
                             "--method de.lucaswerkmeister.ActivateWindowByTitle.activateBySubstring "
                             "'Firefox'" )
 
-                        if "false" in self.process_run( command )[ 0 ]:
+                        result = (
+                            self.process_run(
+                                command,
+                                logger = self.get_logging() )[ 0 ] )
+
+                        if "false" in result:
                             message = _( "Is Firefox running?" )
 
                     else:

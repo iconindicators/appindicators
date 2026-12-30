@@ -713,7 +713,7 @@ class IndicatorGitHubStatistics( IndicatorBase ):
 
 
         url = self.get_url_github_api_repository( repository )
-        json_ = self.get_json( url )
+        json_ = self.get_json( url, logger = self.get_logging() )
         if json_ is None:
             handle_json_error( repository )
 
@@ -723,7 +723,7 @@ class IndicatorGitHubStatistics( IndicatorBase ):
             repository.set_subscribers( int( json_[ "subscribers_count" ] ) )
 
             url = self.get_url_github_api_repository_releases( repository )
-            json_ = self.get_json( url )
+            json_ = self.get_json( url, logger = self.get_logging() )
             if json_ is None:
                 handle_json_error( repository )
 
@@ -758,7 +758,8 @@ class IndicatorGitHubStatistics( IndicatorBase ):
         '''
         json_ = (
             self.get_json(
-                IndicatorGitHubStatistics.URL_GITHUB_API_RATE_LIMIT ) )
+                IndicatorGitHubStatistics.URL_GITHUB_API_RATE_LIMIT,
+                logger = self.get_logging() ) )
 
         if json_ is None:
             remaining = None
