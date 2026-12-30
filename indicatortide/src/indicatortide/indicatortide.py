@@ -743,9 +743,9 @@ class IndicatorTide( IndicatorBase ):
 
             tooltip = (
                 "<center>" +
-                f"<h2>{ TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ tide_gauge_name_ ] }</h2>" +
-                "<h3>" + _( "Latitude {0}" ).format( latitude_ ) + "</h3>" +
-                "<h3>" + _( "Longitude {0}" ).format( longitude_ ) + "</h3>" +
+                f"<h5>{ TIDE_GAUGE_NAME_TO_HUMAM_READABLE[ tide_gauge_name_ ] }</h5>" +
+                "<h6>" + _( "Latitude {0}" ).format( latitude_ ) + "</h6>" +
+                "<h6>" + _( "Longitude {0}" ).format( longitude_ ) + "</h6>" +
                 "</center>" )
 
             z_index_offset = 1
